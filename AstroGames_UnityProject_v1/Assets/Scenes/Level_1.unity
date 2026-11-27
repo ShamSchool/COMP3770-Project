@@ -108203,7 +108203,7 @@ Tilemap:
     second:
       serializedVersion: 2
       m_TileIndex: 45
-      m_TileSpriteIndex: 29
+      m_TileSpriteIndex: 39
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -108462,8 +108462,8 @@ Tilemap:
     m_Data: {fileID: 0}
   - m_RefCount: 0
     m_Data: {fileID: 0}
-  - m_RefCount: 1
-    m_Data: {fileID: 7822067709469792976, guid: f07d03a564cd44e08a6e6ae12764254a, type: 3}
+  - m_RefCount: 0
+    m_Data: {fileID: 0}
   - m_RefCount: 28
     m_Data: {fileID: 21300000, guid: 03e7d3a526ab2494aa4d554eb3838969, type: 3}
   - m_RefCount: 3237
@@ -108482,8 +108482,8 @@ Tilemap:
     m_Data: {fileID: 11442893378838041, guid: ba86c41572110744b959a39fdf817f48, type: 3}
   - m_RefCount: 0
     m_Data: {fileID: 0}
-  - m_RefCount: 0
-    m_Data: {fileID: 0}
+  - m_RefCount: 1
+    m_Data: {fileID: 7822067709469792976, guid: f07d03a564cd44e08a6e6ae12764254a, type: 3}
   - m_RefCount: 5
     m_Data: {fileID: -165713346, guid: ba86c41572110744b959a39fdf817f48, type: 3}
   - m_RefCount: 2
@@ -111005,7 +111005,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2523440038145348451, guid: 39497a5ae4f30164ab73f1a2728f21b9, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6821590912181637526, guid: 39497a5ae4f30164ab73f1a2728f21b9, type: 3}
       propertyPath: m_Pivot.x
