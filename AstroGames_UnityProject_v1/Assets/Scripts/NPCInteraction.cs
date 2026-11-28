@@ -1,4 +1,3 @@
-
 using System.Collections;
 using UnityEngine;
 using TMPro;
@@ -79,6 +78,15 @@ public class NPCInteraction : MonoBehaviour
     public AudioSource audioSource;
 
     /// <summary>
+    /// Playback volume for dialogue clips, from 0 (silent) to 1 (full volume).
+    /// </summary>
+    /// <remarks>
+    /// Unity caps AudioSource volume at 1, so this slider can only turn dialogue down from the clip's own level.
+    /// </remarks>
+    [Range(0f, 1f)]
+    public float dialogueVolume = 1f;
+
+    /// <summary>
     /// Scaled seconds to wait between revealing successive dialogue characters.
     /// </summary>
     [Header("Typewriter Settings")]
@@ -107,12 +115,45 @@ public class NPCInteraction : MonoBehaviour
     private Coroutine typingCoroutine;
 
     /// <summary>
-    /// Initially hides the dialogue panel and interaction prompt.
+    /// Initially hides the dialogue panel and interaction prompt, and applies the dialogue volume.
     /// </summary>
     void Start()
     {
         dialoguePanel.SetActive(false);
         interactionPrompt.SetActive(false);
+        ApplyVolume();
+    }
+
+    /// <summary>
+    /// Applies slider changes made in the Inspector while the game is running.
+    /// </summary>
+    void OnValidate()
+    {
+        if (Application.isPlaying)
+        {
+            ApplyVolume();
+        }
+    }
+
+    /// <summary>
+    /// Sets the dialogue volume. Can be called from a UI Slider's On Value Changed event.
+    /// </summary>
+    /// <param name="volume">New volume from 0 (silent) to 1 (full volume).</param>
+    public void SetDialogueVolume(float volume)
+    {
+        dialogueVolume = Mathf.Clamp01(volume);
+        ApplyVolume();
+    }
+
+    /// <summary>
+    /// Copies dialogueVolume to the assigned audio source.
+    /// </summary>
+    void ApplyVolume()
+    {
+        if (audioSource != null)
+        {
+            audioSource.volume = dialogueVolume;
+        }
     }
 
     /// <summary>
@@ -232,6 +273,7 @@ public class NPCInteraction : MonoBehaviour
             if (page.dialogueAudio != null)
             {
                 audioSource.clip = page.dialogueAudio;
+                audioSource.volume = dialogueVolume;
                 audioSource.Play();
             }
         }
@@ -309,6 +351,3 @@ public class NPCInteraction : MonoBehaviour
         }
     }
 }
-
-
-
