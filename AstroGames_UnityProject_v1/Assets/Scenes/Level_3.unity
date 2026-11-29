@@ -44836,15 +44836,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 39b3111198df8bb4db98bf0ef216c545, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  presentMusic: {fileID: 8300000, guid: 1a2387710b121e04db4ea46810a5bf14, type: 3}
-  pastMusic: {fileID: 8300000, guid: ab6c6e5b5d8ae924a89eab47fc0e2284, type: 3}
+  presentMusic: {fileID: 8300000, guid: cd8c0f88bf555b447b42b8c463bf35be, type: 3}
+  pastMusic: {fileID: 8300000, guid: cd8c0f88bf555b447b42b8c463bf35be, type: 3}
   musicVolume: 0.6
   crossfadeTime: 0.6
   warpToPastSfx: {fileID: 8300000, guid: 911dbdf573944624ab3c5c5920aac744, type: 3}
   warpToPresentSfx: {fileID: 8300000, guid: a8670ccedc7ea5e4d8612dec84baa5bc, type: 3}
   sfxVolume: 1
   pitchVariation: 0.03
-  deathSfx: {fileID: 8300000, guid: 8b28092da1c50734897ee196fa788964, type: 3}
+  deathSfx: {fileID: 8300000, guid: 57960a615d796d04383d15ca71d34ec9, type: 3}
   deathVolume: 0.9
   muffleDuringWarp: 1
   muffledCutoff: 800
