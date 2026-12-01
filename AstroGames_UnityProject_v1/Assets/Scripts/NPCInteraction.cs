@@ -33,6 +33,13 @@ public class DialoguePage
 /// <seealso cref="DialoguePage"/>
 public class NPCInteraction : MonoBehaviour
 {
+
+    [Header("Dialogue Panel Sizing")]
+    public float minimumPanelHeight = 200f;
+    public float dialogueTextTopOffset = 15f;
+    public float panelBottomPadding = 55f;
+    public float horizontalPadding = 25f;
+
     /// <summary>
     /// NPC name displayed in the conversation UI.
     /// </summary>
@@ -259,6 +266,9 @@ public class NPCInteraction : MonoBehaviour
         DialoguePage page = dialoguePages[currentPage];
 
         dialogueText.text = page.dialogueText;
+
+        ResizeDialoguePanel();
+
         dialogueText.maxVisibleCharacters = 0;
 
         pageIndicator.text = "Page " +
@@ -349,5 +359,44 @@ public class NPCInteraction : MonoBehaviour
         {
             audioSource.Stop();
         }
+    }
+
+    private void ResizeDialoguePanel()
+    {
+        RectTransform panelRect = dialoguePanel.GetComponent<RectTransform>();
+        RectTransform textRect = dialogueText.GetComponent<RectTransform>();
+
+        // Make sure Unity has updated the UI dimensions.
+        Canvas.ForceUpdateCanvases();
+
+        // Calculate the available text width.
+        float availableWidth = panelRect.rect.width - (horizontalPadding * 2);
+
+        // Calculate how tall the dialogue text needs to be.
+        Vector2 preferredSize = dialogueText.GetPreferredValues(
+            dialogueText.text,
+            availableWidth,
+            0f
+        );
+
+        // Resize the dialogue text area.
+        textRect.SetSizeWithCurrentAnchors(
+            RectTransform.Axis.Vertical,
+            preferredSize.y
+        );
+
+        // Calculate the required panel height.
+        float requiredHeight = dialogueTextTopOffset
+                            + preferredSize.y
+                            + panelBottomPadding;
+
+        // Keep the panel at least its minimum height.
+        float newHeight = Mathf.Max(minimumPanelHeight, requiredHeight);
+
+        // Resize the dialogue panel.
+        panelRect.SetSizeWithCurrentAnchors(
+            RectTransform.Axis.Vertical,
+            newHeight
+        );
     }
 }
