@@ -1,4 +1,3 @@
-using System.Runtime.CompilerServices;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Tilemaps;
@@ -67,6 +66,11 @@ public class TimeWarpManager : MonoBehaviour
     /// </summary>
     /// <seealso cref="WarpAudio.Warp"/>
     public static event System.Action<bool> TimeSwappedEvent;
+
+    /// <summary>
+    /// Raised after an unsuccesful swap with the new timeline state.
+    /// </summary>
+    public static event System.Action SwapFailedEvent;
 
     //Set correct time when game starts
     /// <summary>
@@ -148,6 +152,7 @@ public class TimeWarpManager : MonoBehaviour
             {
 
                 Debug.Log("Time swap failed: player is in an unsafe position in the other world. Add message to game screen to inform player later.");
+                SwapFailedEvent?.Invoke();
                 return;
 
 
