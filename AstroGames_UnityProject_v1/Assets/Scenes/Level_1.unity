@@ -13117,37 +13117,6 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 0
   m_TargetDisplay: 0
---- !u!1 &409536509
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 409536510}
-  m_Layer: 0
-  m_Name: RespawnPoint
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &409536510
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 409536509}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.41, y: 0.38, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1580962625}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &416600811
 GameObject:
   m_ObjectHideFlags: 0
@@ -13253,7 +13222,7 @@ GameObject:
   m_Component:
   - component: {fileID: 449432997}
   - component: {fileID: 449432999}
-  - component: {fileID: 449432998}
+  - component: {fileID: 449433000}
   m_Layer: 0
   m_Name: InteractionArea
   m_TagString: Untagged
@@ -13276,22 +13245,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1580962625}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &449432998
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 449432996}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: eb315b04abb034a40b604392bd3baf05, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CheckpointTerminal
-  resetToStartTerminal: 1
-  respawnPoint: {fileID: 409536510}
-  interactionPrompt: {fileID: 1065014528}
-  promptText: {fileID: 2142224707}
 --- !u!61 &449432999
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -13338,6 +13291,23 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 4.2424545, y: 2.892824}
   m_EdgeRadius: 0
+--- !u!114 &449433000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 449432996}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e84ce81b95c6e394d80f6b1a4a74a0fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LevelExitTerminal
+  nextSceneOverride: 
+  mainMenuScene: Main_Menu
+  levelPrefix: Level_
+  interactionPrompt: {fileID: 1065014528}
+  promptText: {fileID: 2142224707}
 --- !u!1 &452636197
 GameObject:
   m_ObjectHideFlags: 0
@@ -13541,7 +13511,6 @@ Transform:
   - {fileID: 1225774323}
   - {fileID: 1085650525}
   - {fileID: 1368374397}
-  - {fileID: 1580962625}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &519420028
@@ -111317,7 +111286,7 @@ GameObject:
   - component: {fileID: 1580962625}
   - component: {fileID: 1580962624}
   m_Layer: 0
-  m_Name: CheckpointEnd
+  m_Name: NextLevelTerminal
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -111391,14 +111360,13 @@ Transform:
   m_GameObject: {fileID: 1580962623}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 268.6456, y: 16.06793, z: 0}
+  m_LocalPosition: {x: 407.81, y: -4.3999996, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 449432997}
-  - {fileID: 409536510}
   - {fileID: 1065014529}
-  m_Father: {fileID: 477921882}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1606941780
 GameObject:
@@ -112756,7 +112724,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Press F to set Checkpoint
+  m_text: Press F to load the next level
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -113035,3 +113003,4 @@ SceneRoots:
   - {fileID: 696742761}
   - {fileID: 858328327}
   - {fileID: 8051659222928844651}
+  - {fileID: 1580962625}
