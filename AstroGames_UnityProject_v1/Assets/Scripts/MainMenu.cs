@@ -21,7 +21,7 @@ public class MainMenu: MonoBehaviour
     /// <summary>
     /// Number of level-selection buttons to create, including unavailable levels.
     /// </summary>
-    private int levelCount = 10;
+    private int levelCount = 6;
     /// <summary>
     /// Prefix combined with each level number to form a scene name.
     /// </summary>
