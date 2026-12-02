@@ -13753,6 +13753,7 @@ GameObject:
   - component: {fileID: 166681604}
   - component: {fileID: 166681603}
   - component: {fileID: 166681608}
+  - component: {fileID: 2100000300}
   m_Layer: 6
   m_Name: Lasers_Present
   m_TagString: Untagged
@@ -43447,10 +43448,101 @@ Transform:
   - {fileID: 1115058504}
   m_Father: {fileID: 1562535309}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2100000200
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2100000201}
+  - component: {fileID: 2100000202}
+  m_Layer: 0
+  m_Name: Coin Collection
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2100000201
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2100000200}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2100000202
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2100000200}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e1c1263f6ca4bdcac00b1571ea48cd7, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::CoinCounter
+  coinPositions:
+  - {x: 31.49, y: -4.17}
+  - {x: 32.49, y: -3.99}
+  - {x: 33.49, y: -4.17}
+  - {x: 139.49, y: -4.17}
+  - {x: 140.49, y: -3.99}
+  - {x: 141.49, y: -4.17}
+  - {x: 168.49, y: -3.17}
+  - {x: 169.49, y: -2.99}
+  - {x: 170.49, y: -3.17}
+  - {x: 193.49, y: -4.17}
+  - {x: 194.49, y: -3.99}
+  - {x: 195.49, y: -4.17}
+  - {x: 289.49, y: -4.17}
+  - {x: 290.49, y: -3.99}
+  - {x: 291.49, y: -4.17}
+  - {x: 304.49, y: 0.83}
+  - {x: 305.49, y: 1.01}
+  - {x: 306.49, y: 0.83}
+  - {x: 328.49, y: 0.83}
+  - {x: 329.49, y: 1.01}
+  - {x: 330.49, y: 0.83}
+  - {x: 355.49, y: 0.83}
+  - {x: 356.49, y: 1.01}
+  - {x: 357.49, y: 0.83}
+--- !u!114 &2100000300
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 166681601}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41c33e94f6194dcba38c54151f6d4982, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::PlacedTurretLasers
+  turretCells:
+  - {x: 373, y: -4, z: 0}
+  range: 7
+  warningTime: 1.5
+  fireTime: 0.4
+  cooldownTime: 2
+  blockingLayers:
+    serializedVersion: 2
+    m_Bits: 8
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
+  - {fileID: 2100000201}
   - {fileID: 519420032}
   - {fileID: 619394802}
   - {fileID: 993673148}
