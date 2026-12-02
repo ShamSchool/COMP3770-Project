@@ -99,6 +99,10 @@ public class NPCInteraction : MonoBehaviour
     [Header("Typewriter Settings")]
     public float typingSpeed = 0.03f;
 
+    [Header("Tutorial Unlock")]
+    [SerializeField] private bool unlockWarpOnCompletion = false;
+    [SerializeField] private TimeWarpManager timeWarpManager;
+
     /// <summary>
     /// Whether a Player-tagged collider has entered the interaction trigger.
     /// </summary>
@@ -251,7 +255,7 @@ public class NPCInteraction : MonoBehaviour
 
         if (currentPage >= dialoguePages.Length)
         {
-            EndDialogue();
+            EndDialogue(true);
             return;
         }
 
@@ -337,8 +341,25 @@ public class NPCInteraction : MonoBehaviour
     /// <summary>
     /// Closes the conversation, stops character reveal and audio, and restores the interaction prompt if still in range.
     /// </summary>
-    void EndDialogue()
+    void EndDialogue(bool completedNormally = false)
     {
+        dialoguePanel.SetActive(false);
+
+        // Unlock warp only after the tutorial is completed.
+        if (completedNormally && unlockWarpOnCompletion)
+        {
+            if (timeWarpManager != null)
+            {
+                timeWarpManager.UnlockWarp();
+                Debug.Log("Warp tutorial completed. Warp ability unlocked!");
+            }
+            else
+            {
+                Debug.LogWarning("TimeWarpManager reference is missing!");
+            }
+        }
+
+
         dialogueOpen = false;
         isTyping = false;
 

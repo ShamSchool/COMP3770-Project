@@ -39,6 +39,10 @@ public class TimeWarpManager : MonoBehaviour
     /// </summary>
     [Header("Settings")]
     [SerializeField] private Collider2D playerCollider;
+
+    [Header("Warp Ability")]
+    [SerializeField] private bool warpUnlocked = true;
+
     /// <summary>
     /// Minimum seconds between successful swaps initiated through SwapInput.
     /// </summary>
@@ -115,14 +119,13 @@ public class TimeWarpManager : MonoBehaviour
     /// <param name="context">Unity Input System callback containing the swap action phase.</param>
     public void SwapInput(InputAction.CallbackContext context)
     {
+        if (!warpUnlocked)
+            return;
 
         if (context.performed && Time.time - lastSwapTime >= cooldown)
         {
-
             SwapCheck();
-
         }
-
     }
 
     /// <summary>
@@ -131,6 +134,9 @@ public class TimeWarpManager : MonoBehaviour
     public void SwapCheck()
     {
 
+        if (!warpUnlocked)
+            return;
+
         //Select objects of the time being swapped into
         Tilemap[] targetTimeObjects = InPast ? presentSolidTilemaps : pastSolidTilemaps;
 
@@ -138,7 +144,7 @@ public class TimeWarpManager : MonoBehaviour
         {
 
             //If player would collide with and object in the other time
-            if(map != null && PlayerTargetTimeCollision(map))
+            if (map != null && PlayerTargetTimeCollision(map))
             {
 
                 Debug.Log("Time swap failed: player is in an unsafe position in the other world. Add message to game screen to inform player later.");
@@ -187,9 +193,9 @@ public class TimeWarpManager : MonoBehaviour
 
             for (int y = bottomLeftCell.y; y <= topRightCell.y; y++)
             {
-                
+
                 //Check cell for a tile
-                if(map.HasTile(new Vector3Int(x, y, 0)))
+                if (map.HasTile(new Vector3Int(x, y, 0)))
                 {
                     Debug.Log("Blocked by " + map.name + " at cell (" + x + ", " + y + "), checking " + bottomLeftCell + " to " + topRightCell);
                     return true;
@@ -202,6 +208,12 @@ public class TimeWarpManager : MonoBehaviour
 
         Debug.Log(map.name + ": checked cells " + bottomLeftCell + " to " + topRightCell + ", no tile found");
         return false;
+    }
+
+    public void UnlockWarp()
+    {
+        warpUnlocked = true;
+        Debug.Log("Warp ability unlocked!");
     }
 
 }
