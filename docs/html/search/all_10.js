@@ -1,14 +1,21 @@
 var searchData=
 [
-  ['rb_0',['rb',['../class_player_movement.html#acf8b937f61c1e92dfdbd075678f911d1',1,'PlayerMovement']]],
-  ['requestrespawn_1',['RequestRespawn',['../class_player_respawn.html#ad4aea580355cdd344b37f974df580eed',1,'PlayerRespawn']]],
-  ['resettostart_2',['ResetToStart',['../class_player_respawn.html#a1dbd3b9857b65dd12cf1a4a20ec4237b',1,'PlayerRespawn']]],
-  ['resettostartterminal_3',['resetToStartTerminal',['../class_checkpoint_terminal.html#a4d0804194437c52765a6927da69cacde',1,'CheckpointTerminal']]],
-  ['respawnplayer_4',['RespawnPlayer',['../class_hazard_contact.html#af6e50d0b1f999b8d6ab343d75091336c',1,'HazardContact']]],
-  ['respawnpoint_5',['respawnPoint',['../class_checkpoint_terminal.html#a7b02d85b955a484ef899cf9528e168ec',1,'CheckpointTerminal']]],
-  ['respawnrequested_6',['respawnRequested',['../class_player_respawn.html#a6c06d3ffdd19219161ea848e292d165b',1,'PlayerRespawn']]],
-  ['restartlevel_7',['RestartLevel',['../class_pause_menu.html#a0bdcb9381f657a4dbe7c51d20ef888ec',1,'PauseMenu']]],
-  ['resumelevel_8',['ResumeLevel',['../class_pause_menu.html#a2eda5ebc31341315ffac9717a4c68f56',1,'PauseMenu']]],
-  ['returntomainmenu_9',['ReturnToMainMenu',['../class_pause_menu.html#a8d8c2fa6003e48ab81c0d3de258f5c97',1,'PauseMenu']]],
-  ['rigidbody_10',['rigidBody',['../class_enemy_movement.html#a43632abde368bebf25a33224729e5729',1,'EnemyMovement']]]
+  ['range_0',['range',['../class_placed_turret_lasers.html#a6a9b2b45a1cbcf4fb0e8bb90d3b5756b',1,'PlacedTurretLasers']]],
+  ['rb_1',['rb',['../class_player_animation.html#ac745f565c6c244d4b311343ca3d1616a',1,'PlayerAnimation.rb'],['../class_player_movement.html#acf8b937f61c1e92dfdbd075678f911d1',1,'PlayerMovement.rb']]],
+  ['remaining_2',['Remaining',['../class_placed_turret_lasers_1_1_bullet.html#a61547d00a609fcdd3bd38670c3c701e9',1,'PlacedTurretLasers::Bullet']]],
+  ['renderer_3',['Renderer',['../class_placed_turret_lasers_1_1_bullet.html#a46d68c46107bc0e2db4276a93f588274',1,'PlacedTurretLasers::Bullet']]],
+  ['requestrespawn_4',['RequestRespawn',['../class_player_respawn.html#ad4aea580355cdd344b37f974df580eed',1,'PlayerRespawn']]],
+  ['resetanimation_5',['ResetAnimation',['../class_player_animation.html#a9f1423db2232868ff1705fa27f373a57',1,'PlayerAnimation']]],
+  ['resetplatform_6',['ResetPlatform',['../class_falling_platform.html#a735a80d3fae759759d444dfab2f78178',1,'FallingPlatform']]],
+  ['resettostart_7',['ResetToStart',['../class_player_respawn.html#a1dbd3b9857b65dd12cf1a4a20ec4237b',1,'PlayerRespawn']]],
+  ['resettostartterminal_8',['resetToStartTerminal',['../class_checkpoint_terminal.html#a4d0804194437c52765a6927da69cacde',1,'CheckpointTerminal']]],
+  ['resetwait_9',['resetWait',['../class_falling_platform.html#a41cc66fdecb2c4af3806ae8b85c62117',1,'FallingPlatform']]],
+  ['resizedialoguepanel_10',['ResizeDialoguePanel',['../class_n_p_c_interaction.html#ad8475c77ec94cd1cbe02601438443532',1,'NPCInteraction']]],
+  ['respawnplayer_11',['RespawnPlayer',['../class_hazard_contact.html#af6e50d0b1f999b8d6ab343d75091336c',1,'HazardContact']]],
+  ['respawnpoint_12',['respawnPoint',['../class_checkpoint_terminal.html#a7b02d85b955a484ef899cf9528e168ec',1,'CheckpointTerminal']]],
+  ['respawnrequested_13',['respawnRequested',['../class_player_respawn.html#a6c06d3ffdd19219161ea848e292d165b',1,'PlayerRespawn']]],
+  ['restartlevel_14',['RestartLevel',['../class_pause_menu.html#a0bdcb9381f657a4dbe7c51d20ef888ec',1,'PauseMenu']]],
+  ['resumelevel_15',['ResumeLevel',['../class_pause_menu.html#a2eda5ebc31341315ffac9717a4c68f56',1,'PauseMenu']]],
+  ['returntomainmenu_16',['ReturnToMainMenu',['../class_pause_menu.html#a8d8c2fa6003e48ab81c0d3de258f5c97',1,'PauseMenu']]],
+  ['rigidbody_17',['rigidBody',['../class_enemy_movement.html#a43632abde368bebf25a33224729e5729',1,'EnemyMovement.rigidBody'],['../class_falling_platform.html#add757e905833e11a1d9a2e7d7334ad75',1,'FallingPlatform.rigidBody'],['../class_moving_platform.html#aa120fde53b63a3bf38e9337fb422b066',1,'MovingPlatform.rigidBody']]]
 ];

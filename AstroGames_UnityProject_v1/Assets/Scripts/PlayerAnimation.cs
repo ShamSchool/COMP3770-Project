@@ -60,9 +60,13 @@ public class PlayerAnimation : MonoBehaviour
     /// </summary>
     private bool isDead = false;
 
+    /// <summary>Animator parameter hash for horizontal speed.</summary>
     private static readonly int SpeedHash = Animator.StringToHash("Speed");
+    /// <summary>Animator parameter hash for vertical velocity.</summary>
     private static readonly int VelocityYHash = Animator.StringToHash("VelocityY");
+    /// <summary>Animator parameter hash for grounded state.</summary>
     private static readonly int GroundedHash = Animator.StringToHash("IsGrounded");
+    /// <summary>Animator trigger hash for death.</summary>
     private static readonly int DieHash = Animator.StringToHash("Die");
 
     /// <summary>

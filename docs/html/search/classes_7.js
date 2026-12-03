@@ -1,6 +1,7 @@
 var searchData=
 [
-  ['pausemenu_0',['PauseMenu',['../class_pause_menu.html',1,'']]],
-  ['playermovement_1',['PlayerMovement',['../class_player_movement.html',1,'']]],
-  ['playerrespawn_2',['PlayerRespawn',['../class_player_respawn.html',1,'']]]
+  ['mainmenu_0',['MainMenu',['../class_main_menu.html',1,'']]],
+  ['movingbackground_1',['MovingBackground',['../class_moving_background.html',1,'']]],
+  ['movingplatform_2',['MovingPlatform',['../class_moving_platform.html',1,'']]],
+  ['movingprops_3',['MovingProps',['../class_moving_props.html',1,'']]]
 ];

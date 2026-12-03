@@ -9,12 +9,18 @@ using UnityEngine;
 public class SwapFailAnimation : MonoBehaviour
 {
 
+    /// <summary>Player renderer whose color is flashed.</summary>
     [SerializeField] private SpriteRenderer spriteRenderer;
+    /// <summary>Cinemachine impulse source used for the camera shake.</summary>
     [SerializeField] private CinemachineImpulseSource impulseSource;
+    /// <summary>Color used during each flash.</summary>
     [SerializeField] private Color flashColour = Color.red;
+    /// <summary>Seconds spent in each colored and white phase.</summary>
     [SerializeField] private float flashDuration = 0.1f;
+    /// <summary>Number of color flashes per failure.</summary>
     [SerializeField] private int flashCount = 2;
 
+    /// <summary>Subscribes to failed swaps.</summary>
     private void OnEnable()
     {
 
@@ -22,6 +28,7 @@ public class SwapFailAnimation : MonoBehaviour
 
     }
 
+    /// <summary>Unsubscribes from failed swaps.</summary>
     private void OnDisable()
     {
 
@@ -29,6 +36,7 @@ public class SwapFailAnimation : MonoBehaviour
 
     }
 
+    /// <summary>Generates a camera impulse and restarts the flash coroutine.</summary>
     private void SwapFailed()
     {
 
@@ -40,6 +48,8 @@ public class SwapFailAnimation : MonoBehaviour
     }
 
     //Switch between red and normal colour a set number of times
+    /// <summary>Alternates the sprite between the flash color and white.</summary>
+    /// <returns>Coroutine iterator yielding between color changes.</returns>
     private IEnumerator Flash()
     {
 

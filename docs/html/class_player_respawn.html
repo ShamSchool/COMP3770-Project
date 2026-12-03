@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">Timefall
    </div>
-   <div id="projectbrief">AstroGames - COMP3770 Milestone 3 code documentation</div>
+   <div id="projectbrief">AstroGames - COMP3770 Milestone 4 code documentation</div>
   </td>
  </tr>
  </tbody>
@@ -132,6 +132,11 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:ad4aea580355cdd344b37f974df580eed" id="r_ad4aea580355cdd344b37f974df580eed"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ad4aea580355cdd344b37f974df580eed">RequestRespawn</a> ()</td></tr>
 <tr class="memdesc:ad4aea580355cdd344b37f974df580eed"><td class="mdescLeft">&#160;</td><td class="mdescRight">Queues a respawn when this component is active and enabled.  <br /></td></tr>
 </table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-static-attribs" class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
+Static Public Attributes</h2></td></tr>
+<tr class="memitem:a0b4db984846e9602081d8fe6becb005e" id="r_a0b4db984846e9602081d8fe6becb005e"><td class="memItemLeft">static int&#160;</td><td class="memItemRight"><a class="el" href="#a0b4db984846e9602081d8fe6becb005e">deaths</a></td></tr>
+<tr class="memdesc:a0b4db984846e9602081d8fe6becb005e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of respawns since this player was initialized.  <br /></td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-events" class="groupheader"><a id="events" name="events"></a>
 Events</h2></td></tr>
 <tr class="memitem:a730a4324a600953d26117d2519df8185" id="r_a730a4324a600953d26117d2519df8185"><td class="memItemLeft">static System.Action&#160;</td><td class="memItemRight"><a class="el" href="#a730a4324a600953d26117d2519df8185">PlayerDiedEvent</a></td></tr>
@@ -197,22 +202,25 @@ Private Attributes</h2></td></tr>
 
 <p>Caches Rigidbody2D and records the starting pose as the first respawn location. </p>
 
-<p class="definition">Definition at line <a class="el" href="_player_respawn_8cs_source.html#l00068">68</a> of file <a class="el" href="_player_respawn_8cs_source.html">PlayerRespawn.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   69</span>    {</div>
-<div class="line"><span class="lineno">   70</span>        <a class="code hl_variable" href="#a5f52f172cfdc416a66da8ce025c327de">body</a> = GetComponent&lt;Rigidbody2D&gt;();</div>
-<div class="line"><span class="lineno">   71</span> </div>
-<div class="line"><span class="lineno">   72</span>        <a class="code hl_variable" href="#a9fff1604caf085aabe9b970c50c3e2ff">initialPosition</a> = <a class="code hl_variable" href="#a515746c15cbf93eb79435aa78260243c">spawnPoint</a> != <span class="keyword">null</span></div>
-<div class="line"><span class="lineno">   73</span>            ? spawnPoint.position</div>
-<div class="line"><span class="lineno">   74</span>            : transform.position;</div>
-<div class="line"><span class="lineno">   75</span> </div>
-<div class="line"><span class="lineno">   76</span>        <a class="code hl_variable" href="#a23e79693ca35e3a339da56a05ac87dfe">initialRotation</a> = <a class="code hl_variable" href="#a515746c15cbf93eb79435aa78260243c">spawnPoint</a> != <span class="keyword">null</span></div>
-<div class="line"><span class="lineno">   77</span>            ? spawnPoint.rotation</div>
-<div class="line"><span class="lineno">   78</span>            : transform.rotation;</div>
-<div class="line"><span class="lineno">   79</span> </div>
-<div class="line"><span class="lineno">   80</span>        <span class="comment">// Initially, respawn at the level start</span></div>
-<div class="line"><span class="lineno">   81</span>        <a class="code hl_variable" href="#a5f2cb6fd425ad44b624cd77a6dde8fff">currentRespawnPosition</a> = <a class="code hl_variable" href="#a9fff1604caf085aabe9b970c50c3e2ff">initialPosition</a>;</div>
-<div class="line"><span class="lineno">   82</span>        <a class="code hl_variable" href="#a5275f0db034b9483ae6129bfc955e01c">currentRespawnRotation</a> = <a class="code hl_variable" href="#a23e79693ca35e3a339da56a05ac87dfe">initialRotation</a>;</div>
-<div class="line"><span class="lineno">   83</span>    }</div>
+<p class="definition">Definition at line <a class="el" href="_player_respawn_8cs_source.html#l00071">71</a> of file <a class="el" href="_player_respawn_8cs_source.html">PlayerRespawn.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   72</span>    {</div>
+<div class="line"><span class="lineno">   73</span>        <a class="code hl_variable" href="#a5f52f172cfdc416a66da8ce025c327de">body</a> = GetComponent&lt;Rigidbody2D&gt;();</div>
+<div class="line"><span class="lineno">   74</span> </div>
+<div class="line"><span class="lineno">   75</span>        <a class="code hl_variable" href="#a0b4db984846e9602081d8fe6becb005e">deaths</a> = 0;</div>
+<div class="line"><span class="lineno">   76</span> </div>
+<div class="line"><span class="lineno">   77</span>        <a class="code hl_variable" href="#a9fff1604caf085aabe9b970c50c3e2ff">initialPosition</a> = <a class="code hl_variable" href="#a515746c15cbf93eb79435aa78260243c">spawnPoint</a> != <span class="keyword">null</span></div>
+<div class="line"><span class="lineno">   78</span>            ? spawnPoint.position</div>
+<div class="line"><span class="lineno">   79</span>            : transform.position;</div>
+<div class="line"><span class="lineno">   80</span> </div>
+<div class="line"><span class="lineno">   81</span>        <a class="code hl_variable" href="#a23e79693ca35e3a339da56a05ac87dfe">initialRotation</a> = <a class="code hl_variable" href="#a515746c15cbf93eb79435aa78260243c">spawnPoint</a> != <span class="keyword">null</span></div>
+<div class="line"><span class="lineno">   82</span>            ? spawnPoint.rotation</div>
+<div class="line"><span class="lineno">   83</span>            : transform.rotation;</div>
+<div class="line"><span class="lineno">   84</span> </div>
+<div class="line"><span class="lineno">   85</span>        <span class="comment">// Initially, respawn at the level start</span></div>
+<div class="line"><span class="lineno">   86</span>        <a class="code hl_variable" href="#a5f2cb6fd425ad44b624cd77a6dde8fff">currentRespawnPosition</a> = <a class="code hl_variable" href="#a9fff1604caf085aabe9b970c50c3e2ff">initialPosition</a>;</div>
+<div class="line"><span class="lineno">   87</span>        <a class="code hl_variable" href="#a5275f0db034b9483ae6129bfc955e01c">currentRespawnRotation</a> = <a class="code hl_variable" href="#a23e79693ca35e3a339da56a05ac87dfe">initialRotation</a>;</div>
+<div class="line"><span class="lineno">   88</span>    }</div>
+<div class="ttc" id="aclass_player_respawn_html_a0b4db984846e9602081d8fe6becb005e"><div class="ttname"><a href="#a0b4db984846e9602081d8fe6becb005e">PlayerRespawn.deaths</a></div><div class="ttdeci">static int deaths</div><div class="ttdoc">Number of respawns since this player was initialized.</div><div class="ttdef"><b>Definition</b> <a href="_player_respawn_8cs_source.html#l00066">PlayerRespawn.cs:66</a></div></div>
 <div class="ttc" id="aclass_player_respawn_html_a23e79693ca35e3a339da56a05ac87dfe"><div class="ttname"><a href="#a23e79693ca35e3a339da56a05ac87dfe">PlayerRespawn.initialRotation</a></div><div class="ttdeci">Quaternion initialRotation</div><div class="ttdoc">Original level-start rotation recorded in Awake.</div><div class="ttdef"><b>Definition</b> <a href="_player_respawn_8cs_source.html#l00042">PlayerRespawn.cs:42</a></div></div>
 <div class="ttc" id="aclass_player_respawn_html_a515746c15cbf93eb79435aa78260243c"><div class="ttname"><a href="#a515746c15cbf93eb79435aa78260243c">PlayerRespawn.spawnPoint</a></div><div class="ttdeci">Transform spawnPoint</div><div class="ttdoc">Optional marker used to record the original level-start position and rotation.</div><div class="ttdef"><b>Definition</b> <a href="_player_respawn_8cs_source.html#l00022">PlayerRespawn.cs:22</a></div></div>
 <div class="ttc" id="aclass_player_respawn_html_a5275f0db034b9483ae6129bfc955e01c"><div class="ttname"><a href="#a5275f0db034b9483ae6129bfc955e01c">PlayerRespawn.currentRespawnRotation</a></div><div class="ttdeci">Quaternion currentRespawnRotation</div><div class="ttdoc">Saved rotation for the next respawn.</div><div class="ttdef"><b>Definition</b> <a href="_player_respawn_8cs_source.html#l00052">PlayerRespawn.cs:52</a></div></div>
@@ -220,7 +228,7 @@ Private Attributes</h2></td></tr>
 <div class="ttc" id="aclass_player_respawn_html_a5f52f172cfdc416a66da8ce025c327de"><div class="ttname"><a href="#a5f52f172cfdc416a66da8ce025c327de">PlayerRespawn.body</a></div><div class="ttdeci">Rigidbody2D body</div><div class="ttdoc">Player physics body used to reset position and velocity.</div><div class="ttdef"><b>Definition</b> <a href="_player_respawn_8cs_source.html#l00033">PlayerRespawn.cs:33</a></div></div>
 <div class="ttc" id="aclass_player_respawn_html_a9fff1604caf085aabe9b970c50c3e2ff"><div class="ttname"><a href="#a9fff1604caf085aabe9b970c50c3e2ff">PlayerRespawn.initialPosition</a></div><div class="ttdeci">Vector3 initialPosition</div><div class="ttdoc">Original level-start position recorded in Awake.</div><div class="ttdef"><b>Definition</b> <a href="_player_respawn_8cs_source.html#l00038">PlayerRespawn.cs:38</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="_player_respawn_8cs_source.html#l00033">body</a>, <a class="el" href="_player_respawn_8cs_source.html#l00048">currentRespawnPosition</a>, <a class="el" href="_player_respawn_8cs_source.html#l00052">currentRespawnRotation</a>, <a class="el" href="_player_respawn_8cs_source.html#l00038">initialPosition</a>, <a class="el" href="_player_respawn_8cs_source.html#l00042">initialRotation</a>, and <a class="el" href="_player_respawn_8cs_source.html#l00022">spawnPoint</a>.</p>
+<p class="reference">References <a class="el" href="_player_respawn_8cs_source.html#l00033">body</a>, <a class="el" href="_player_respawn_8cs_source.html#l00048">currentRespawnPosition</a>, <a class="el" href="_player_respawn_8cs_source.html#l00052">currentRespawnRotation</a>, <a class="el" href="_player_respawn_8cs_source.html#l00066">deaths</a>, <a class="el" href="_player_respawn_8cs_source.html#l00038">initialPosition</a>, <a class="el" href="_player_respawn_8cs_source.html#l00042">initialRotation</a>, and <a class="el" href="_player_respawn_8cs_source.html#l00022">spawnPoint</a>.</p>
 
 </div>
 </div>
@@ -249,38 +257,39 @@ Private Attributes</h2></td></tr>
 
 <p>Handles queued respawns or falls, announces death, clears velocity, and restores the saved pose. </p>
 
-<p class="definition">Definition at line <a class="el" href="_player_respawn_8cs_source.html#l00134">134</a> of file <a class="el" href="_player_respawn_8cs_source.html">PlayerRespawn.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  135</span>    {</div>
-<div class="line"><span class="lineno">  136</span>        <span class="keywordflow">if</span> (!<a class="code hl_variable" href="#a6c06d3ffdd19219161ea848e292d165b">respawnRequested</a> &amp;&amp; <a class="code hl_variable" href="#a5f52f172cfdc416a66da8ce025c327de">body</a>.position.y &gt;= <a class="code hl_variable" href="#a11ef729b59ba48445a1ab151a2167be5">fallThreshold</a>)</div>
-<div class="line"><span class="lineno">  137</span>        {</div>
-<div class="line"><span class="lineno">  138</span>            <span class="keywordflow">return</span>;</div>
-<div class="line"><span class="lineno">  139</span>        }</div>
-<div class="line"><span class="lineno">  140</span> </div>
-<div class="line"><span class="lineno">  141</span>        <a class="code hl_variable" href="#a6c06d3ffdd19219161ea848e292d165b">respawnRequested</a> = <span class="keyword">false</span>;</div>
-<div class="line"><span class="lineno">  142</span> </div>
-<div class="line"><span class="lineno">  143</span>        <span class="comment">// Notify listeners that the player died</span></div>
-<div class="line"><span class="lineno">  144</span>        <a class="code hl_event" href="#a730a4324a600953d26117d2519df8185">PlayerDiedEvent</a>?.Invoke();</div>
+<p class="definition">Definition at line <a class="el" href="_player_respawn_8cs_source.html#l00139">139</a> of file <a class="el" href="_player_respawn_8cs_source.html">PlayerRespawn.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  140</span>    {</div>
+<div class="line"><span class="lineno">  141</span>        <span class="keywordflow">if</span> (!<a class="code hl_variable" href="#a6c06d3ffdd19219161ea848e292d165b">respawnRequested</a> &amp;&amp; <a class="code hl_variable" href="#a5f52f172cfdc416a66da8ce025c327de">body</a>.position.y &gt;= <a class="code hl_variable" href="#a11ef729b59ba48445a1ab151a2167be5">fallThreshold</a>)</div>
+<div class="line"><span class="lineno">  142</span>        {</div>
+<div class="line"><span class="lineno">  143</span>            <span class="keywordflow">return</span>;</div>
+<div class="line"><span class="lineno">  144</span>        }</div>
 <div class="line"><span class="lineno">  145</span> </div>
-<div class="line"><span class="lineno">  146</span>        <span class="comment">// Stop all player movement</span></div>
-<div class="line"><span class="lineno">  147</span>        body.linearVelocity = Vector2.zero;</div>
-<div class="line"><span class="lineno">  148</span>        body.angularVelocity = 0f;</div>
-<div class="line"><span class="lineno">  149</span> </div>
-<div class="line"><span class="lineno">  150</span>        <span class="comment">// Move player to the current respawn position</span></div>
-<div class="line"><span class="lineno">  151</span>        body.position = <a class="code hl_variable" href="#a5f2cb6fd425ad44b624cd77a6dde8fff">currentRespawnPosition</a>;</div>
-<div class="line"><span class="lineno">  152</span>        body.rotation = <a class="code hl_variable" href="#a5275f0db034b9483ae6129bfc955e01c">currentRespawnRotation</a>.eulerAngles.z;</div>
-<div class="line"><span class="lineno">  153</span> </div>
-<div class="line"><span class="lineno">  154</span>        transform.SetPositionAndRotation(</div>
-<div class="line"><span class="lineno">  155</span>            <a class="code hl_variable" href="#a5f2cb6fd425ad44b624cd77a6dde8fff">currentRespawnPosition</a>,</div>
-<div class="line"><span class="lineno">  156</span>            <a class="code hl_variable" href="#a5275f0db034b9483ae6129bfc955e01c">currentRespawnRotation</a></div>
-<div class="line"><span class="lineno">  157</span>        );</div>
-<div class="line"><span class="lineno">  158</span> </div>
-<div class="line"><span class="lineno">  159</span>        <a class="code hl_variable" href="#a5f52f172cfdc416a66da8ce025c327de">body</a>.WakeUp();</div>
-<div class="line"><span class="lineno">  160</span>    }</div>
+<div class="line"><span class="lineno">  146</span>        <a class="code hl_variable" href="#a6c06d3ffdd19219161ea848e292d165b">respawnRequested</a> = <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">  147</span> </div>
+<div class="line"><span class="lineno">  148</span>        <a class="code hl_variable" href="#a0b4db984846e9602081d8fe6becb005e">deaths</a>++;</div>
+<div class="line"><span class="lineno">  149</span>        <span class="comment">// Notify listeners that the player died</span></div>
+<div class="line"><span class="lineno">  150</span>        <a class="code hl_event" href="#a730a4324a600953d26117d2519df8185">PlayerDiedEvent</a>?.Invoke();</div>
+<div class="line"><span class="lineno">  151</span> </div>
+<div class="line"><span class="lineno">  152</span>        <span class="comment">// Stop all player movement</span></div>
+<div class="line"><span class="lineno">  153</span>        body.linearVelocity = Vector2.zero;</div>
+<div class="line"><span class="lineno">  154</span>        body.angularVelocity = 0f;</div>
+<div class="line"><span class="lineno">  155</span> </div>
+<div class="line"><span class="lineno">  156</span>        <span class="comment">// Move player to the current respawn position</span></div>
+<div class="line"><span class="lineno">  157</span>        body.position = <a class="code hl_variable" href="#a5f2cb6fd425ad44b624cd77a6dde8fff">currentRespawnPosition</a>;</div>
+<div class="line"><span class="lineno">  158</span>        body.rotation = <a class="code hl_variable" href="#a5275f0db034b9483ae6129bfc955e01c">currentRespawnRotation</a>.eulerAngles.z;</div>
+<div class="line"><span class="lineno">  159</span> </div>
+<div class="line"><span class="lineno">  160</span>        transform.SetPositionAndRotation(</div>
+<div class="line"><span class="lineno">  161</span>            <a class="code hl_variable" href="#a5f2cb6fd425ad44b624cd77a6dde8fff">currentRespawnPosition</a>,</div>
+<div class="line"><span class="lineno">  162</span>            <a class="code hl_variable" href="#a5275f0db034b9483ae6129bfc955e01c">currentRespawnRotation</a></div>
+<div class="line"><span class="lineno">  163</span>        );</div>
+<div class="line"><span class="lineno">  164</span> </div>
+<div class="line"><span class="lineno">  165</span>        <a class="code hl_variable" href="#a5f52f172cfdc416a66da8ce025c327de">body</a>.WakeUp();</div>
+<div class="line"><span class="lineno">  166</span>    }</div>
 <div class="ttc" id="aclass_player_respawn_html_a11ef729b59ba48445a1ab151a2167be5"><div class="ttname"><a href="#a11ef729b59ba48445a1ab151a2167be5">PlayerRespawn.fallThreshold</a></div><div class="ttdeci">float fallThreshold</div><div class="ttdoc">World Y position below which the player respawns.</div><div class="ttdef"><b>Definition</b> <a href="_player_respawn_8cs_source.html#l00028">PlayerRespawn.cs:28</a></div></div>
 <div class="ttc" id="aclass_player_respawn_html_a6c06d3ffdd19219161ea848e292d165b"><div class="ttname"><a href="#a6c06d3ffdd19219161ea848e292d165b">PlayerRespawn.respawnRequested</a></div><div class="ttdeci">bool respawnRequested</div><div class="ttdoc">Whether a respawn is queued for the next physics update.</div><div class="ttdef"><b>Definition</b> <a href="_player_respawn_8cs_source.html#l00057">PlayerRespawn.cs:57</a></div></div>
 <div class="ttc" id="aclass_player_respawn_html_a730a4324a600953d26117d2519df8185"><div class="ttname"><a href="#a730a4324a600953d26117d2519df8185">PlayerRespawn.PlayerDiedEvent</a></div><div class="ttdeci">static System.Action PlayerDiedEvent</div><div class="ttdoc">Notifies listeners immediately before the player respawns.</div><div class="ttdef"><b>Definition</b> <a href="_player_respawn_8cs_source.html#l00063">PlayerRespawn.cs:63</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="_player_respawn_8cs_source.html#l00033">body</a>, <a class="el" href="_player_respawn_8cs_source.html#l00048">currentRespawnPosition</a>, <a class="el" href="_player_respawn_8cs_source.html#l00052">currentRespawnRotation</a>, <a class="el" href="_player_respawn_8cs_source.html#l00028">fallThreshold</a>, <a class="el" href="_player_respawn_8cs_source.html#l00063">PlayerDiedEvent</a>, and <a class="el" href="_player_respawn_8cs_source.html#l00057">respawnRequested</a>.</p>
+<p class="reference">References <a class="el" href="_player_respawn_8cs_source.html#l00033">body</a>, <a class="el" href="_player_respawn_8cs_source.html#l00048">currentRespawnPosition</a>, <a class="el" href="_player_respawn_8cs_source.html#l00052">currentRespawnRotation</a>, <a class="el" href="_player_respawn_8cs_source.html#l00066">deaths</a>, <a class="el" href="_player_respawn_8cs_source.html#l00028">fallThreshold</a>, <a class="el" href="_player_respawn_8cs_source.html#l00063">PlayerDiedEvent</a>, and <a class="el" href="_player_respawn_8cs_source.html#l00057">respawnRequested</a>.</p>
 
 </div>
 </div>
@@ -309,10 +318,10 @@ Private Attributes</h2></td></tr>
 
 <p>Clears any pending respawn request. </p>
 
-<p class="definition">Definition at line <a class="el" href="_player_respawn_8cs_source.html#l00165">165</a> of file <a class="el" href="_player_respawn_8cs_source.html">PlayerRespawn.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  166</span>    {</div>
-<div class="line"><span class="lineno">  167</span>        <a class="code hl_variable" href="#a6c06d3ffdd19219161ea848e292d165b">respawnRequested</a> = <span class="keyword">false</span>;</div>
-<div class="line"><span class="lineno">  168</span>    }</div>
+<p class="definition">Definition at line <a class="el" href="_player_respawn_8cs_source.html#l00171">171</a> of file <a class="el" href="_player_respawn_8cs_source.html">PlayerRespawn.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  172</span>    {</div>
+<div class="line"><span class="lineno">  173</span>        <a class="code hl_variable" href="#a6c06d3ffdd19219161ea848e292d165b">respawnRequested</a> = <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">  174</span>    }</div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="_player_respawn_8cs_source.html#l00057">respawnRequested</a>.</p>
 
@@ -344,17 +353,17 @@ Private Attributes</h2></td></tr>
 <p>Queues a respawn when this component is active and enabled. </p>
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="class_hazard_contact.html" title="Requests player respawning when a collider touches or remains inside this hazard.">HazardContact</a></dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="_player_respawn_8cs_source.html#l00123">123</a> of file <a class="el" href="_player_respawn_8cs_source.html">PlayerRespawn.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  124</span>    {</div>
-<div class="line"><span class="lineno">  125</span>        <span class="keywordflow">if</span> (isActiveAndEnabled)</div>
-<div class="line"><span class="lineno">  126</span>        {</div>
-<div class="line"><span class="lineno">  127</span>            <a class="code hl_variable" href="#a6c06d3ffdd19219161ea848e292d165b">respawnRequested</a> = <span class="keyword">true</span>;</div>
-<div class="line"><span class="lineno">  128</span>        }</div>
-<div class="line"><span class="lineno">  129</span>    }</div>
+<p class="definition">Definition at line <a class="el" href="_player_respawn_8cs_source.html#l00128">128</a> of file <a class="el" href="_player_respawn_8cs_source.html">PlayerRespawn.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  129</span>    {</div>
+<div class="line"><span class="lineno">  130</span>        <span class="keywordflow">if</span> (isActiveAndEnabled)</div>
+<div class="line"><span class="lineno">  131</span>        {</div>
+<div class="line"><span class="lineno">  132</span>            <a class="code hl_variable" href="#a6c06d3ffdd19219161ea848e292d165b">respawnRequested</a> = <span class="keyword">true</span>;</div>
+<div class="line"><span class="lineno">  133</span>        }</div>
+<div class="line"><span class="lineno">  134</span>    }</div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="_player_respawn_8cs_source.html#l00057">respawnRequested</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_hazard_contact_8cs_source.html#l00054">HazardContact.RespawnPlayer()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_hazard_contact_8cs_source.html#l00054">HazardContact.RespawnPlayer()</a>, and <a class="el" href="_placed_turret_lasers_8cs_source.html#l00221">PlacedTurretLasers.UpdateBullets()</a>.</p>
 
 </div>
 </div>
@@ -384,13 +393,13 @@ Private Attributes</h2></td></tr>
 <p>Sets future respawns to the original level-start pose without immediately moving the player. </p>
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="class_checkpoint_terminal.html" title="Lets a nearby player press F once to save a checkpoint or restore the level-start respawn location.">CheckpointTerminal</a></dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="_player_respawn_8cs_source.html#l00110">110</a> of file <a class="el" href="_player_respawn_8cs_source.html">PlayerRespawn.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  111</span>    {</div>
-<div class="line"><span class="lineno">  112</span>        <a class="code hl_variable" href="#a5f2cb6fd425ad44b624cd77a6dde8fff">currentRespawnPosition</a> = <a class="code hl_variable" href="#a9fff1604caf085aabe9b970c50c3e2ff">initialPosition</a>;</div>
-<div class="line"><span class="lineno">  113</span>        <a class="code hl_variable" href="#a5275f0db034b9483ae6129bfc955e01c">currentRespawnRotation</a> = <a class="code hl_variable" href="#a23e79693ca35e3a339da56a05ac87dfe">initialRotation</a>;</div>
-<div class="line"><span class="lineno">  114</span> </div>
-<div class="line"><span class="lineno">  115</span>        Debug.Log(<span class="stringliteral">&quot;Respawn location reset to level start!&quot;</span>);</div>
-<div class="line"><span class="lineno">  116</span>    }</div>
+<p class="definition">Definition at line <a class="el" href="_player_respawn_8cs_source.html#l00115">115</a> of file <a class="el" href="_player_respawn_8cs_source.html">PlayerRespawn.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  116</span>    {</div>
+<div class="line"><span class="lineno">  117</span>        <a class="code hl_variable" href="#a5f2cb6fd425ad44b624cd77a6dde8fff">currentRespawnPosition</a> = <a class="code hl_variable" href="#a9fff1604caf085aabe9b970c50c3e2ff">initialPosition</a>;</div>
+<div class="line"><span class="lineno">  118</span>        <a class="code hl_variable" href="#a5275f0db034b9483ae6129bfc955e01c">currentRespawnRotation</a> = <a class="code hl_variable" href="#a23e79693ca35e3a339da56a05ac87dfe">initialRotation</a>;</div>
+<div class="line"><span class="lineno">  119</span> </div>
+<div class="line"><span class="lineno">  120</span>        Debug.Log(<span class="stringliteral">&quot;Respawn location reset to level start!&quot;</span>);</div>
+<div class="line"><span class="lineno">  121</span>    }</div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="_player_respawn_8cs_source.html#l00048">currentRespawnPosition</a>, <a class="el" href="_player_respawn_8cs_source.html#l00052">currentRespawnRotation</a>, <a class="el" href="_player_respawn_8cs_source.html#l00038">initialPosition</a>, and <a class="el" href="_player_respawn_8cs_source.html#l00042">initialRotation</a>.</p>
 
@@ -430,19 +439,19 @@ Private Attributes</h2></td></tr>
 </dl>
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="class_checkpoint_terminal.html" title="Lets a nearby player press F once to save a checkpoint or restore the level-start respawn location.">CheckpointTerminal</a></dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="_player_respawn_8cs_source.html#l00091">91</a> of file <a class="el" href="_player_respawn_8cs_source.html">PlayerRespawn.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   92</span>    {</div>
-<div class="line"><span class="lineno">   93</span>        <span class="keywordflow">if</span> (checkpoint == <span class="keyword">null</span>)</div>
-<div class="line"><span class="lineno">   94</span>        {</div>
-<div class="line"><span class="lineno">   95</span>            Debug.LogWarning(<span class="stringliteral">&quot;Checkpoint position is missing!&quot;</span>);</div>
-<div class="line"><span class="lineno">   96</span>            <span class="keywordflow">return</span>;</div>
-<div class="line"><span class="lineno">   97</span>        }</div>
-<div class="line"><span class="lineno">   98</span> </div>
-<div class="line"><span class="lineno">   99</span>        <a class="code hl_variable" href="#a5f2cb6fd425ad44b624cd77a6dde8fff">currentRespawnPosition</a> = checkpoint.position;</div>
-<div class="line"><span class="lineno">  100</span>        <a class="code hl_variable" href="#a5275f0db034b9483ae6129bfc955e01c">currentRespawnRotation</a> = checkpoint.rotation;</div>
-<div class="line"><span class="lineno">  101</span> </div>
-<div class="line"><span class="lineno">  102</span>        Debug.Log(<span class="stringliteral">&quot;Checkpoint saved!&quot;</span>);</div>
-<div class="line"><span class="lineno">  103</span>    }</div>
+<p class="definition">Definition at line <a class="el" href="_player_respawn_8cs_source.html#l00096">96</a> of file <a class="el" href="_player_respawn_8cs_source.html">PlayerRespawn.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   97</span>    {</div>
+<div class="line"><span class="lineno">   98</span>        <span class="keywordflow">if</span> (checkpoint == <span class="keyword">null</span>)</div>
+<div class="line"><span class="lineno">   99</span>        {</div>
+<div class="line"><span class="lineno">  100</span>            Debug.LogWarning(<span class="stringliteral">&quot;Checkpoint position is missing!&quot;</span>);</div>
+<div class="line"><span class="lineno">  101</span>            <span class="keywordflow">return</span>;</div>
+<div class="line"><span class="lineno">  102</span>        }</div>
+<div class="line"><span class="lineno">  103</span> </div>
+<div class="line"><span class="lineno">  104</span>        <a class="code hl_variable" href="#a5f2cb6fd425ad44b624cd77a6dde8fff">currentRespawnPosition</a> = checkpoint.position;</div>
+<div class="line"><span class="lineno">  105</span>        <a class="code hl_variable" href="#a5275f0db034b9483ae6129bfc955e01c">currentRespawnRotation</a> = checkpoint.rotation;</div>
+<div class="line"><span class="lineno">  106</span> </div>
+<div class="line"><span class="lineno">  107</span>        Debug.Log(<span class="stringliteral">&quot;Checkpoint saved!&quot;</span>);</div>
+<div class="line"><span class="lineno">  108</span>    }</div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="_player_respawn_8cs_source.html#l00048">currentRespawnPosition</a>, and <a class="el" href="_player_respawn_8cs_source.html#l00052">currentRespawnRotation</a>.</p>
 
@@ -475,7 +484,7 @@ Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="_player_respawn_8cs_source.html#l00033">33</a> of file <a class="el" href="_player_respawn_8cs_source.html">PlayerRespawn.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_player_respawn_8cs_source.html#l00068">Awake()</a>, and <a class="el" href="_player_respawn_8cs_source.html#l00134">FixedUpdate()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_player_respawn_8cs_source.html#l00071">Awake()</a>, and <a class="el" href="_player_respawn_8cs_source.html#l00139">FixedUpdate()</a>.</p>
 
 </div>
 </div>
@@ -503,7 +512,7 @@ Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="_player_respawn_8cs_source.html#l00048">48</a> of file <a class="el" href="_player_respawn_8cs_source.html">PlayerRespawn.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_player_respawn_8cs_source.html#l00068">Awake()</a>, <a class="el" href="_player_respawn_8cs_source.html#l00134">FixedUpdate()</a>, <a class="el" href="_player_respawn_8cs_source.html#l00110">ResetToStart()</a>, and <a class="el" href="_player_respawn_8cs_source.html#l00091">SetCheckpoint()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_player_respawn_8cs_source.html#l00071">Awake()</a>, <a class="el" href="_player_respawn_8cs_source.html#l00139">FixedUpdate()</a>, <a class="el" href="_player_respawn_8cs_source.html#l00115">ResetToStart()</a>, and <a class="el" href="_player_respawn_8cs_source.html#l00096">SetCheckpoint()</a>.</p>
 
 </div>
 </div>
@@ -531,7 +540,35 @@ Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="_player_respawn_8cs_source.html#l00052">52</a> of file <a class="el" href="_player_respawn_8cs_source.html">PlayerRespawn.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_player_respawn_8cs_source.html#l00068">Awake()</a>, <a class="el" href="_player_respawn_8cs_source.html#l00134">FixedUpdate()</a>, <a class="el" href="_player_respawn_8cs_source.html#l00110">ResetToStart()</a>, and <a class="el" href="_player_respawn_8cs_source.html#l00091">SetCheckpoint()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_player_respawn_8cs_source.html#l00071">Awake()</a>, <a class="el" href="_player_respawn_8cs_source.html#l00139">FixedUpdate()</a>, <a class="el" href="_player_respawn_8cs_source.html#l00115">ResetToStart()</a>, and <a class="el" href="_player_respawn_8cs_source.html#l00096">SetCheckpoint()</a>.</p>
+
+</div>
+</div>
+<a id="a0b4db984846e9602081d8fe6becb005e" name="a0b4db984846e9602081d8fe6becb005e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0b4db984846e9602081d8fe6becb005e">&#9670;&#160;</a></span>deaths</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int PlayerRespawn.deaths</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Number of respawns since this player was initialized. </p>
+
+<p class="definition">Definition at line <a class="el" href="_player_respawn_8cs_source.html#l00066">66</a> of file <a class="el" href="_player_respawn_8cs_source.html">PlayerRespawn.cs</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="_player_respawn_8cs_source.html#l00071">Awake()</a>, <a class="el" href="_player_respawn_8cs_source.html#l00139">FixedUpdate()</a>, and <a class="el" href="_level_stats_8cs_source.html#l00020">LevelStats.Update()</a>.</p>
 
 </div>
 </div>
@@ -559,7 +596,7 @@ Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="_player_respawn_8cs_source.html#l00028">28</a> of file <a class="el" href="_player_respawn_8cs_source.html">PlayerRespawn.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_player_respawn_8cs_source.html#l00134">FixedUpdate()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_player_respawn_8cs_source.html#l00139">FixedUpdate()</a>.</p>
 
 </div>
 </div>
@@ -587,7 +624,7 @@ Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="_player_respawn_8cs_source.html#l00038">38</a> of file <a class="el" href="_player_respawn_8cs_source.html">PlayerRespawn.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_player_respawn_8cs_source.html#l00068">Awake()</a>, and <a class="el" href="_player_respawn_8cs_source.html#l00110">ResetToStart()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_player_respawn_8cs_source.html#l00071">Awake()</a>, and <a class="el" href="_player_respawn_8cs_source.html#l00115">ResetToStart()</a>.</p>
 
 </div>
 </div>
@@ -615,7 +652,7 @@ Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="_player_respawn_8cs_source.html#l00042">42</a> of file <a class="el" href="_player_respawn_8cs_source.html">PlayerRespawn.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_player_respawn_8cs_source.html#l00068">Awake()</a>, and <a class="el" href="_player_respawn_8cs_source.html#l00110">ResetToStart()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_player_respawn_8cs_source.html#l00071">Awake()</a>, and <a class="el" href="_player_respawn_8cs_source.html#l00115">ResetToStart()</a>.</p>
 
 </div>
 </div>
@@ -643,7 +680,7 @@ Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="_player_respawn_8cs_source.html#l00057">57</a> of file <a class="el" href="_player_respawn_8cs_source.html">PlayerRespawn.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_player_respawn_8cs_source.html#l00134">FixedUpdate()</a>, <a class="el" href="_player_respawn_8cs_source.html#l00165">OnDisable()</a>, and <a class="el" href="_player_respawn_8cs_source.html#l00123">RequestRespawn()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_player_respawn_8cs_source.html#l00139">FixedUpdate()</a>, <a class="el" href="_player_respawn_8cs_source.html#l00171">OnDisable()</a>, and <a class="el" href="_player_respawn_8cs_source.html#l00128">RequestRespawn()</a>.</p>
 
 </div>
 </div>
@@ -671,7 +708,7 @@ Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="_player_respawn_8cs_source.html#l00022">22</a> of file <a class="el" href="_player_respawn_8cs_source.html">PlayerRespawn.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_player_respawn_8cs_source.html#l00068">Awake()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_player_respawn_8cs_source.html#l00071">Awake()</a>.</p>
 
 </div>
 </div>
@@ -701,7 +738,7 @@ Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="_player_respawn_8cs_source.html#l00063">63</a> of file <a class="el" href="_player_respawn_8cs_source.html">PlayerRespawn.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_player_respawn_8cs_source.html#l00134">FixedUpdate()</a>, <a class="el" href="_warp_audio_8cs_source.html#l00179">WarpAudio.OnDisable()</a>, and <a class="el" href="_warp_audio_8cs_source.html#l00170">WarpAudio.OnEnable()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_player_respawn_8cs_source.html#l00139">FixedUpdate()</a>, <a class="el" href="_warp_audio_8cs_source.html#l00179">WarpAudio.OnDisable()</a>, and <a class="el" href="_warp_audio_8cs_source.html#l00170">WarpAudio.OnEnable()</a>.</p>
 
 </div>
 </div>

@@ -8,9 +8,12 @@ using UnityEngine.Rendering;
 public class SwapDistortion : MonoBehaviour
 {
 
+    /// <summary>Post-processing volume whose weight is pulsed.</summary>
     [SerializeField] private Volume volume;
+    /// <summary>Duration of the distortion pulse in seconds.</summary>
     [SerializeField] private float pulseDuration = 0.4f;
 
+    /// <summary>Subscribes to successful time swaps.</summary>
     private void OnEnable()
     {
 
@@ -18,6 +21,7 @@ public class SwapDistortion : MonoBehaviour
 
     }
 
+    /// <summary>Unsubscribes from successful time swaps.</summary>
     private void OnDisable()
     {
 
@@ -25,6 +29,8 @@ public class SwapDistortion : MonoBehaviour
 
     }
 
+    /// <summary>Restarts the distortion pulse after a successful swap.</summary>
+    /// <param name="inPast">Whether the new timeline is the past; the pulse is the same in either timeline.</param>
     private void OnSwap(bool inPast)
     {
 
@@ -33,6 +39,8 @@ public class SwapDistortion : MonoBehaviour
 
     }
 
+    /// <summary>Raises and lowers the volume weight, then resets it.</summary>
+    /// <returns>Coroutine iterator yielding once per frame during the pulse.</returns>
     private IEnumerator Pulse()
     {
 

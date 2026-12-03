@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">Timefall
    </div>
-   <div id="projectbrief">AstroGames - COMP3770 Milestone 3 code documentation</div>
+   <div id="projectbrief">AstroGames - COMP3770 Milestone 4 code documentation</div>
   </td>
  </tr>
  </tbody>
@@ -145,6 +145,28 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('index.html',''
 <td class="markdownTableBodyNone"><a class="el" href="class_n_p_c_interaction.html" title="Shows paged NPC dialogue when a nearby player presses F.">NPCInteraction</a>  </td><td class="markdownTableBodyNone">Displays <a class="el" href="class_dialogue_page.html" title="Stores one dialogue page and its optional audio clip for an NPC conversation.">DialoguePage</a> text and audio when a nearby player presses F.  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><a class="el" href="class_dialogue_page.html" title="Stores one dialogue page and its optional audio clip for an NPC conversation.">DialoguePage</a>  </td><td class="markdownTableBodyNone">Stores dialogue text and optional audio for <a class="el" href="class_n_p_c_interaction.html" title="Shows paged NPC dialogue when a nearby player presses F.">NPCInteraction</a>.  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><a class="el" href="class_coin_counter.html" title="Creates the level&#39;s coins and displays the number collected this run.">CoinCounter</a>  </td><td class="markdownTableBodyNone">Creates coin pickups and displays the collected count.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><a class="el" href="class_coin_pickup.html" title="Collects a coin once when the player touches its trigger.">CoinPickup</a>  </td><td class="markdownTableBodyNone">Animates a coin and notifies <a class="el" href="class_coin_counter.html" title="Creates the level&#39;s coins and displays the number collected this run.">CoinCounter</a> when the player collects it.  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><a class="el" href="class_falling_platform.html" title="Causes a platform to drop a short time after the player lands on it. Platform respawns after a delay.">FallingPlatform</a>  </td><td class="markdownTableBodyNone">Drops after player contact and resets after a delay.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><a class="el" href="class_level_exit_terminal.html" title="Lets a nearby player press F to finish the level and load the next one.">LevelExitTerminal</a>  </td><td class="markdownTableBodyNone">Loads the next level or returns to the main menu when the player uses the exit.  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><a class="el" href="class_level_stats.html" title="Tracks time player has spent in level and the number of deaths.">LevelStats</a>  </td><td class="markdownTableBodyNone">Displays elapsed level time and the <a class="el" href="class_player_respawn.html" title="Respawns the player at the level start or a saved checkpoint after a hazard contact or fall.">PlayerRespawn</a> death count.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><a class="el" href="class_moving_platform.html" title="Moves a platform back and forth and carries a player in contact above it.">MovingPlatform</a>  </td><td class="markdownTableBodyNone">Travels between endpoints and carries a player standing on it.  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><a class="el" href="class_placed_turret_lasers.html" title="Tracks the player before firing a moving projectile from each placed turret tile.">PlacedTurretLasers</a>  </td><td class="markdownTableBodyNone">Tracks the player with a warning beam and fires projectiles from placed turret cells.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><a class="el" href="class_player_animation.html" title="Drives the player&#39;s Animator from movement: idle, run, jump, fall and death. Also flips the sprite to...">PlayerAnimation</a>  </td><td class="markdownTableBodyNone">Updates player animation parameters and handles death animation state.  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><a class="el" href="class_sound_manager.html" title="Controls the games volume from the pause menu button and slider.">SoundManager</a>  </td><td class="markdownTableBodyNone">Applies pause-menu volume and mute settings.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><a class="el" href="class_swap_distortion.html" title="Distorts screen when player uses warp ability.">SwapDistortion</a>  </td><td class="markdownTableBodyNone">Pulses a post-processing volume after a successful time swap.  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><a class="el" href="class_swap_fail_animation.html" title="Flashes the player red and shakes the camera when a swap fails.">SwapFailAnimation</a>  </td><td class="markdownTableBodyNone">Flashes the player and triggers a camera impulse after a failed time swap.  </td></tr>
 </table>
 </div></div><!-- PageDoc -->
 <a href="doxygen_crawl.html"></a>

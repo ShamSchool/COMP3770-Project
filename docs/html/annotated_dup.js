@@ -1,17 +1,28 @@
 var annotated_dup =
 [
     [ "CheckpointTerminal", "class_checkpoint_terminal.html", "class_checkpoint_terminal" ],
+    [ "CoinCounter", "class_coin_counter.html", "class_coin_counter" ],
+    [ "CoinPickup", "class_coin_pickup.html", "class_coin_pickup" ],
     [ "DialoguePage", "class_dialogue_page.html", "class_dialogue_page" ],
     [ "EnemyMovement", "class_enemy_movement.html", "class_enemy_movement" ],
+    [ "FallingPlatform", "class_falling_platform.html", "class_falling_platform" ],
     [ "HazardContact", "class_hazard_contact.html", "class_hazard_contact" ],
     [ "LevelButton", "class_level_button.html", "class_level_button" ],
+    [ "LevelExitTerminal", "class_level_exit_terminal.html", "class_level_exit_terminal" ],
+    [ "LevelStats", "class_level_stats.html", "class_level_stats" ],
     [ "MainMenu", "class_main_menu.html", "class_main_menu" ],
     [ "MovingBackground", "class_moving_background.html", "class_moving_background" ],
+    [ "MovingPlatform", "class_moving_platform.html", "class_moving_platform" ],
     [ "MovingProps", "class_moving_props.html", "class_moving_props" ],
     [ "NPCInteraction", "class_n_p_c_interaction.html", "class_n_p_c_interaction" ],
     [ "PauseMenu", "class_pause_menu.html", "class_pause_menu" ],
+    [ "PlacedTurretLasers", "class_placed_turret_lasers.html", "class_placed_turret_lasers" ],
+    [ "PlayerAnimation", "class_player_animation.html", "class_player_animation" ],
     [ "PlayerMovement", "class_player_movement.html", "class_player_movement" ],
     [ "PlayerRespawn", "class_player_respawn.html", "class_player_respawn" ],
+    [ "SoundManager", "class_sound_manager.html", "class_sound_manager" ],
+    [ "SwapDistortion", "class_swap_distortion.html", "class_swap_distortion" ],
+    [ "SwapFailAnimation", "class_swap_fail_animation.html", "class_swap_fail_animation" ],
     [ "TimeWarpManager", "class_time_warp_manager.html", "class_time_warp_manager" ],
     [ "WarpAudio", "class_warp_audio.html", "class_warp_audio" ]
 ];

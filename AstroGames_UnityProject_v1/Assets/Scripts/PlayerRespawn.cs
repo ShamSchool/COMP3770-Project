@@ -62,6 +62,7 @@ public class PlayerRespawn : MonoBehaviour
     /// <seealso cref="WarpAudio.PlayDeath"/>
     public static event System.Action PlayerDiedEvent;
 
+    /// <summary>Number of respawns since this player was initialized.</summary>
     public static int deaths;
 
     /// <summary>

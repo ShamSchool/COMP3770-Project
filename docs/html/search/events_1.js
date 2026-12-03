@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['timeswappedevent_0',['TimeSwappedEvent',['../class_time_warp_manager.html#aba7effcbc2501280492a77e66c813333',1,'TimeWarpManager']]]
+  ['swapfailedevent_0',['SwapFailedEvent',['../class_time_warp_manager.html#a736104d161cd333419f7dd3b0701356f',1,'TimeWarpManager']]]
 ];

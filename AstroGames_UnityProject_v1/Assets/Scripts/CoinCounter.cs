@@ -5,12 +5,18 @@ using UnityEngine.UI;
 /// <summary>Creates the level's coins and displays the number collected this run.</summary>
 public class CoinCounter : MonoBehaviour
 {
+    /// <summary>World positions at which coins are created.</summary>
     [SerializeField] private Vector2[] coinPositions;
+    /// <summary>Text displaying collected and total coins.</summary>
     private TMP_Text counterText;
+    /// <summary>Number of coins collected this run.</summary>
     private int collected;
+    /// <summary>Generated sprite shared by the coins.</summary>
     private Sprite coinSprite;
+    /// <summary>Generated texture used by the coin sprite.</summary>
     private Texture2D coinTexture;
 
+    /// <summary>Creates the counter, coin sprite and pickups, then initializes the display.</summary>
     private void Start()
     {
         CreateCounter();
@@ -31,12 +37,14 @@ public class CoinCounter : MonoBehaviour
         UpdateCounter();
     }
 
+    /// <summary>Increments the collected count and refreshes the display.</summary>
     public void CollectCoin()
     {
         collected++;
         UpdateCounter();
     }
 
+    /// <summary>Builds the screen-space coin counter UI.</summary>
     private void CreateCounter()
     {
         GameObject canvasObject = new GameObject("Coin Counter UI", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler));
@@ -72,11 +80,13 @@ public class CoinCounter : MonoBehaviour
         counterText.raycastTarget = false;
     }
 
+    /// <summary>Updates the counter text if it exists.</summary>
     private void UpdateCounter()
     {
         if (counterText != null) counterText.text = "Coins: " + collected + " / " + coinPositions.Length;
     }
 
+    /// <summary>Generates the texture and sprite used by the pickups.</summary>
     private void CreateCoinSprite()
     {
         const int size = 32;
@@ -98,6 +108,7 @@ public class CoinCounter : MonoBehaviour
         coinSprite = Sprite.Create(coinTexture, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), 40f);
     }
 
+    /// <summary>Destroys the generated sprite and texture.</summary>
     private void OnDestroy()
     {
         if (coinSprite != null) Destroy(coinSprite);

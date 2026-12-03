@@ -16,3 +16,14 @@
 | MovingProps | Moves and wraps UI props using RectTransform. |
 | NPCInteraction | Displays DialoguePage text and audio when a nearby player presses F. |
 | DialoguePage | Stores dialogue text and optional audio for NPCInteraction. |
+| CoinCounter | Creates coin pickups and displays the collected count. |
+| CoinPickup | Animates a coin and notifies CoinCounter when the player collects it. |
+| FallingPlatform | Drops after player contact and resets after a delay. |
+| LevelExitTerminal | Loads the next level or returns to the main menu when the player uses the exit. |
+| LevelStats | Displays elapsed level time and the PlayerRespawn death count. |
+| MovingPlatform | Travels between endpoints and carries a player standing on it. |
+| PlacedTurretLasers | Tracks the player with a warning beam and fires projectiles from placed turret cells. |
+| PlayerAnimation | Updates player animation parameters and handles death animation state. |
+| SoundManager | Applies pause-menu volume and mute settings. |
+| SwapDistortion | Pulses a post-processing volume after a successful time swap. |
+| SwapFailAnimation | Flashes the player and triggers a camera impulse after a failed time swap. |

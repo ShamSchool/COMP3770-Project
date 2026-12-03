@@ -132,6 +132,8 @@ public class EnemyMovement : MonoBehaviour
 
     }
 
+    /// <summary>Requests a respawn when the enemy collides with the player.</summary>
+    /// <param name="collision">Collision whose object is checked for the Player tag.</param>
     private void OnCollisionEnter2D(Collision2D collision)
     {
         

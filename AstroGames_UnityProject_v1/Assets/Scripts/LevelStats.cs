@@ -8,11 +8,15 @@ using TMPro;
 public class LevelStats : MonoBehaviour
 {
 
+    /// <summary>Label displaying elapsed level time.</summary>
     [SerializeField] private TMP_Text timeText;
+    /// <summary>Label displaying the player death count.</summary>
     [SerializeField] private TMP_Text deathsText;
 
+    /// <summary>Player reference declared by this component; currently unused.</summary>
     private PlayerRespawn player;
 
+    /// <summary>Displays elapsed level time and the current static death count.</summary>
     private void Update()
     {
 

@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['nextdialoguepage_0',['NextDialoguePage',['../class_n_p_c_interaction.html#a4b7dc363f86d9e10214b30eb74548574',1,'NPCInteraction']]]
+  ['makemusicsource_0',['MakeMusicSource',['../class_warp_audio.html#a8e96982ffc6f647c2da1e45c18a5696e',1,'WarpAudio']]],
+  ['move_1',['Move',['../class_player_movement.html#a103c4b84aafbd438907244877839ec73',1,'PlayerMovement']]]
 ];

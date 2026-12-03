@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">Timefall
    </div>
-   <div id="projectbrief">AstroGames - COMP3770 Milestone 3 code documentation</div>
+   <div id="projectbrief">AstroGames - COMP3770 Milestone 4 code documentation</div>
   </td>
  </tr>
  </tbody>
@@ -131,6 +131,8 @@ Private Member Functions</h2></td></tr>
 <tr class="memdesc:a0b86b4146914c88876392b3e86fd43f2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Applies horizontal velocity and checks whether to reverse direction.  <br /></td></tr>
 <tr class="memitem:a2d45926c8866be578fd9630db95611e2" id="r_a2d45926c8866be578fd9630db95611e2"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a2d45926c8866be578fd9630db95611e2">SetDirection</a> ()</td></tr>
 <tr class="memdesc:a2d45926c8866be578fd9630db95611e2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Uses a box cast and downward raycast to turn at obstacles or missing ground.  <br /></td></tr>
+<tr class="memitem:acff9951f30e457a8e5fb80e2048da6c4" id="r_acff9951f30e457a8e5fb80e2048da6c4"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#acff9951f30e457a8e5fb80e2048da6c4">OnCollisionEnter2D</a> (Collision2D collision)</td></tr>
+<tr class="memdesc:acff9951f30e457a8e5fb80e2048da6c4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Requests a respawn when the enemy collides with the player.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private Attributes</h2></td></tr>
@@ -200,6 +202,51 @@ Private Attributes</h2></td></tr>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="_enemy_movement_8cs_source.html#l00030">currentDirection</a>, <a class="el" href="_enemy_movement_8cs_source.html#l00042">movement</a>, <a class="el" href="_enemy_movement_8cs_source.html#l00013">rigidBody</a>, <a class="el" href="_enemy_movement_8cs_source.html#l00074">SetDirection()</a>, and <a class="el" href="_enemy_movement_8cs_source.html#l00022">speed</a>.</p>
 
+</div>
+</div>
+<a id="acff9951f30e457a8e5fb80e2048da6c4" name="acff9951f30e457a8e5fb80e2048da6c4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acff9951f30e457a8e5fb80e2048da6c4">&#9670;&#160;</a></span>OnCollisionEnter2D()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void EnemyMovement.OnCollisionEnter2D </td>
+          <td>(</td>
+          <td class="paramtype">Collision2D</td>          <td class="paramname"><span class="paramname"><em>collision</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Requests a respawn when the enemy collides with the player. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">collision</td><td>Collision whose object is checked for the Player tag.</td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="_enemy_movement_8cs_source.html#l00137">137</a> of file <a class="el" href="_enemy_movement_8cs_source.html">EnemyMovement.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  138</span>    {</div>
+<div class="line"><span class="lineno">  139</span>        </div>
+<div class="line"><span class="lineno">  140</span>        <span class="keywordflow">if</span> (collision.gameObject.CompareTag(<span class="stringliteral">&quot;Player&quot;</span>))</div>
+<div class="line"><span class="lineno">  141</span>        {</div>
+<div class="line"><span class="lineno">  142</span> </div>
+<div class="line"><span class="lineno">  143</span>            collision.gameObject.GetComponent&lt;PlayerRespawn&gt;().RequestRespawn();</div>
+<div class="line"><span class="lineno">  144</span> </div>
+<div class="line"><span class="lineno">  145</span>        }</div>
+<div class="line"><span class="lineno">  146</span> </div>
+<div class="line"><span class="lineno">  147</span>    }</div>
+</div><!-- fragment -->
 </div>
 </div>
 <a id="a2d45926c8866be578fd9630db95611e2" name="a2d45926c8866be578fd9630db95611e2"></a>

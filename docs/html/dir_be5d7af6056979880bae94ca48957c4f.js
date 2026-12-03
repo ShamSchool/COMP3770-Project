@@ -1,15 +1,27 @@
 var dir_be5d7af6056979880bae94ca48957c4f =
 [
     [ "CheckpointTerminal.cs", "_checkpoint_terminal_8cs_source.html", null ],
+    [ "CoinCounter.cs", "_coin_counter_8cs_source.html", null ],
+    [ "CoinPickup.cs", "_coin_pickup_8cs_source.html", null ],
     [ "EnemyMovement.cs", "_enemy_movement_8cs_source.html", null ],
+    [ "FallingPlatform.cs", "_falling_platform_8cs_source.html", null ],
     [ "HazardContact.cs", "_hazard_contact_8cs_source.html", null ],
     [ "LevelButton.cs", "_level_button_8cs_source.html", null ],
+    [ "LevelExitTerminal.cs", "_level_exit_terminal_8cs_source.html", null ],
+    [ "LevelStats.cs", "_level_stats_8cs_source.html", null ],
     [ "MainMenu.cs", "_main_menu_8cs_source.html", null ],
     [ "MovingBackground.cs", "_moving_background_8cs_source.html", null ],
+    [ "MovingPlatform.cs", "_moving_platform_8cs_source.html", null ],
     [ "MovingProps.cs", "_moving_props_8cs_source.html", null ],
     [ "NPCInteraction.cs", "_n_p_c_interaction_8cs_source.html", null ],
     [ "PauseMenu.cs", "_pause_menu_8cs_source.html", null ],
+    [ "PlacedTurretLasers.cs", "_placed_turret_lasers_8cs_source.html", null ],
+    [ "PlayerAnimation.cs", "_player_animation_8cs_source.html", null ],
+    [ "PlayerMovement.cs", "_player_movement_8cs_source.html", null ],
     [ "PlayerRespawn.cs", "_player_respawn_8cs_source.html", null ],
+    [ "SoundManager.cs", "_sound_manager_8cs_source.html", null ],
+    [ "SwapDistortion.cs", "_swap_distortion_8cs_source.html", null ],
+    [ "SwapFailAnimation.cs", "_swap_fail_animation_8cs_source.html", null ],
     [ "TimeWarpManager.cs", "_time_warp_manager_8cs_source.html", null ],
     [ "WarpAudio.cs", "_warp_audio_8cs_source.html", null ]
 ];

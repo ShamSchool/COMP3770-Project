@@ -7,42 +7,70 @@ using UnityEngine.Tilemaps;
 [RequireComponent(typeof(Tilemap))]
 public class PlacedTurretLasers : MonoBehaviour
 {
+    /// <summary>Tilemap cells containing turrets.</summary>
     [SerializeField] private Vector3Int[] turretCells;
+    /// <summary>Maximum targeting and projectile travel distance.</summary>
     [SerializeField, Min(0.1f)] private float range = 7f;
+    /// <summary>Duration of the aiming warning before firing, in seconds.</summary>
     [SerializeField, Min(0.1f)] private float warningTime = 1.5f;
+    /// <summary>Duration of the firing phase, in seconds.</summary>
     [SerializeField, Min(0.1f)] private float fireTime = 0.4f;
+    /// <summary>Delay before a turret can acquire another target, in seconds.</summary>
     [SerializeField, Min(0.1f)] private float cooldownTime = 2f;
+    /// <summary>Layers that block turret targeting and projectiles.</summary>
     [SerializeField] private LayerMask blockingLayers = 1 << 3;
+    /// <summary>Projectile speed in world units per second.</summary>
     [SerializeField, Min(0.1f)] private float bulletSpeed = 12f;
 
+    /// <summary>Stages of a turret firing cycle: waiting, warning, firing and cooldown.</summary>
     private enum Phase { Waiting, Warning, Firing, Cooldown }
 
+    /// <summary>Runtime state and warning beam for one placed turret.</summary>
     private sealed class Turret
     {
+        /// <summary>World-space origin of the turret beam and projectile.</summary>
         public Vector2 Origin;
+        /// <summary>Renderer used for the targeting warning.</summary>
         public LineRenderer Beam;
+        /// <summary>Current firing-cycle stage.</summary>
         public Phase Phase;
+        /// <summary>Seconds remaining in the current timed phase.</summary>
         public float TimeRemaining;
+        /// <summary>Current normalized aim direction.</summary>
         public Vector2 Direction;
     }
 
+    /// <summary>Runtime state and visual for a moving turret projectile.</summary>
     private sealed class Bullet
     {
+        /// <summary>Current world-space projectile position.</summary>
         public Vector2 Position;
+        /// <summary>Normalized projectile travel direction.</summary>
         public Vector2 Direction;
+        /// <summary>Remaining projectile travel distance.</summary>
         public float Remaining;
+        /// <summary>Line renderer displaying the projectile.</summary>
         public LineRenderer Renderer;
     }
 
+    /// <summary>Active turret projectiles.</summary>
     private readonly List<Bullet> bullets = new List<Bullet>();
+    /// <summary>Runtime state for each configured turret cell.</summary>
     private Turret[] turrets;
+    /// <summary>Shared material created for warning beams and projectiles.</summary>
     private Material beamMaterial;
+    /// <summary>Player currently considered for targeting and projectile hits.</summary>
     private PlayerRespawn player;
+    /// <summary>Physics filter for blocking layers.</summary>
     private ContactFilter2D wallFilter;
+    /// <summary>Physics filter used to search for non-trigger player hits.</summary>
     private readonly ContactFilter2D playerFilter = new ContactFilter2D { useTriggers = false };
+    /// <summary>Buffer for the first blocking raycast hit.</summary>
     private readonly RaycastHit2D[] wallHits = new RaycastHit2D[1];
+    /// <summary>Buffer for projectile raycast hits checked against the player.</summary>
     private readonly List<RaycastHit2D> playerHits = new List<RaycastHit2D>();
 
+    /// <summary>Initializes filters, material and per-cell turret warning beams.</summary>
     private void Start()
     {
         var tilemap = GetComponent<Tilemap>();
@@ -76,6 +104,7 @@ public class PlacedTurretLasers : MonoBehaviour
         }
     }
 
+    /// <summary>Finds the player if needed, then advances turrets and projectiles.</summary>
     private void FixedUpdate()
     {
         if (turrets == null) return;
@@ -88,6 +117,8 @@ public class PlacedTurretLasers : MonoBehaviour
         UpdateBullets();
     }
 
+    /// <summary>Acquires a visible target to the left, advances the firing cycle and updates the warning beam.</summary>
+    /// <param name="turret">Turret state to advance.</param>
     private void UpdateTurret(Turret turret)
     {
         if (turret.Phase == Phase.Cooldown)
@@ -168,6 +199,8 @@ public class PlacedTurretLasers : MonoBehaviour
         beam.startColor = beam.endColor = new Color(1f, 0.75f, 0.1f, 0.8f);
     }
 
+    /// <summary>Creates a projectile and its visual at the turret origin.</summary>
+    /// <param name="turret">Turret providing the origin and aim direction.</param>
     private void FireBullet(Turret turret)
     {
         GameObject shot = new GameObject("Turret projectile");
@@ -184,6 +217,7 @@ public class PlacedTurretLasers : MonoBehaviour
         bullets.Add(new Bullet { Position = turret.Origin, Direction = turret.Direction, Remaining = range, Renderer = visual });
     }
 
+    /// <summary>Moves projectiles, checks walls and the player, and removes completed shots.</summary>
     private void UpdateBullets()
     {
         for (int i = bullets.Count - 1; i >= 0; i--)
@@ -216,12 +250,15 @@ public class PlacedTurretLasers : MonoBehaviour
         }
     }
 
+    /// <summary>Returns a turret to waiting and hides its warning beam.</summary>
+    /// <param name="turret">Turret whose warning is cancelled.</param>
     private static void CancelWarning(Turret turret)
     {
         turret.Phase = Phase.Waiting;
         turret.Beam.enabled = false;
     }
 
+    /// <summary>Removes active projectiles and resets turret warning states.</summary>
     private void OnDisable()
     {
         foreach (var bullet in bullets)
@@ -235,6 +272,7 @@ public class PlacedTurretLasers : MonoBehaviour
         }
     }
 
+    /// <summary>Destroys the generated beam material.</summary>
     private void OnDestroy()
     {
         if (beamMaterial != null) Destroy(beamMaterial);
