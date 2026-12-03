@@ -114,7 +114,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('class_placed_t
 </div><!--header-->
 <div class="contents">
 
-<p>Tracks the player before firing a moving projectile from each placed turret tile.  
+<p>Repeatedly fires projectiles straight left from each placed turret tile.  
  <a href="#details">More...</a></p>
 <div class="dynheader">
 Inheritance diagram for PlacedTurretLasers:</div>
@@ -146,7 +146,7 @@ Private Member Functions</h2></td></tr>
 <tr class="memitem:a7820d128ef5f13b4c87fa7f9b04177fb" id="r_a7820d128ef5f13b4c87fa7f9b04177fb"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a7820d128ef5f13b4c87fa7f9b04177fb">FixedUpdate</a> ()</td></tr>
 <tr class="memdesc:a7820d128ef5f13b4c87fa7f9b04177fb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finds the player if needed, then advances turrets and projectiles.  <br /></td></tr>
 <tr class="memitem:a006e4fd40300b2cfd04287200bdcfc08" id="r_a006e4fd40300b2cfd04287200bdcfc08"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a006e4fd40300b2cfd04287200bdcfc08">UpdateTurret</a> (<a class="el" href="class_placed_turret_lasers_1_1_turret.html">Turret</a> turret)</td></tr>
-<tr class="memdesc:a006e4fd40300b2cfd04287200bdcfc08"><td class="mdescLeft">&#160;</td><td class="mdescRight">Acquires a visible target to the left, advances the firing cycle and updates the warning beam.  <br /></td></tr>
+<tr class="memdesc:a006e4fd40300b2cfd04287200bdcfc08"><td class="mdescLeft">&#160;</td><td class="mdescRight">Advances the firing cycle and updates the straight-ahead warning beam.  <br /></td></tr>
 <tr class="memitem:ae5e3df310a7a5d23a748fe8f30b8714a" id="r_ae5e3df310a7a5d23a748fe8f30b8714a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ae5e3df310a7a5d23a748fe8f30b8714a">FireBullet</a> (<a class="el" href="class_placed_turret_lasers_1_1_turret.html">Turret</a> turret)</td></tr>
 <tr class="memdesc:ae5e3df310a7a5d23a748fe8f30b8714a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a projectile and its visual at the turret origin.  <br /></td></tr>
 <tr class="memitem:a4faa00168737e2fc383701179b84fbc7" id="r_a4faa00168737e2fc383701179b84fbc7"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a4faa00168737e2fc383701179b84fbc7">UpdateBullets</a> ()</td></tr>
@@ -156,25 +156,20 @@ Private Member Functions</h2></td></tr>
 <tr class="memitem:a9f2bcc1db4f4e672dcc48c3900ebcde7" id="r_a9f2bcc1db4f4e672dcc48c3900ebcde7"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a9f2bcc1db4f4e672dcc48c3900ebcde7">OnDestroy</a> ()</td></tr>
 <tr class="memdesc:a9f2bcc1db4f4e672dcc48c3900ebcde7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destroys the generated beam material.  <br /></td></tr>
 </table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-pri-static-methods" class="groupheader"><a id="pri-static-methods" name="pri-static-methods"></a>
-Static Private Member Functions</h2></td></tr>
-<tr class="memitem:a0ff7e359b0c88de50073b18330625531" id="r_a0ff7e359b0c88de50073b18330625531"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a0ff7e359b0c88de50073b18330625531">CancelWarning</a> (<a class="el" href="class_placed_turret_lasers_1_1_turret.html">Turret</a> turret)</td></tr>
-<tr class="memdesc:a0ff7e359b0c88de50073b18330625531"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a turret to waiting and hides its warning beam.  <br /></td></tr>
-</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private Attributes</h2></td></tr>
 <tr class="memitem:acae6da09497993c2af0f0c922b15ab31" id="r_acae6da09497993c2af0f0c922b15ab31"><td class="memItemLeft">Vector3Int[]&#160;</td><td class="memItemRight"><a class="el" href="#acae6da09497993c2af0f0c922b15ab31">turretCells</a></td></tr>
 <tr class="memdesc:acae6da09497993c2af0f0c922b15ab31"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tilemap cells containing turrets.  <br /></td></tr>
 <tr class="memitem:a6a9b2b45a1cbcf4fb0e8bb90d3b5756b" id="r_a6a9b2b45a1cbcf4fb0e8bb90d3b5756b"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#a6a9b2b45a1cbcf4fb0e8bb90d3b5756b">range</a> = 7f</td></tr>
-<tr class="memdesc:a6a9b2b45a1cbcf4fb0e8bb90d3b5756b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Maximum targeting and projectile travel distance.  <br /></td></tr>
+<tr class="memdesc:a6a9b2b45a1cbcf4fb0e8bb90d3b5756b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Maximum warning beam and projectile travel distance.  <br /></td></tr>
 <tr class="memitem:afb5f50db1d7b6106d5efb06d12bfc639" id="r_afb5f50db1d7b6106d5efb06d12bfc639"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#afb5f50db1d7b6106d5efb06d12bfc639">warningTime</a> = 1.5f</td></tr>
-<tr class="memdesc:afb5f50db1d7b6106d5efb06d12bfc639"><td class="mdescLeft">&#160;</td><td class="mdescRight">Duration of the aiming warning before firing, in seconds.  <br /></td></tr>
+<tr class="memdesc:afb5f50db1d7b6106d5efb06d12bfc639"><td class="mdescLeft">&#160;</td><td class="mdescRight">Duration of the warning before firing, in seconds.  <br /></td></tr>
 <tr class="memitem:a1c4cb8b6d29ab9775327ce5bffc1327e" id="r_a1c4cb8b6d29ab9775327ce5bffc1327e"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#a1c4cb8b6d29ab9775327ce5bffc1327e">fireTime</a> = 0.4f</td></tr>
 <tr class="memdesc:a1c4cb8b6d29ab9775327ce5bffc1327e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Duration of the firing phase, in seconds.  <br /></td></tr>
 <tr class="memitem:ae5c4ec52ba549c16975e0feaf7ef8a54" id="r_ae5c4ec52ba549c16975e0feaf7ef8a54"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#ae5c4ec52ba549c16975e0feaf7ef8a54">cooldownTime</a> = 2f</td></tr>
-<tr class="memdesc:ae5c4ec52ba549c16975e0feaf7ef8a54"><td class="mdescLeft">&#160;</td><td class="mdescRight">Delay before a turret can acquire another target, in seconds.  <br /></td></tr>
+<tr class="memdesc:ae5c4ec52ba549c16975e0feaf7ef8a54"><td class="mdescLeft">&#160;</td><td class="mdescRight">Delay before a turret begins its next warning, in seconds.  <br /></td></tr>
 <tr class="memitem:a9100b62765db020be44e0e721c11971a" id="r_a9100b62765db020be44e0e721c11971a"><td class="memItemLeft">LayerMask&#160;</td><td class="memItemRight"><a class="el" href="#a9100b62765db020be44e0e721c11971a">blockingLayers</a> = 1 &lt;&lt; 3</td></tr>
-<tr class="memdesc:a9100b62765db020be44e0e721c11971a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Layers that block turret targeting and projectiles.  <br /></td></tr>
+<tr class="memdesc:a9100b62765db020be44e0e721c11971a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Layers that block warning beams and projectiles.  <br /></td></tr>
 <tr class="memitem:a51e2cdc7a89a09be6e2c5905f0b4ebcc" id="r_a51e2cdc7a89a09be6e2c5905f0b4ebcc"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#a51e2cdc7a89a09be6e2c5905f0b4ebcc">bulletSpeed</a> = 12f</td></tr>
 <tr class="memdesc:a51e2cdc7a89a09be6e2c5905f0b4ebcc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Projectile speed in world units per second.  <br /></td></tr>
 <tr class="memitem:aa9a8e451a2623b3acd484b092a520ebe" id="r_aa9a8e451a2623b3acd484b092a520ebe"><td class="memItemLeft">readonly List&lt; <a class="el" href="class_placed_turret_lasers_1_1_bullet.html">Bullet</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#aa9a8e451a2623b3acd484b092a520ebe">bullets</a> = new List&lt;<a class="el" href="class_placed_turret_lasers_1_1_bullet.html">Bullet</a>&gt;()</td></tr>
@@ -184,7 +179,7 @@ Private Attributes</h2></td></tr>
 <tr class="memitem:a1191dd988def2ec56a62c6db8f60b68b" id="r_a1191dd988def2ec56a62c6db8f60b68b"><td class="memItemLeft">Material&#160;</td><td class="memItemRight"><a class="el" href="#a1191dd988def2ec56a62c6db8f60b68b">beamMaterial</a></td></tr>
 <tr class="memdesc:a1191dd988def2ec56a62c6db8f60b68b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Shared material created for warning beams and projectiles.  <br /></td></tr>
 <tr class="memitem:a6ba870fe101bb54003383a5f9031c9ae" id="r_a6ba870fe101bb54003383a5f9031c9ae"><td class="memItemLeft"><a class="el" href="class_player_respawn.html">PlayerRespawn</a>&#160;</td><td class="memItemRight"><a class="el" href="#a6ba870fe101bb54003383a5f9031c9ae">player</a></td></tr>
-<tr class="memdesc:a6ba870fe101bb54003383a5f9031c9ae"><td class="mdescLeft">&#160;</td><td class="mdescRight">Player currently considered for targeting and projectile hits.  <br /></td></tr>
+<tr class="memdesc:a6ba870fe101bb54003383a5f9031c9ae"><td class="mdescLeft">&#160;</td><td class="mdescRight">Player currently considered for projectile hits.  <br /></td></tr>
 <tr class="memitem:aeef14c9012be66f8316bc208045fa708" id="r_aeef14c9012be66f8316bc208045fa708"><td class="memItemLeft">ContactFilter2D&#160;</td><td class="memItemRight"><a class="el" href="#aeef14c9012be66f8316bc208045fa708">wallFilter</a></td></tr>
 <tr class="memdesc:aeef14c9012be66f8316bc208045fa708"><td class="mdescLeft">&#160;</td><td class="mdescRight">Physics filter for blocking layers.  <br /></td></tr>
 <tr class="memitem:a4a77a482e171f1401bfb5288e33dc168" id="r_a4a77a482e171f1401bfb5288e33dc168"><td class="memItemLeft">readonly ContactFilter2D&#160;</td><td class="memItemRight"><a class="el" href="#a4a77a482e171f1401bfb5288e33dc168">playerFilter</a> = new ContactFilter2D { useTriggers = false }</td></tr>
@@ -195,7 +190,7 @@ Private Attributes</h2></td></tr>
 <tr class="memdesc:abe8fac3f9ac491e6a4ccb7529c0543da"><td class="mdescLeft">&#160;</td><td class="mdescRight">Buffer for projectile raycast hits checked against the player.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Tracks the player before firing a moving projectile from each placed turret tile. </p>
+<div class="textblock"><p>Repeatedly fires projectiles straight left from each placed turret tile. </p>
 
 <p class="definition">Definition at line <a class="el" href="_placed_turret_lasers_8cs_source.html#l00008">8</a> of file <a class="el" href="_placed_turret_lasers_8cs_source.html">PlacedTurretLasers.cs</a>.</p>
 </div><a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Member Enumeration Documentation</h2>
@@ -227,48 +222,6 @@ Private Attributes</h2></td></tr>
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="a0ff7e359b0c88de50073b18330625531" name="a0ff7e359b0c88de50073b18330625531"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0ff7e359b0c88de50073b18330625531">&#9670;&#160;</a></span>CancelWarning()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">void PlacedTurretLasers.CancelWarning </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="class_placed_turret_lasers_1_1_turret.html">Turret</a></td>          <td class="paramname"><span class="paramname"><em>turret</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Returns a turret to waiting and hides its warning beam. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">turret</td><td><a class="el" href="class_placed_turret_lasers_1_1_turret.html" title="Runtime state and warning beam for one placed turret.">Turret</a> whose warning is cancelled.</td></tr>
-  </table>
-  </dd>
-</dl>
-
-<p class="definition">Definition at line <a class="el" href="_placed_turret_lasers_8cs_source.html#l00255">255</a> of file <a class="el" href="_placed_turret_lasers_8cs_source.html">PlacedTurretLasers.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  256</span>    {</div>
-<div class="line"><span class="lineno">  257</span>        turret.Phase = <a class="code hl_enumeration" href="#a863c7eb2b0d6e0d3653f941153181213">Phase</a>.Waiting;</div>
-<div class="line"><span class="lineno">  258</span>        turret.Beam.enabled = <span class="keyword">false</span>;</div>
-<div class="line"><span class="lineno">  259</span>    }</div>
-<div class="ttc" id="aclass_placed_turret_lasers_html_a863c7eb2b0d6e0d3653f941153181213"><div class="ttname"><a href="#a863c7eb2b0d6e0d3653f941153181213">PlacedTurretLasers.Phase</a></div><div class="ttdeci">Phase</div><div class="ttdoc">Stages of a turret firing cycle: waiting, warning, firing and cooldown.</div><div class="ttdef"><b>Definition</b> <a href="_placed_turret_lasers_8cs_source.html#l00026">PlacedTurretLasers.cs:26</a></div></div>
-</div><!-- fragment -->
-<p class="reference">Referenced by <a class="el" href="_placed_turret_lasers_8cs_source.html#l00122">UpdateTurret()</a>.</p>
-
-</div>
-</div>
 <a id="ae5e3df310a7a5d23a748fe8f30b8714a" name="ae5e3df310a7a5d23a748fe8f30b8714a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ae5e3df310a7a5d23a748fe8f30b8714a">&#9670;&#160;</a></span>FireBullet()</h2>
 
@@ -300,29 +253,29 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="_placed_turret_lasers_8cs_source.html#l00204">204</a> of file <a class="el" href="_placed_turret_lasers_8cs_source.html">PlacedTurretLasers.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  205</span>    {</div>
-<div class="line"><span class="lineno">  206</span>        GameObject shot = <span class="keyword">new</span> GameObject(<span class="stringliteral">&quot;Turret projectile&quot;</span>);</div>
-<div class="line"><span class="lineno">  207</span>        shot.transform.SetParent(transform, <span class="keyword">false</span>);</div>
-<div class="line"><span class="lineno">  208</span>        LineRenderer visual = shot.AddComponent&lt;LineRenderer&gt;();</div>
-<div class="line"><span class="lineno">  209</span>        visual.useWorldSpace = <span class="keyword">true</span>;</div>
-<div class="line"><span class="lineno">  210</span>        visual.positionCount = 2;</div>
-<div class="line"><span class="lineno">  211</span>        visual.sortingOrder = 11;</div>
-<div class="line"><span class="lineno">  212</span>        visual.startWidth = visual.endWidth = 0.18f;</div>
-<div class="line"><span class="lineno">  213</span>        visual.startColor = visual.endColor = Color.red;</div>
-<div class="line"><span class="lineno">  214</span>        <span class="keywordflow">if</span> (<a class="code hl_variable" href="#a1191dd988def2ec56a62c6db8f60b68b">beamMaterial</a> != <span class="keyword">null</span>) visual.sharedMaterial = <a class="code hl_variable" href="#a1191dd988def2ec56a62c6db8f60b68b">beamMaterial</a>;</div>
-<div class="line"><span class="lineno">  215</span>        visual.SetPosition(0, turret.Origin);</div>
-<div class="line"><span class="lineno">  216</span>        visual.SetPosition(1, turret.Origin - turret.Direction * 0.3f);</div>
-<div class="line"><span class="lineno">  217</span>        <a class="code hl_variable" href="#aa9a8e451a2623b3acd484b092a520ebe">bullets</a>.Add(<span class="keyword">new</span> <a class="code hl_class" href="class_placed_turret_lasers_1_1_bullet.html">Bullet</a> { Position = turret.Origin, Direction = turret.Direction, Remaining = <a class="code hl_variable" href="#a6a9b2b45a1cbcf4fb0e8bb90d3b5756b">range</a>, Renderer = visual });</div>
-<div class="line"><span class="lineno">  218</span>    }</div>
+<p class="definition">Definition at line <a class="el" href="_placed_turret_lasers_8cs_source.html#l00180">180</a> of file <a class="el" href="_placed_turret_lasers_8cs_source.html">PlacedTurretLasers.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  181</span>    {</div>
+<div class="line"><span class="lineno">  182</span>        GameObject shot = <span class="keyword">new</span> GameObject(<span class="stringliteral">&quot;Turret projectile&quot;</span>);</div>
+<div class="line"><span class="lineno">  183</span>        shot.transform.SetParent(transform, <span class="keyword">false</span>);</div>
+<div class="line"><span class="lineno">  184</span>        LineRenderer visual = shot.AddComponent&lt;LineRenderer&gt;();</div>
+<div class="line"><span class="lineno">  185</span>        visual.useWorldSpace = <span class="keyword">true</span>;</div>
+<div class="line"><span class="lineno">  186</span>        visual.positionCount = 2;</div>
+<div class="line"><span class="lineno">  187</span>        visual.sortingOrder = 11;</div>
+<div class="line"><span class="lineno">  188</span>        visual.startWidth = visual.endWidth = 0.18f;</div>
+<div class="line"><span class="lineno">  189</span>        visual.startColor = visual.endColor = Color.red;</div>
+<div class="line"><span class="lineno">  190</span>        <span class="keywordflow">if</span> (<a class="code hl_variable" href="#a1191dd988def2ec56a62c6db8f60b68b">beamMaterial</a> != <span class="keyword">null</span>) visual.sharedMaterial = <a class="code hl_variable" href="#a1191dd988def2ec56a62c6db8f60b68b">beamMaterial</a>;</div>
+<div class="line"><span class="lineno">  191</span>        visual.SetPosition(0, turret.Origin);</div>
+<div class="line"><span class="lineno">  192</span>        visual.SetPosition(1, turret.Origin - turret.Direction * 0.3f);</div>
+<div class="line"><span class="lineno">  193</span>        <a class="code hl_variable" href="#aa9a8e451a2623b3acd484b092a520ebe">bullets</a>.Add(<span class="keyword">new</span> <a class="code hl_class" href="class_placed_turret_lasers_1_1_bullet.html">Bullet</a> { Position = turret.Origin, Direction = turret.Direction, Remaining = <a class="code hl_variable" href="#a6a9b2b45a1cbcf4fb0e8bb90d3b5756b">range</a>, Renderer = visual });</div>
+<div class="line"><span class="lineno">  194</span>    }</div>
 <div class="ttc" id="aclass_placed_turret_lasers_1_1_bullet_html"><div class="ttname"><a href="class_placed_turret_lasers_1_1_bullet.html">PlacedTurretLasers.Bullet</a></div><div class="ttdoc">Runtime state and visual for a moving turret projectile.</div><div class="ttdef"><b>Definition</b> <a href="_placed_turret_lasers_8cs_source.html#l00044">PlacedTurretLasers.cs:45</a></div></div>
 <div class="ttc" id="aclass_placed_turret_lasers_html_a1191dd988def2ec56a62c6db8f60b68b"><div class="ttname"><a href="#a1191dd988def2ec56a62c6db8f60b68b">PlacedTurretLasers.beamMaterial</a></div><div class="ttdeci">Material beamMaterial</div><div class="ttdoc">Shared material created for warning beams and projectiles.</div><div class="ttdef"><b>Definition</b> <a href="_placed_turret_lasers_8cs_source.html#l00061">PlacedTurretLasers.cs:61</a></div></div>
-<div class="ttc" id="aclass_placed_turret_lasers_html_a6a9b2b45a1cbcf4fb0e8bb90d3b5756b"><div class="ttname"><a href="#a6a9b2b45a1cbcf4fb0e8bb90d3b5756b">PlacedTurretLasers.range</a></div><div class="ttdeci">float range</div><div class="ttdoc">Maximum targeting and projectile travel distance.</div><div class="ttdef"><b>Definition</b> <a href="_placed_turret_lasers_8cs_source.html#l00013">PlacedTurretLasers.cs:13</a></div></div>
+<div class="ttc" id="aclass_placed_turret_lasers_html_a6a9b2b45a1cbcf4fb0e8bb90d3b5756b"><div class="ttname"><a href="#a6a9b2b45a1cbcf4fb0e8bb90d3b5756b">PlacedTurretLasers.range</a></div><div class="ttdeci">float range</div><div class="ttdoc">Maximum warning beam and projectile travel distance.</div><div class="ttdef"><b>Definition</b> <a href="_placed_turret_lasers_8cs_source.html#l00013">PlacedTurretLasers.cs:13</a></div></div>
 <div class="ttc" id="aclass_placed_turret_lasers_html_aa9a8e451a2623b3acd484b092a520ebe"><div class="ttname"><a href="#aa9a8e451a2623b3acd484b092a520ebe">PlacedTurretLasers.bullets</a></div><div class="ttdeci">readonly List&lt; Bullet &gt; bullets</div><div class="ttdoc">Active turret projectiles.</div><div class="ttdef"><b>Definition</b> <a href="_placed_turret_lasers_8cs_source.html#l00057">PlacedTurretLasers.cs:57</a></div></div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="_placed_turret_lasers_8cs_source.html#l00061">beamMaterial</a>, <a class="el" href="_placed_turret_lasers_8cs_source.html#l00057">bullets</a>, <a class="el" href="_placed_turret_lasers_8cs_source.html#l00040">PlacedTurretLasers.Turret.Direction</a>, <a class="el" href="_placed_turret_lasers_8cs_source.html#l00032">PlacedTurretLasers.Turret.Origin</a>, and <a class="el" href="_placed_turret_lasers_8cs_source.html#l00013">range</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_placed_turret_lasers_8cs_source.html#l00122">UpdateTurret()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_placed_turret_lasers_8cs_source.html#l00123">UpdateTurret()</a>.</p>
 
 </div>
 </div>
@@ -351,23 +304,23 @@ Private Attributes</h2></td></tr>
 
 <p>Finds the player if needed, then advances turrets and projectiles. </p>
 
-<p class="definition">Definition at line <a class="el" href="_placed_turret_lasers_8cs_source.html#l00108">108</a> of file <a class="el" href="_placed_turret_lasers_8cs_source.html">PlacedTurretLasers.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  109</span>    {</div>
-<div class="line"><span class="lineno">  110</span>        <span class="keywordflow">if</span> (<a class="code hl_variable" href="#a558aa985966c4d16edacb2cb5bf22030">turrets</a> == <span class="keyword">null</span>) <span class="keywordflow">return</span>;</div>
-<div class="line"><span class="lineno">  111</span>        <span class="keywordflow">if</span> (<a class="code hl_variable" href="#a6ba870fe101bb54003383a5f9031c9ae">player</a> == <span class="keyword">null</span>) <a class="code hl_variable" href="#a6ba870fe101bb54003383a5f9031c9ae">player</a> = FindFirstObjectByType&lt;PlayerRespawn&gt;();</div>
-<div class="line"><span class="lineno">  112</span> </div>
-<div class="line"><span class="lineno">  113</span>        <span class="keywordflow">foreach</span> (var turret <span class="keywordflow">in</span> <a class="code hl_variable" href="#a558aa985966c4d16edacb2cb5bf22030">turrets</a>)</div>
-<div class="line"><span class="lineno">  114</span>        {</div>
-<div class="line"><span class="lineno">  115</span>            <a class="code hl_function" href="#a006e4fd40300b2cfd04287200bdcfc08">UpdateTurret</a>(turret);</div>
-<div class="line"><span class="lineno">  116</span>        }</div>
-<div class="line"><span class="lineno">  117</span>        <a class="code hl_function" href="#a4faa00168737e2fc383701179b84fbc7">UpdateBullets</a>();</div>
-<div class="line"><span class="lineno">  118</span>    }</div>
-<div class="ttc" id="aclass_placed_turret_lasers_html_a006e4fd40300b2cfd04287200bdcfc08"><div class="ttname"><a href="#a006e4fd40300b2cfd04287200bdcfc08">PlacedTurretLasers.UpdateTurret</a></div><div class="ttdeci">void UpdateTurret(Turret turret)</div><div class="ttdoc">Acquires a visible target to the left, advances the firing cycle and updates the warning beam.</div><div class="ttdef"><b>Definition</b> <a href="_placed_turret_lasers_8cs_source.html#l00122">PlacedTurretLasers.cs:122</a></div></div>
-<div class="ttc" id="aclass_placed_turret_lasers_html_a4faa00168737e2fc383701179b84fbc7"><div class="ttname"><a href="#a4faa00168737e2fc383701179b84fbc7">PlacedTurretLasers.UpdateBullets</a></div><div class="ttdeci">void UpdateBullets()</div><div class="ttdoc">Moves projectiles, checks walls and the player, and removes completed shots.</div><div class="ttdef"><b>Definition</b> <a href="_placed_turret_lasers_8cs_source.html#l00221">PlacedTurretLasers.cs:221</a></div></div>
+<p class="definition">Definition at line <a class="el" href="_placed_turret_lasers_8cs_source.html#l00109">109</a> of file <a class="el" href="_placed_turret_lasers_8cs_source.html">PlacedTurretLasers.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  110</span>    {</div>
+<div class="line"><span class="lineno">  111</span>        <span class="keywordflow">if</span> (<a class="code hl_variable" href="#a558aa985966c4d16edacb2cb5bf22030">turrets</a> == <span class="keyword">null</span>) <span class="keywordflow">return</span>;</div>
+<div class="line"><span class="lineno">  112</span>        <span class="keywordflow">if</span> (<a class="code hl_variable" href="#a6ba870fe101bb54003383a5f9031c9ae">player</a> == <span class="keyword">null</span>) <a class="code hl_variable" href="#a6ba870fe101bb54003383a5f9031c9ae">player</a> = FindFirstObjectByType&lt;PlayerRespawn&gt;();</div>
+<div class="line"><span class="lineno">  113</span> </div>
+<div class="line"><span class="lineno">  114</span>        <span class="keywordflow">foreach</span> (var turret <span class="keywordflow">in</span> <a class="code hl_variable" href="#a558aa985966c4d16edacb2cb5bf22030">turrets</a>)</div>
+<div class="line"><span class="lineno">  115</span>        {</div>
+<div class="line"><span class="lineno">  116</span>            <a class="code hl_function" href="#a006e4fd40300b2cfd04287200bdcfc08">UpdateTurret</a>(turret);</div>
+<div class="line"><span class="lineno">  117</span>        }</div>
+<div class="line"><span class="lineno">  118</span>        <a class="code hl_function" href="#a4faa00168737e2fc383701179b84fbc7">UpdateBullets</a>();</div>
+<div class="line"><span class="lineno">  119</span>    }</div>
+<div class="ttc" id="aclass_placed_turret_lasers_html_a006e4fd40300b2cfd04287200bdcfc08"><div class="ttname"><a href="#a006e4fd40300b2cfd04287200bdcfc08">PlacedTurretLasers.UpdateTurret</a></div><div class="ttdeci">void UpdateTurret(Turret turret)</div><div class="ttdoc">Advances the firing cycle and updates the straight-ahead warning beam.</div><div class="ttdef"><b>Definition</b> <a href="_placed_turret_lasers_8cs_source.html#l00123">PlacedTurretLasers.cs:123</a></div></div>
+<div class="ttc" id="aclass_placed_turret_lasers_html_a4faa00168737e2fc383701179b84fbc7"><div class="ttname"><a href="#a4faa00168737e2fc383701179b84fbc7">PlacedTurretLasers.UpdateBullets</a></div><div class="ttdeci">void UpdateBullets()</div><div class="ttdoc">Moves projectiles, checks walls and the player, and removes completed shots.</div><div class="ttdef"><b>Definition</b> <a href="_placed_turret_lasers_8cs_source.html#l00197">PlacedTurretLasers.cs:197</a></div></div>
 <div class="ttc" id="aclass_placed_turret_lasers_html_a558aa985966c4d16edacb2cb5bf22030"><div class="ttname"><a href="#a558aa985966c4d16edacb2cb5bf22030">PlacedTurretLasers.turrets</a></div><div class="ttdeci">Turret[] turrets</div><div class="ttdoc">Runtime state for each configured turret cell.</div><div class="ttdef"><b>Definition</b> <a href="_placed_turret_lasers_8cs_source.html#l00059">PlacedTurretLasers.cs:59</a></div></div>
-<div class="ttc" id="aclass_placed_turret_lasers_html_a6ba870fe101bb54003383a5f9031c9ae"><div class="ttname"><a href="#a6ba870fe101bb54003383a5f9031c9ae">PlacedTurretLasers.player</a></div><div class="ttdeci">PlayerRespawn player</div><div class="ttdoc">Player currently considered for targeting and projectile hits.</div><div class="ttdef"><b>Definition</b> <a href="_placed_turret_lasers_8cs_source.html#l00063">PlacedTurretLasers.cs:63</a></div></div>
+<div class="ttc" id="aclass_placed_turret_lasers_html_a6ba870fe101bb54003383a5f9031c9ae"><div class="ttname"><a href="#a6ba870fe101bb54003383a5f9031c9ae">PlacedTurretLasers.player</a></div><div class="ttdeci">PlayerRespawn player</div><div class="ttdoc">Player currently considered for projectile hits.</div><div class="ttdef"><b>Definition</b> <a href="_placed_turret_lasers_8cs_source.html#l00063">PlacedTurretLasers.cs:63</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="_placed_turret_lasers_8cs_source.html#l00063">player</a>, <a class="el" href="_placed_turret_lasers_8cs_source.html#l00059">turrets</a>, <a class="el" href="_placed_turret_lasers_8cs_source.html#l00221">UpdateBullets()</a>, and <a class="el" href="_placed_turret_lasers_8cs_source.html#l00122">UpdateTurret()</a>.</p>
+<p class="reference">References <a class="el" href="_placed_turret_lasers_8cs_source.html#l00063">player</a>, <a class="el" href="_placed_turret_lasers_8cs_source.html#l00059">turrets</a>, <a class="el" href="_placed_turret_lasers_8cs_source.html#l00197">UpdateBullets()</a>, and <a class="el" href="_placed_turret_lasers_8cs_source.html#l00123">UpdateTurret()</a>.</p>
 
 </div>
 </div>
@@ -396,10 +349,10 @@ Private Attributes</h2></td></tr>
 
 <p>Destroys the generated beam material. </p>
 
-<p class="definition">Definition at line <a class="el" href="_placed_turret_lasers_8cs_source.html#l00276">276</a> of file <a class="el" href="_placed_turret_lasers_8cs_source.html">PlacedTurretLasers.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  277</span>    {</div>
-<div class="line"><span class="lineno">  278</span>        <span class="keywordflow">if</span> (<a class="code hl_variable" href="#a1191dd988def2ec56a62c6db8f60b68b">beamMaterial</a> != <span class="keyword">null</span>) Destroy(<a class="code hl_variable" href="#a1191dd988def2ec56a62c6db8f60b68b">beamMaterial</a>);</div>
-<div class="line"><span class="lineno">  279</span>    }</div>
+<p class="definition">Definition at line <a class="el" href="_placed_turret_lasers_8cs_source.html#l00244">244</a> of file <a class="el" href="_placed_turret_lasers_8cs_source.html">PlacedTurretLasers.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  245</span>    {</div>
+<div class="line"><span class="lineno">  246</span>        <span class="keywordflow">if</span> (<a class="code hl_variable" href="#a1191dd988def2ec56a62c6db8f60b68b">beamMaterial</a> != <span class="keyword">null</span>) Destroy(<a class="code hl_variable" href="#a1191dd988def2ec56a62c6db8f60b68b">beamMaterial</a>);</div>
+<div class="line"><span class="lineno">  247</span>    }</div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="_placed_turret_lasers_8cs_source.html#l00061">beamMaterial</a>.</p>
 
@@ -430,18 +383,19 @@ Private Attributes</h2></td></tr>
 
 <p>Removes active projectiles and resets turret warning states. </p>
 
-<p class="definition">Definition at line <a class="el" href="_placed_turret_lasers_8cs_source.html#l00262">262</a> of file <a class="el" href="_placed_turret_lasers_8cs_source.html">PlacedTurretLasers.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  263</span>    {</div>
-<div class="line"><span class="lineno">  264</span>        <span class="keywordflow">foreach</span> (var bullet <span class="keywordflow">in</span> <a class="code hl_variable" href="#aa9a8e451a2623b3acd484b092a520ebe">bullets</a>)</div>
-<div class="line"><span class="lineno">  265</span>            <span class="keywordflow">if</span> (bullet.Renderer != <span class="keyword">null</span>) Destroy(bullet.Renderer.gameObject);</div>
-<div class="line"><span class="lineno">  266</span>        <a class="code hl_variable" href="#aa9a8e451a2623b3acd484b092a520ebe">bullets</a>.Clear();</div>
-<div class="line"><span class="lineno">  267</span>        <span class="keywordflow">if</span> (<a class="code hl_variable" href="#a558aa985966c4d16edacb2cb5bf22030">turrets</a> == <span class="keyword">null</span>) <span class="keywordflow">return</span>;</div>
-<div class="line"><span class="lineno">  268</span>        <span class="keywordflow">foreach</span> (var turret <span class="keywordflow">in</span> <a class="code hl_variable" href="#a558aa985966c4d16edacb2cb5bf22030">turrets</a>)</div>
-<div class="line"><span class="lineno">  269</span>        {</div>
-<div class="line"><span class="lineno">  270</span>            turret.Phase = <a class="code hl_enumeration" href="#a863c7eb2b0d6e0d3653f941153181213">Phase</a>.Waiting;</div>
-<div class="line"><span class="lineno">  271</span>            turret.Beam.enabled = <span class="keyword">false</span>;</div>
-<div class="line"><span class="lineno">  272</span>        }</div>
-<div class="line"><span class="lineno">  273</span>    }</div>
+<p class="definition">Definition at line <a class="el" href="_placed_turret_lasers_8cs_source.html#l00230">230</a> of file <a class="el" href="_placed_turret_lasers_8cs_source.html">PlacedTurretLasers.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  231</span>    {</div>
+<div class="line"><span class="lineno">  232</span>        <span class="keywordflow">foreach</span> (var bullet <span class="keywordflow">in</span> <a class="code hl_variable" href="#aa9a8e451a2623b3acd484b092a520ebe">bullets</a>)</div>
+<div class="line"><span class="lineno">  233</span>            <span class="keywordflow">if</span> (bullet.Renderer != <span class="keyword">null</span>) Destroy(bullet.Renderer.gameObject);</div>
+<div class="line"><span class="lineno">  234</span>        <a class="code hl_variable" href="#aa9a8e451a2623b3acd484b092a520ebe">bullets</a>.Clear();</div>
+<div class="line"><span class="lineno">  235</span>        <span class="keywordflow">if</span> (<a class="code hl_variable" href="#a558aa985966c4d16edacb2cb5bf22030">turrets</a> == <span class="keyword">null</span>) <span class="keywordflow">return</span>;</div>
+<div class="line"><span class="lineno">  236</span>        <span class="keywordflow">foreach</span> (var turret <span class="keywordflow">in</span> <a class="code hl_variable" href="#a558aa985966c4d16edacb2cb5bf22030">turrets</a>)</div>
+<div class="line"><span class="lineno">  237</span>        {</div>
+<div class="line"><span class="lineno">  238</span>            turret.Phase = <a class="code hl_enumeration" href="#a863c7eb2b0d6e0d3653f941153181213">Phase</a>.Waiting;</div>
+<div class="line"><span class="lineno">  239</span>            turret.Beam.enabled = <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">  240</span>        }</div>
+<div class="line"><span class="lineno">  241</span>    }</div>
+<div class="ttc" id="aclass_placed_turret_lasers_html_a863c7eb2b0d6e0d3653f941153181213"><div class="ttname"><a href="#a863c7eb2b0d6e0d3653f941153181213">PlacedTurretLasers.Phase</a></div><div class="ttdeci">Phase</div><div class="ttdoc">Stages of a turret firing cycle: waiting, warning, firing and cooldown.</div><div class="ttdef"><b>Definition</b> <a href="_placed_turret_lasers_8cs_source.html#l00026">PlacedTurretLasers.cs:26</a></div></div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="_placed_turret_lasers_8cs_source.html#l00057">bullets</a>, and <a class="el" href="_placed_turret_lasers_8cs_source.html#l00059">turrets</a>.</p>
 
@@ -500,12 +454,13 @@ Private Attributes</h2></td></tr>
 <div class="line"><span class="lineno">   99</span>            <a class="code hl_variable" href="#a558aa985966c4d16edacb2cb5bf22030">turrets</a>[i] = <span class="keyword">new</span> <a class="code hl_class" href="class_placed_turret_lasers_1_1_turret.html">Turret</a></div>
 <div class="line"><span class="lineno">  100</span>            {</div>
 <div class="line"><span class="lineno">  101</span>                Origin = tilemap.GetCellCenterWorld(cell) + Vector3.left * 0.45f,</div>
-<div class="line"><span class="lineno">  102</span>                Beam = beam</div>
-<div class="line"><span class="lineno">  103</span>            };</div>
-<div class="line"><span class="lineno">  104</span>        }</div>
-<div class="line"><span class="lineno">  105</span>    }</div>
+<div class="line"><span class="lineno">  102</span>                Beam = beam,</div>
+<div class="line"><span class="lineno">  103</span>                Direction = Vector2.left</div>
+<div class="line"><span class="lineno">  104</span>            };</div>
+<div class="line"><span class="lineno">  105</span>        }</div>
+<div class="line"><span class="lineno">  106</span>    }</div>
 <div class="ttc" id="aclass_placed_turret_lasers_1_1_turret_html"><div class="ttname"><a href="class_placed_turret_lasers_1_1_turret.html">PlacedTurretLasers.Turret</a></div><div class="ttdoc">Runtime state and warning beam for one placed turret.</div><div class="ttdef"><b>Definition</b> <a href="_placed_turret_lasers_8cs_source.html#l00029">PlacedTurretLasers.cs:30</a></div></div>
-<div class="ttc" id="aclass_placed_turret_lasers_html_a9100b62765db020be44e0e721c11971a"><div class="ttname"><a href="#a9100b62765db020be44e0e721c11971a">PlacedTurretLasers.blockingLayers</a></div><div class="ttdeci">LayerMask blockingLayers</div><div class="ttdoc">Layers that block turret targeting and projectiles.</div><div class="ttdef"><b>Definition</b> <a href="_placed_turret_lasers_8cs_source.html#l00021">PlacedTurretLasers.cs:21</a></div></div>
+<div class="ttc" id="aclass_placed_turret_lasers_html_a9100b62765db020be44e0e721c11971a"><div class="ttname"><a href="#a9100b62765db020be44e0e721c11971a">PlacedTurretLasers.blockingLayers</a></div><div class="ttdeci">LayerMask blockingLayers</div><div class="ttdoc">Layers that block warning beams and projectiles.</div><div class="ttdef"><b>Definition</b> <a href="_placed_turret_lasers_8cs_source.html#l00021">PlacedTurretLasers.cs:21</a></div></div>
 <div class="ttc" id="aclass_placed_turret_lasers_html_acae6da09497993c2af0f0c922b15ab31"><div class="ttname"><a href="#acae6da09497993c2af0f0c922b15ab31">PlacedTurretLasers.turretCells</a></div><div class="ttdeci">Vector3Int[] turretCells</div><div class="ttdoc">Tilemap cells containing turrets.</div><div class="ttdef"><b>Definition</b> <a href="_placed_turret_lasers_8cs_source.html#l00011">PlacedTurretLasers.cs:11</a></div></div>
 <div class="ttc" id="aclass_placed_turret_lasers_html_aeef14c9012be66f8316bc208045fa708"><div class="ttname"><a href="#aeef14c9012be66f8316bc208045fa708">PlacedTurretLasers.wallFilter</a></div><div class="ttdeci">ContactFilter2D wallFilter</div><div class="ttdoc">Physics filter for blocking layers.</div><div class="ttdef"><b>Definition</b> <a href="_placed_turret_lasers_8cs_source.html#l00065">PlacedTurretLasers.cs:65</a></div></div>
 </div><!-- fragment -->
@@ -538,37 +493,37 @@ Private Attributes</h2></td></tr>
 
 <p>Moves projectiles, checks walls and the player, and removes completed shots. </p>
 
-<p class="definition">Definition at line <a class="el" href="_placed_turret_lasers_8cs_source.html#l00221">221</a> of file <a class="el" href="_placed_turret_lasers_8cs_source.html">PlacedTurretLasers.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  222</span>    {</div>
-<div class="line"><span class="lineno">  223</span>        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = <a class="code hl_variable" href="#aa9a8e451a2623b3acd484b092a520ebe">bullets</a>.Count - 1; i &gt;= 0; i--)</div>
-<div class="line"><span class="lineno">  224</span>        {</div>
-<div class="line"><span class="lineno">  225</span>            <a class="code hl_class" href="class_placed_turret_lasers_1_1_bullet.html">Bullet</a> bullet = <a class="code hl_variable" href="#aa9a8e451a2623b3acd484b092a520ebe">bullets</a>[i];</div>
-<div class="line"><span class="lineno">  226</span>            <span class="keywordtype">float</span> step = Mathf.Min(Mathf.Max(0.1f, <a class="code hl_variable" href="#a51e2cdc7a89a09be6e2c5905f0b4ebcc">bulletSpeed</a>) * Time.fixedDeltaTime, bullet.Remaining);</div>
-<div class="line"><span class="lineno">  227</span>            <span class="keywordtype">float</span> wallDistance = Physics2D.Raycast(bullet.Position, bullet.Direction, <a class="code hl_variable" href="#aeef14c9012be66f8316bc208045fa708">wallFilter</a>, <a class="code hl_variable" href="#ab75be8fb283393ae72b5b0759f1884e7">wallHits</a>, step) &gt; 0</div>
-<div class="line"><span class="lineno">  228</span>                ? <a class="code hl_variable" href="#ab75be8fb283393ae72b5b0759f1884e7">wallHits</a>[0].distance : <span class="keywordtype">float</span>.PositiveInfinity;</div>
-<div class="line"><span class="lineno">  229</span>            <span class="keywordtype">float</span> playerDistance = <span class="keywordtype">float</span>.PositiveInfinity;</div>
-<div class="line"><span class="lineno">  230</span>            <span class="keywordflow">if</span> (<a class="code hl_variable" href="#a6ba870fe101bb54003383a5f9031c9ae">player</a> != <span class="keyword">null</span> &amp;&amp; <a class="code hl_variable" href="#a6ba870fe101bb54003383a5f9031c9ae">player</a>.isActiveAndEnabled)</div>
-<div class="line"><span class="lineno">  231</span>            {</div>
-<div class="line"><span class="lineno">  232</span>                <span class="keywordtype">int</span> count = Physics2D.Raycast(bullet.Position, bullet.Direction, <a class="code hl_variable" href="#a4a77a482e171f1401bfb5288e33dc168">playerFilter</a>, <a class="code hl_variable" href="#abe8fac3f9ac491e6a4ccb7529c0543da">playerHits</a>, step);</div>
-<div class="line"><span class="lineno">  233</span>                <span class="keywordflow">for</span> (<span class="keywordtype">int</span> hit = 0; hit &lt; count; hit++)</div>
-<div class="line"><span class="lineno">  234</span>                {</div>
-<div class="line"><span class="lineno">  235</span>                    <span class="keywordflow">if</span> (<a class="code hl_variable" href="#abe8fac3f9ac491e6a4ccb7529c0543da">playerHits</a>[hit].collider.GetComponentInParent&lt;PlayerRespawn&gt;() == <a class="code hl_variable" href="#a6ba870fe101bb54003383a5f9031c9ae">player</a>)</div>
-<div class="line"><span class="lineno">  236</span>                        playerDistance = Mathf.Min(playerDistance, <a class="code hl_variable" href="#abe8fac3f9ac491e6a4ccb7529c0543da">playerHits</a>[hit].distance);</div>
-<div class="line"><span class="lineno">  237</span>                }</div>
-<div class="line"><span class="lineno">  238</span>            }</div>
-<div class="line"><span class="lineno">  239</span>            <span class="keywordflow">if</span> (playerDistance &lt;= wallDistance &amp;&amp; playerDistance &lt;= step) <a class="code hl_variable" href="#a6ba870fe101bb54003383a5f9031c9ae">player</a>.<a class="code hl_function" href="class_player_respawn.html#ad4aea580355cdd344b37f974df580eed">RequestRespawn</a>();</div>
-<div class="line"><span class="lineno">  240</span>            <span class="keywordflow">if</span> (wallDistance &lt;= step || playerDistance &lt;= step || bullet.Remaining &lt;= step)</div>
-<div class="line"><span class="lineno">  241</span>            {</div>
-<div class="line"><span class="lineno">  242</span>                Destroy(bullet.Renderer.gameObject);</div>
-<div class="line"><span class="lineno">  243</span>                <a class="code hl_variable" href="#aa9a8e451a2623b3acd484b092a520ebe">bullets</a>.RemoveAt(i);</div>
-<div class="line"><span class="lineno">  244</span>                <span class="keywordflow">continue</span>;</div>
-<div class="line"><span class="lineno">  245</span>            }</div>
-<div class="line"><span class="lineno">  246</span>            bullet.Position += bullet.Direction * step;</div>
-<div class="line"><span class="lineno">  247</span>            bullet.Remaining -= step;</div>
-<div class="line"><span class="lineno">  248</span>            bullet.Renderer.SetPosition(0, bullet.Position);</div>
-<div class="line"><span class="lineno">  249</span>            bullet.Renderer.SetPosition(1, bullet.Position - bullet.Direction * 0.3f);</div>
-<div class="line"><span class="lineno">  250</span>        }</div>
-<div class="line"><span class="lineno">  251</span>    }</div>
+<p class="definition">Definition at line <a class="el" href="_placed_turret_lasers_8cs_source.html#l00197">197</a> of file <a class="el" href="_placed_turret_lasers_8cs_source.html">PlacedTurretLasers.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  198</span>    {</div>
+<div class="line"><span class="lineno">  199</span>        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = <a class="code hl_variable" href="#aa9a8e451a2623b3acd484b092a520ebe">bullets</a>.Count - 1; i &gt;= 0; i--)</div>
+<div class="line"><span class="lineno">  200</span>        {</div>
+<div class="line"><span class="lineno">  201</span>            <a class="code hl_class" href="class_placed_turret_lasers_1_1_bullet.html">Bullet</a> bullet = <a class="code hl_variable" href="#aa9a8e451a2623b3acd484b092a520ebe">bullets</a>[i];</div>
+<div class="line"><span class="lineno">  202</span>            <span class="keywordtype">float</span> step = Mathf.Min(Mathf.Max(0.1f, <a class="code hl_variable" href="#a51e2cdc7a89a09be6e2c5905f0b4ebcc">bulletSpeed</a>) * Time.fixedDeltaTime, bullet.Remaining);</div>
+<div class="line"><span class="lineno">  203</span>            <span class="keywordtype">float</span> wallDistance = Physics2D.Raycast(bullet.Position, bullet.Direction, <a class="code hl_variable" href="#aeef14c9012be66f8316bc208045fa708">wallFilter</a>, <a class="code hl_variable" href="#ab75be8fb283393ae72b5b0759f1884e7">wallHits</a>, step) &gt; 0</div>
+<div class="line"><span class="lineno">  204</span>                ? <a class="code hl_variable" href="#ab75be8fb283393ae72b5b0759f1884e7">wallHits</a>[0].distance : <span class="keywordtype">float</span>.PositiveInfinity;</div>
+<div class="line"><span class="lineno">  205</span>            <span class="keywordtype">float</span> playerDistance = <span class="keywordtype">float</span>.PositiveInfinity;</div>
+<div class="line"><span class="lineno">  206</span>            <span class="keywordflow">if</span> (<a class="code hl_variable" href="#a6ba870fe101bb54003383a5f9031c9ae">player</a> != <span class="keyword">null</span> &amp;&amp; <a class="code hl_variable" href="#a6ba870fe101bb54003383a5f9031c9ae">player</a>.isActiveAndEnabled)</div>
+<div class="line"><span class="lineno">  207</span>            {</div>
+<div class="line"><span class="lineno">  208</span>                <span class="keywordtype">int</span> count = Physics2D.Raycast(bullet.Position, bullet.Direction, <a class="code hl_variable" href="#a4a77a482e171f1401bfb5288e33dc168">playerFilter</a>, <a class="code hl_variable" href="#abe8fac3f9ac491e6a4ccb7529c0543da">playerHits</a>, step);</div>
+<div class="line"><span class="lineno">  209</span>                <span class="keywordflow">for</span> (<span class="keywordtype">int</span> hit = 0; hit &lt; count; hit++)</div>
+<div class="line"><span class="lineno">  210</span>                {</div>
+<div class="line"><span class="lineno">  211</span>                    <span class="keywordflow">if</span> (<a class="code hl_variable" href="#abe8fac3f9ac491e6a4ccb7529c0543da">playerHits</a>[hit].collider.GetComponentInParent&lt;PlayerRespawn&gt;() == <a class="code hl_variable" href="#a6ba870fe101bb54003383a5f9031c9ae">player</a>)</div>
+<div class="line"><span class="lineno">  212</span>                        playerDistance = Mathf.Min(playerDistance, <a class="code hl_variable" href="#abe8fac3f9ac491e6a4ccb7529c0543da">playerHits</a>[hit].distance);</div>
+<div class="line"><span class="lineno">  213</span>                }</div>
+<div class="line"><span class="lineno">  214</span>            }</div>
+<div class="line"><span class="lineno">  215</span>            <span class="keywordflow">if</span> (playerDistance &lt;= wallDistance &amp;&amp; playerDistance &lt;= step) <a class="code hl_variable" href="#a6ba870fe101bb54003383a5f9031c9ae">player</a>.<a class="code hl_function" href="class_player_respawn.html#ad4aea580355cdd344b37f974df580eed">RequestRespawn</a>();</div>
+<div class="line"><span class="lineno">  216</span>            <span class="keywordflow">if</span> (wallDistance &lt;= step || playerDistance &lt;= step || bullet.Remaining &lt;= step)</div>
+<div class="line"><span class="lineno">  217</span>            {</div>
+<div class="line"><span class="lineno">  218</span>                Destroy(bullet.Renderer.gameObject);</div>
+<div class="line"><span class="lineno">  219</span>                <a class="code hl_variable" href="#aa9a8e451a2623b3acd484b092a520ebe">bullets</a>.RemoveAt(i);</div>
+<div class="line"><span class="lineno">  220</span>                <span class="keywordflow">continue</span>;</div>
+<div class="line"><span class="lineno">  221</span>            }</div>
+<div class="line"><span class="lineno">  222</span>            bullet.Position += bullet.Direction * step;</div>
+<div class="line"><span class="lineno">  223</span>            bullet.Remaining -= step;</div>
+<div class="line"><span class="lineno">  224</span>            bullet.Renderer.SetPosition(0, bullet.Position);</div>
+<div class="line"><span class="lineno">  225</span>            bullet.Renderer.SetPosition(1, bullet.Position - bullet.Direction * 0.3f);</div>
+<div class="line"><span class="lineno">  226</span>        }</div>
+<div class="line"><span class="lineno">  227</span>    }</div>
 <div class="ttc" id="aclass_placed_turret_lasers_html_a4a77a482e171f1401bfb5288e33dc168"><div class="ttname"><a href="#a4a77a482e171f1401bfb5288e33dc168">PlacedTurretLasers.playerFilter</a></div><div class="ttdeci">readonly ContactFilter2D playerFilter</div><div class="ttdoc">Physics filter used to search for non-trigger player hits.</div><div class="ttdef"><b>Definition</b> <a href="_placed_turret_lasers_8cs_source.html#l00067">PlacedTurretLasers.cs:67</a></div></div>
 <div class="ttc" id="aclass_placed_turret_lasers_html_a51e2cdc7a89a09be6e2c5905f0b4ebcc"><div class="ttname"><a href="#a51e2cdc7a89a09be6e2c5905f0b4ebcc">PlacedTurretLasers.bulletSpeed</a></div><div class="ttdeci">float bulletSpeed</div><div class="ttdoc">Projectile speed in world units per second.</div><div class="ttdef"><b>Definition</b> <a href="_placed_turret_lasers_8cs_source.html#l00023">PlacedTurretLasers.cs:23</a></div></div>
 <div class="ttc" id="aclass_placed_turret_lasers_html_ab75be8fb283393ae72b5b0759f1884e7"><div class="ttname"><a href="#ab75be8fb283393ae72b5b0759f1884e7">PlacedTurretLasers.wallHits</a></div><div class="ttdeci">readonly RaycastHit2D[] wallHits</div><div class="ttdoc">Buffer for the first blocking raycast hit.</div><div class="ttdef"><b>Definition</b> <a href="_placed_turret_lasers_8cs_source.html#l00069">PlacedTurretLasers.cs:69</a></div></div>
@@ -577,7 +532,7 @@ Private Attributes</h2></td></tr>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="_placed_turret_lasers_8cs_source.html#l00057">bullets</a>, <a class="el" href="_placed_turret_lasers_8cs_source.html#l00023">bulletSpeed</a>, <a class="el" href="_placed_turret_lasers_8cs_source.html#l00049">PlacedTurretLasers.Bullet.Direction</a>, <a class="el" href="_placed_turret_lasers_8cs_source.html#l00063">player</a>, <a class="el" href="_placed_turret_lasers_8cs_source.html#l00067">playerFilter</a>, <a class="el" href="_placed_turret_lasers_8cs_source.html#l00071">playerHits</a>, <a class="el" href="_placed_turret_lasers_8cs_source.html#l00047">PlacedTurretLasers.Bullet.Position</a>, <a class="el" href="_placed_turret_lasers_8cs_source.html#l00051">PlacedTurretLasers.Bullet.Remaining</a>, <a class="el" href="_placed_turret_lasers_8cs_source.html#l00053">PlacedTurretLasers.Bullet.Renderer</a>, <a class="el" href="_player_respawn_8cs_source.html#l00128">PlayerRespawn.RequestRespawn()</a>, <a class="el" href="_placed_turret_lasers_8cs_source.html#l00065">wallFilter</a>, and <a class="el" href="_placed_turret_lasers_8cs_source.html#l00069">wallHits</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_placed_turret_lasers_8cs_source.html#l00108">FixedUpdate()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_placed_turret_lasers_8cs_source.html#l00109">FixedUpdate()</a>.</p>
 
 </div>
 </div>
@@ -604,7 +559,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Acquires a visible target to the left, advances the firing cycle and updates the warning beam. </p>
+<p>Advances the firing cycle and updates the straight-ahead warning beam. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">turret</td><td><a class="el" href="class_placed_turret_lasers_1_1_turret.html" title="Runtime state and warning beam for one placed turret.">Turret</a> state to advance.</td></tr>
@@ -612,91 +567,68 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="_placed_turret_lasers_8cs_source.html#l00122">122</a> of file <a class="el" href="_placed_turret_lasers_8cs_source.html">PlacedTurretLasers.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  123</span>    {</div>
-<div class="line"><span class="lineno">  124</span>        <span class="keywordflow">if</span> (turret.Phase == <a class="code hl_enumeration" href="#a863c7eb2b0d6e0d3653f941153181213">Phase</a>.Cooldown)</div>
-<div class="line"><span class="lineno">  125</span>        {</div>
-<div class="line"><span class="lineno">  126</span>            turret.TimeRemaining -= Time.fixedDeltaTime;</div>
-<div class="line"><span class="lineno">  127</span>            <span class="keywordflow">if</span> (turret.TimeRemaining &lt;= 0f) turret.Phase = <a class="code hl_enumeration" href="#a863c7eb2b0d6e0d3653f941153181213">Phase</a>.Waiting;</div>
-<div class="line"><span class="lineno">  128</span>            <span class="keywordflow">return</span>;</div>
-<div class="line"><span class="lineno">  129</span>        }</div>
-<div class="line"><span class="lineno">  130</span> </div>
-<div class="line"><span class="lineno">  131</span>        <span class="keywordflow">if</span> (turret.Phase != <a class="code hl_enumeration" href="#a863c7eb2b0d6e0d3653f941153181213">Phase</a>.Firing)</div>
-<div class="line"><span class="lineno">  132</span>        {</div>
-<div class="line"><span class="lineno">  133</span>            <span class="keywordflow">if</span> (<a class="code hl_variable" href="#a6ba870fe101bb54003383a5f9031c9ae">player</a> == <span class="keyword">null</span> || !<a class="code hl_variable" href="#a6ba870fe101bb54003383a5f9031c9ae">player</a>.isActiveAndEnabled)</div>
-<div class="line"><span class="lineno">  134</span>            {</div>
-<div class="line"><span class="lineno">  135</span>                <a class="code hl_function" href="#a0ff7e359b0c88de50073b18330625531">CancelWarning</a>(turret);</div>
-<div class="line"><span class="lineno">  136</span>                <span class="keywordflow">return</span>;</div>
-<div class="line"><span class="lineno">  137</span>            }</div>
-<div class="line"><span class="lineno">  138</span> </div>
-<div class="line"><span class="lineno">  139</span>            Collider2D playerCollider = <a class="code hl_variable" href="#a6ba870fe101bb54003383a5f9031c9ae">player</a>.GetComponentInChildren&lt;Collider2D&gt;();</div>
-<div class="line"><span class="lineno">  140</span>            Vector2 target = playerCollider != <span class="keyword">null</span> ? (Vector2)playerCollider.bounds.center : (Vector2)<a class="code hl_variable" href="#a6ba870fe101bb54003383a5f9031c9ae">player</a>.transform.position;</div>
-<div class="line"><span class="lineno">  141</span>            Vector2 offset = target - turret.Origin;</div>
-<div class="line"><span class="lineno">  142</span>            <span class="comment">// The artwork faces left, so acquire targets on that side only.</span></div>
-<div class="line"><span class="lineno">  143</span>            <span class="keywordflow">if</span> (offset.x &gt;= 0f || offset.sqrMagnitude &gt; <a class="code hl_variable" href="#a6a9b2b45a1cbcf4fb0e8bb90d3b5756b">range</a> * <a class="code hl_variable" href="#a6a9b2b45a1cbcf4fb0e8bb90d3b5756b">range</a> || offset.sqrMagnitude &lt; 0.0001f)</div>
-<div class="line"><span class="lineno">  144</span>            {</div>
-<div class="line"><span class="lineno">  145</span>                CancelWarning(turret);</div>
-<div class="line"><span class="lineno">  146</span>                return;</div>
-<div class="line"><span class="lineno">  147</span>            }</div>
-<div class="line"><span class="lineno">  148</span> </div>
-<div class="line"><span class="lineno">  149</span>            Vector2 direction = offset.normalized;</div>
-<div class="line"><span class="lineno">  150</span>            <span class="keywordtype">float</span> targetDistance = offset.magnitude;</div>
-<div class="line"><span class="lineno">  151</span>            if (Physics2D.Raycast(turret.Origin, direction, <a class="code hl_variable" href="#aeef14c9012be66f8316bc208045fa708">wallFilter</a>, <a class="code hl_variable" href="#ab75be8fb283393ae72b5b0759f1884e7">wallHits</a>, targetDistance) &gt; 0)</div>
-<div class="line"><span class="lineno">  152</span>            {</div>
-<div class="line"><span class="lineno">  153</span>                CancelWarning(turret);</div>
-<div class="line"><span class="lineno">  154</span>                return;</div>
-<div class="line"><span class="lineno">  155</span>            }</div>
-<div class="line"><span class="lineno">  156</span> </div>
-<div class="line"><span class="lineno">  157</span>            turret.Direction = direction;</div>
-<div class="line"><span class="lineno">  158</span>            if (turret.Phase == <a class="code hl_enumeration" href="#a863c7eb2b0d6e0d3653f941153181213">Phase</a>.Waiting)</div>
-<div class="line"><span class="lineno">  159</span>            {</div>
-<div class="line"><span class="lineno">  160</span>                turret.Phase = Phase.Warning;</div>
-<div class="line"><span class="lineno">  161</span>                turret.TimeRemaining = Mathf.Max(0.1f, warningTime);</div>
-<div class="line"><span class="lineno">  162</span>            }</div>
-<div class="line"><span class="lineno">  163</span>            <span class="keywordflow">else</span></div>
-<div class="line"><span class="lineno">  164</span>            {</div>
-<div class="line"><span class="lineno">  165</span>                turret.TimeRemaining -= Time.fixedDeltaTime;</div>
-<div class="line"><span class="lineno">  166</span>                if (turret.TimeRemaining &lt;= 0f)</div>
-<div class="line"><span class="lineno">  167</span>                {</div>
-<div class="line"><span class="lineno">  168</span>                    turret.Phase = Phase.Firing;</div>
-<div class="line"><span class="lineno">  169</span>                    turret.TimeRemaining = Mathf.Max(0.1f, fireTime);</div>
-<div class="line"><span class="lineno">  170</span>                    FireBullet(turret);</div>
-<div class="line"><span class="lineno">  171</span>                }</div>
-<div class="line"><span class="lineno">  172</span>            }</div>
-<div class="line"><span class="lineno">  173</span>        }</div>
-<div class="line"><span class="lineno">  174</span>        <span class="keywordflow">else</span></div>
-<div class="line"><span class="lineno">  175</span>        {</div>
-<div class="line"><span class="lineno">  176</span>            turret.TimeRemaining -= Time.fixedDeltaTime;</div>
-<div class="line"><span class="lineno">  177</span>            <span class="keywordflow">if</span> (turret.TimeRemaining &lt;= 0f)</div>
-<div class="line"><span class="lineno">  178</span>            {</div>
-<div class="line"><span class="lineno">  179</span>                turret.Phase = <a class="code hl_enumeration" href="#a863c7eb2b0d6e0d3653f941153181213">Phase</a>.Cooldown;</div>
-<div class="line"><span class="lineno">  180</span>                turret.TimeRemaining = Mathf.Max(0.1f, <a class="code hl_variable" href="#ae5c4ec52ba549c16975e0feaf7ef8a54">cooldownTime</a>);</div>
-<div class="line"><span class="lineno">  181</span>                turret.Beam.enabled = <span class="keyword">false</span>;</div>
-<div class="line"><span class="lineno">  182</span>                <span class="keywordflow">return</span>;</div>
-<div class="line"><span class="lineno">  183</span>            }</div>
-<div class="line"><span class="lineno">  184</span>        }</div>
-<div class="line"><span class="lineno">  185</span> </div>
-<div class="line"><span class="lineno">  186</span>        <span class="keywordflow">if</span> (turret.Phase == <a class="code hl_enumeration" href="#a863c7eb2b0d6e0d3653f941153181213">Phase</a>.Firing)</div>
-<div class="line"><span class="lineno">  187</span>        {</div>
-<div class="line"><span class="lineno">  188</span>            turret.Beam.enabled = <span class="keyword">false</span>;</div>
-<div class="line"><span class="lineno">  189</span>            <span class="keywordflow">return</span>;</div>
-<div class="line"><span class="lineno">  190</span>        }</div>
-<div class="line"><span class="lineno">  191</span> </div>
-<div class="line"><span class="lineno">  192</span>        <span class="keywordtype">float</span> distance = Physics2D.Raycast(turret.Origin, turret.Direction, <a class="code hl_variable" href="#aeef14c9012be66f8316bc208045fa708">wallFilter</a>, <a class="code hl_variable" href="#ab75be8fb283393ae72b5b0759f1884e7">wallHits</a>, <a class="code hl_variable" href="#a6a9b2b45a1cbcf4fb0e8bb90d3b5756b">range</a>) &gt; 0</div>
-<div class="line"><span class="lineno">  193</span>            ? <a class="code hl_variable" href="#ab75be8fb283393ae72b5b0759f1884e7">wallHits</a>[0].distance : <a class="code hl_variable" href="#a6a9b2b45a1cbcf4fb0e8bb90d3b5756b">range</a>;</div>
-<div class="line"><span class="lineno">  194</span>        var beam = turret.Beam;</div>
-<div class="line"><span class="lineno">  195</span>        beam.enabled = <span class="keyword">true</span>;</div>
-<div class="line"><span class="lineno">  196</span>        beam.SetPosition(0, turret.Origin);</div>
-<div class="line"><span class="lineno">  197</span>        beam.SetPosition(1, turret.Origin + turret.Direction * distance);</div>
-<div class="line"><span class="lineno">  198</span>        beam.startWidth = beam.endWidth = 0.04f;</div>
-<div class="line"><span class="lineno">  199</span>        beam.startColor = beam.endColor = <span class="keyword">new</span> Color(1f, 0.75f, 0.1f, 0.8f);</div>
-<div class="line"><span class="lineno">  200</span>    }</div>
-<div class="ttc" id="aclass_placed_turret_lasers_html_a0ff7e359b0c88de50073b18330625531"><div class="ttname"><a href="#a0ff7e359b0c88de50073b18330625531">PlacedTurretLasers.CancelWarning</a></div><div class="ttdeci">static void CancelWarning(Turret turret)</div><div class="ttdoc">Returns a turret to waiting and hides its warning beam.</div><div class="ttdef"><b>Definition</b> <a href="_placed_turret_lasers_8cs_source.html#l00255">PlacedTurretLasers.cs:255</a></div></div>
-<div class="ttc" id="aclass_placed_turret_lasers_html_ae5c4ec52ba549c16975e0feaf7ef8a54"><div class="ttname"><a href="#ae5c4ec52ba549c16975e0feaf7ef8a54">PlacedTurretLasers.cooldownTime</a></div><div class="ttdeci">float cooldownTime</div><div class="ttdoc">Delay before a turret can acquire another target, in seconds.</div><div class="ttdef"><b>Definition</b> <a href="_placed_turret_lasers_8cs_source.html#l00019">PlacedTurretLasers.cs:19</a></div></div>
+<p class="definition">Definition at line <a class="el" href="_placed_turret_lasers_8cs_source.html#l00123">123</a> of file <a class="el" href="_placed_turret_lasers_8cs_source.html">PlacedTurretLasers.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  124</span>    {</div>
+<div class="line"><span class="lineno">  125</span>        <span class="keywordflow">if</span> (turret.Phase == <a class="code hl_enumeration" href="#a863c7eb2b0d6e0d3653f941153181213">Phase</a>.Cooldown)</div>
+<div class="line"><span class="lineno">  126</span>        {</div>
+<div class="line"><span class="lineno">  127</span>            turret.TimeRemaining -= Time.fixedDeltaTime;</div>
+<div class="line"><span class="lineno">  128</span>            <span class="keywordflow">if</span> (turret.TimeRemaining &lt;= 0f) turret.Phase = <a class="code hl_enumeration" href="#a863c7eb2b0d6e0d3653f941153181213">Phase</a>.Waiting;</div>
+<div class="line"><span class="lineno">  129</span>            <span class="keywordflow">return</span>;</div>
+<div class="line"><span class="lineno">  130</span>        }</div>
+<div class="line"><span class="lineno">  131</span> </div>
+<div class="line"><span class="lineno">  132</span>        <span class="keywordflow">if</span> (turret.Phase != <a class="code hl_enumeration" href="#a863c7eb2b0d6e0d3653f941153181213">Phase</a>.Firing)</div>
+<div class="line"><span class="lineno">  133</span>        {</div>
+<div class="line"><span class="lineno">  134</span>            <span class="keywordflow">if</span> (turret.Phase == <a class="code hl_enumeration" href="#a863c7eb2b0d6e0d3653f941153181213">Phase</a>.Waiting)</div>
+<div class="line"><span class="lineno">  135</span>            {</div>
+<div class="line"><span class="lineno">  136</span>                turret.Phase = <a class="code hl_enumeration" href="#a863c7eb2b0d6e0d3653f941153181213">Phase</a>.Warning;</div>
+<div class="line"><span class="lineno">  137</span>                turret.TimeRemaining = Mathf.Max(0.1f, <a class="code hl_variable" href="#afb5f50db1d7b6106d5efb06d12bfc639">warningTime</a>);</div>
+<div class="line"><span class="lineno">  138</span>            }</div>
+<div class="line"><span class="lineno">  139</span>            <span class="keywordflow">else</span></div>
+<div class="line"><span class="lineno">  140</span>            {</div>
+<div class="line"><span class="lineno">  141</span>                turret.TimeRemaining -= Time.fixedDeltaTime;</div>
+<div class="line"><span class="lineno">  142</span>                <span class="keywordflow">if</span> (turret.TimeRemaining &lt;= 0f)</div>
+<div class="line"><span class="lineno">  143</span>                {</div>
+<div class="line"><span class="lineno">  144</span>                    turret.Phase = <a class="code hl_enumeration" href="#a863c7eb2b0d6e0d3653f941153181213">Phase</a>.Firing;</div>
+<div class="line"><span class="lineno">  145</span>                    turret.TimeRemaining = Mathf.Max(0.1f, <a class="code hl_variable" href="#a1c4cb8b6d29ab9775327ce5bffc1327e">fireTime</a>);</div>
+<div class="line"><span class="lineno">  146</span>                    <a class="code hl_function" href="#ae5e3df310a7a5d23a748fe8f30b8714a">FireBullet</a>(turret);</div>
+<div class="line"><span class="lineno">  147</span>                }</div>
+<div class="line"><span class="lineno">  148</span>            }</div>
+<div class="line"><span class="lineno">  149</span>        }</div>
+<div class="line"><span class="lineno">  150</span>        <span class="keywordflow">else</span></div>
+<div class="line"><span class="lineno">  151</span>        {</div>
+<div class="line"><span class="lineno">  152</span>            turret.TimeRemaining -= Time.fixedDeltaTime;</div>
+<div class="line"><span class="lineno">  153</span>            <span class="keywordflow">if</span> (turret.TimeRemaining &lt;= 0f)</div>
+<div class="line"><span class="lineno">  154</span>            {</div>
+<div class="line"><span class="lineno">  155</span>                turret.Phase = <a class="code hl_enumeration" href="#a863c7eb2b0d6e0d3653f941153181213">Phase</a>.Cooldown;</div>
+<div class="line"><span class="lineno">  156</span>                turret.TimeRemaining = Mathf.Max(0.1f, <a class="code hl_variable" href="#ae5c4ec52ba549c16975e0feaf7ef8a54">cooldownTime</a>);</div>
+<div class="line"><span class="lineno">  157</span>                turret.Beam.enabled = <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">  158</span>                <span class="keywordflow">return</span>;</div>
+<div class="line"><span class="lineno">  159</span>            }</div>
+<div class="line"><span class="lineno">  160</span>        }</div>
+<div class="line"><span class="lineno">  161</span> </div>
+<div class="line"><span class="lineno">  162</span>        <span class="keywordflow">if</span> (turret.Phase == <a class="code hl_enumeration" href="#a863c7eb2b0d6e0d3653f941153181213">Phase</a>.Firing)</div>
+<div class="line"><span class="lineno">  163</span>        {</div>
+<div class="line"><span class="lineno">  164</span>            turret.Beam.enabled = <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">  165</span>            <span class="keywordflow">return</span>;</div>
+<div class="line"><span class="lineno">  166</span>        }</div>
+<div class="line"><span class="lineno">  167</span> </div>
+<div class="line"><span class="lineno">  168</span>        <span class="keywordtype">float</span> distance = Physics2D.Raycast(turret.Origin, turret.Direction, <a class="code hl_variable" href="#aeef14c9012be66f8316bc208045fa708">wallFilter</a>, <a class="code hl_variable" href="#ab75be8fb283393ae72b5b0759f1884e7">wallHits</a>, <a class="code hl_variable" href="#a6a9b2b45a1cbcf4fb0e8bb90d3b5756b">range</a>) &gt; 0</div>
+<div class="line"><span class="lineno">  169</span>            ? <a class="code hl_variable" href="#ab75be8fb283393ae72b5b0759f1884e7">wallHits</a>[0].distance : <a class="code hl_variable" href="#a6a9b2b45a1cbcf4fb0e8bb90d3b5756b">range</a>;</div>
+<div class="line"><span class="lineno">  170</span>        var beam = turret.Beam;</div>
+<div class="line"><span class="lineno">  171</span>        beam.enabled = <span class="keyword">true</span>;</div>
+<div class="line"><span class="lineno">  172</span>        beam.SetPosition(0, turret.Origin);</div>
+<div class="line"><span class="lineno">  173</span>        beam.SetPosition(1, turret.Origin + turret.Direction * distance);</div>
+<div class="line"><span class="lineno">  174</span>        beam.startWidth = beam.endWidth = 0.04f;</div>
+<div class="line"><span class="lineno">  175</span>        beam.startColor = beam.endColor = <span class="keyword">new</span> Color(1f, 0.75f, 0.1f, 0.8f);</div>
+<div class="line"><span class="lineno">  176</span>    }</div>
+<div class="ttc" id="aclass_placed_turret_lasers_html_a1c4cb8b6d29ab9775327ce5bffc1327e"><div class="ttname"><a href="#a1c4cb8b6d29ab9775327ce5bffc1327e">PlacedTurretLasers.fireTime</a></div><div class="ttdeci">float fireTime</div><div class="ttdoc">Duration of the firing phase, in seconds.</div><div class="ttdef"><b>Definition</b> <a href="_placed_turret_lasers_8cs_source.html#l00017">PlacedTurretLasers.cs:17</a></div></div>
+<div class="ttc" id="aclass_placed_turret_lasers_html_ae5c4ec52ba549c16975e0feaf7ef8a54"><div class="ttname"><a href="#ae5c4ec52ba549c16975e0feaf7ef8a54">PlacedTurretLasers.cooldownTime</a></div><div class="ttdeci">float cooldownTime</div><div class="ttdoc">Delay before a turret begins its next warning, in seconds.</div><div class="ttdef"><b>Definition</b> <a href="_placed_turret_lasers_8cs_source.html#l00019">PlacedTurretLasers.cs:19</a></div></div>
+<div class="ttc" id="aclass_placed_turret_lasers_html_ae5e3df310a7a5d23a748fe8f30b8714a"><div class="ttname"><a href="#ae5e3df310a7a5d23a748fe8f30b8714a">PlacedTurretLasers.FireBullet</a></div><div class="ttdeci">void FireBullet(Turret turret)</div><div class="ttdoc">Creates a projectile and its visual at the turret origin.</div><div class="ttdef"><b>Definition</b> <a href="_placed_turret_lasers_8cs_source.html#l00180">PlacedTurretLasers.cs:180</a></div></div>
+<div class="ttc" id="aclass_placed_turret_lasers_html_afb5f50db1d7b6106d5efb06d12bfc639"><div class="ttname"><a href="#afb5f50db1d7b6106d5efb06d12bfc639">PlacedTurretLasers.warningTime</a></div><div class="ttdeci">float warningTime</div><div class="ttdoc">Duration of the warning before firing, in seconds.</div><div class="ttdef"><b>Definition</b> <a href="_placed_turret_lasers_8cs_source.html#l00015">PlacedTurretLasers.cs:15</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="_placed_turret_lasers_8cs_source.html#l00034">PlacedTurretLasers.Turret.Beam</a>, <a class="el" href="_placed_turret_lasers_8cs_source.html#l00255">CancelWarning()</a>, <a class="el" href="_placed_turret_lasers_8cs_source.html#l00019">cooldownTime</a>, <a class="el" href="_placed_turret_lasers_8cs_source.html#l00040">PlacedTurretLasers.Turret.Direction</a>, <a class="el" href="_placed_turret_lasers_8cs_source.html#l00204">FireBullet()</a>, <a class="el" href="_placed_turret_lasers_8cs_source.html#l00017">fireTime</a>, <a class="el" href="_placed_turret_lasers_8cs_source.html#l00032">PlacedTurretLasers.Turret.Origin</a>, <a class="el" href="_placed_turret_lasers_8cs_source.html#l00036">PlacedTurretLasers.Turret.Phase</a>, <a class="el" href="_placed_turret_lasers_8cs_source.html#l00063">player</a>, <a class="el" href="_placed_turret_lasers_8cs_source.html#l00013">range</a>, <a class="el" href="_placed_turret_lasers_8cs_source.html#l00038">PlacedTurretLasers.Turret.TimeRemaining</a>, <a class="el" href="_placed_turret_lasers_8cs_source.html#l00065">wallFilter</a>, <a class="el" href="_placed_turret_lasers_8cs_source.html#l00069">wallHits</a>, and <a class="el" href="_placed_turret_lasers_8cs_source.html#l00015">warningTime</a>.</p>
+<p class="reference">References <a class="el" href="_placed_turret_lasers_8cs_source.html#l00034">PlacedTurretLasers.Turret.Beam</a>, <a class="el" href="_placed_turret_lasers_8cs_source.html#l00019">cooldownTime</a>, <a class="el" href="_placed_turret_lasers_8cs_source.html#l00040">PlacedTurretLasers.Turret.Direction</a>, <a class="el" href="_placed_turret_lasers_8cs_source.html#l00180">FireBullet()</a>, <a class="el" href="_placed_turret_lasers_8cs_source.html#l00017">fireTime</a>, <a class="el" href="_placed_turret_lasers_8cs_source.html#l00032">PlacedTurretLasers.Turret.Origin</a>, <a class="el" href="_placed_turret_lasers_8cs_source.html#l00036">PlacedTurretLasers.Turret.Phase</a>, <a class="el" href="_placed_turret_lasers_8cs_source.html#l00013">range</a>, <a class="el" href="_placed_turret_lasers_8cs_source.html#l00038">PlacedTurretLasers.Turret.TimeRemaining</a>, <a class="el" href="_placed_turret_lasers_8cs_source.html#l00065">wallFilter</a>, <a class="el" href="_placed_turret_lasers_8cs_source.html#l00069">wallHits</a>, and <a class="el" href="_placed_turret_lasers_8cs_source.html#l00015">warningTime</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_placed_turret_lasers_8cs_source.html#l00108">FixedUpdate()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_placed_turret_lasers_8cs_source.html#l00109">FixedUpdate()</a>.</p>
 
 </div>
 </div>
@@ -725,7 +657,7 @@ Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="_placed_turret_lasers_8cs_source.html#l00061">61</a> of file <a class="el" href="_placed_turret_lasers_8cs_source.html">PlacedTurretLasers.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_placed_turret_lasers_8cs_source.html#l00204">FireBullet()</a>, <a class="el" href="_placed_turret_lasers_8cs_source.html#l00276">OnDestroy()</a>, and <a class="el" href="_placed_turret_lasers_8cs_source.html#l00074">Start()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_placed_turret_lasers_8cs_source.html#l00180">FireBullet()</a>, <a class="el" href="_placed_turret_lasers_8cs_source.html#l00244">OnDestroy()</a>, and <a class="el" href="_placed_turret_lasers_8cs_source.html#l00074">Start()</a>.</p>
 
 </div>
 </div>
@@ -749,7 +681,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Layers that block turret targeting and projectiles. </p>
+<p>Layers that block warning beams and projectiles. </p>
 
 <p class="definition">Definition at line <a class="el" href="_placed_turret_lasers_8cs_source.html#l00021">21</a> of file <a class="el" href="_placed_turret_lasers_8cs_source.html">PlacedTurretLasers.cs</a>.</p>
 
@@ -781,7 +713,7 @@ Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="_placed_turret_lasers_8cs_source.html#l00057">57</a> of file <a class="el" href="_placed_turret_lasers_8cs_source.html">PlacedTurretLasers.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_placed_turret_lasers_8cs_source.html#l00204">FireBullet()</a>, <a class="el" href="_placed_turret_lasers_8cs_source.html#l00262">OnDisable()</a>, and <a class="el" href="_placed_turret_lasers_8cs_source.html#l00221">UpdateBullets()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_placed_turret_lasers_8cs_source.html#l00180">FireBullet()</a>, <a class="el" href="_placed_turret_lasers_8cs_source.html#l00230">OnDisable()</a>, and <a class="el" href="_placed_turret_lasers_8cs_source.html#l00197">UpdateBullets()</a>.</p>
 
 </div>
 </div>
@@ -809,7 +741,7 @@ Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="_placed_turret_lasers_8cs_source.html#l00023">23</a> of file <a class="el" href="_placed_turret_lasers_8cs_source.html">PlacedTurretLasers.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_placed_turret_lasers_8cs_source.html#l00221">UpdateBullets()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_placed_turret_lasers_8cs_source.html#l00197">UpdateBullets()</a>.</p>
 
 </div>
 </div>
@@ -833,11 +765,11 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Delay before a turret can acquire another target, in seconds. </p>
+<p>Delay before a turret begins its next warning, in seconds. </p>
 
 <p class="definition">Definition at line <a class="el" href="_placed_turret_lasers_8cs_source.html#l00019">19</a> of file <a class="el" href="_placed_turret_lasers_8cs_source.html">PlacedTurretLasers.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_placed_turret_lasers_8cs_source.html#l00122">UpdateTurret()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_placed_turret_lasers_8cs_source.html#l00123">UpdateTurret()</a>.</p>
 
 </div>
 </div>
@@ -865,7 +797,7 @@ Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="_placed_turret_lasers_8cs_source.html#l00017">17</a> of file <a class="el" href="_placed_turret_lasers_8cs_source.html">PlacedTurretLasers.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_placed_turret_lasers_8cs_source.html#l00122">UpdateTurret()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_placed_turret_lasers_8cs_source.html#l00123">UpdateTurret()</a>.</p>
 
 </div>
 </div>
@@ -889,11 +821,11 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Player currently considered for targeting and projectile hits. </p>
+<p>Player currently considered for projectile hits. </p>
 
 <p class="definition">Definition at line <a class="el" href="_placed_turret_lasers_8cs_source.html#l00063">63</a> of file <a class="el" href="_placed_turret_lasers_8cs_source.html">PlacedTurretLasers.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_placed_turret_lasers_8cs_source.html#l00108">FixedUpdate()</a>, <a class="el" href="_placed_turret_lasers_8cs_source.html#l00221">UpdateBullets()</a>, and <a class="el" href="_placed_turret_lasers_8cs_source.html#l00122">UpdateTurret()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_placed_turret_lasers_8cs_source.html#l00109">FixedUpdate()</a>, and <a class="el" href="_placed_turret_lasers_8cs_source.html#l00197">UpdateBullets()</a>.</p>
 
 </div>
 </div>
@@ -921,7 +853,7 @@ Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="_placed_turret_lasers_8cs_source.html#l00067">67</a> of file <a class="el" href="_placed_turret_lasers_8cs_source.html">PlacedTurretLasers.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_placed_turret_lasers_8cs_source.html#l00221">UpdateBullets()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_placed_turret_lasers_8cs_source.html#l00197">UpdateBullets()</a>.</p>
 
 </div>
 </div>
@@ -949,7 +881,7 @@ Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="_placed_turret_lasers_8cs_source.html#l00071">71</a> of file <a class="el" href="_placed_turret_lasers_8cs_source.html">PlacedTurretLasers.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_placed_turret_lasers_8cs_source.html#l00221">UpdateBullets()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_placed_turret_lasers_8cs_source.html#l00197">UpdateBullets()</a>.</p>
 
 </div>
 </div>
@@ -973,11 +905,11 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Maximum targeting and projectile travel distance. </p>
+<p>Maximum warning beam and projectile travel distance. </p>
 
 <p class="definition">Definition at line <a class="el" href="_placed_turret_lasers_8cs_source.html#l00013">13</a> of file <a class="el" href="_placed_turret_lasers_8cs_source.html">PlacedTurretLasers.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_placed_turret_lasers_8cs_source.html#l00204">FireBullet()</a>, and <a class="el" href="_placed_turret_lasers_8cs_source.html#l00122">UpdateTurret()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_placed_turret_lasers_8cs_source.html#l00180">FireBullet()</a>, and <a class="el" href="_placed_turret_lasers_8cs_source.html#l00123">UpdateTurret()</a>.</p>
 
 </div>
 </div>
@@ -1033,7 +965,7 @@ Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="_placed_turret_lasers_8cs_source.html#l00059">59</a> of file <a class="el" href="_placed_turret_lasers_8cs_source.html">PlacedTurretLasers.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_placed_turret_lasers_8cs_source.html#l00108">FixedUpdate()</a>, <a class="el" href="_placed_turret_lasers_8cs_source.html#l00262">OnDisable()</a>, and <a class="el" href="_placed_turret_lasers_8cs_source.html#l00074">Start()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_placed_turret_lasers_8cs_source.html#l00109">FixedUpdate()</a>, <a class="el" href="_placed_turret_lasers_8cs_source.html#l00230">OnDisable()</a>, and <a class="el" href="_placed_turret_lasers_8cs_source.html#l00074">Start()</a>.</p>
 
 </div>
 </div>
@@ -1061,7 +993,7 @@ Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="_placed_turret_lasers_8cs_source.html#l00065">65</a> of file <a class="el" href="_placed_turret_lasers_8cs_source.html">PlacedTurretLasers.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_placed_turret_lasers_8cs_source.html#l00074">Start()</a>, <a class="el" href="_placed_turret_lasers_8cs_source.html#l00221">UpdateBullets()</a>, and <a class="el" href="_placed_turret_lasers_8cs_source.html#l00122">UpdateTurret()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_placed_turret_lasers_8cs_source.html#l00074">Start()</a>, <a class="el" href="_placed_turret_lasers_8cs_source.html#l00197">UpdateBullets()</a>, and <a class="el" href="_placed_turret_lasers_8cs_source.html#l00123">UpdateTurret()</a>.</p>
 
 </div>
 </div>
@@ -1089,7 +1021,7 @@ Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="_placed_turret_lasers_8cs_source.html#l00069">69</a> of file <a class="el" href="_placed_turret_lasers_8cs_source.html">PlacedTurretLasers.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_placed_turret_lasers_8cs_source.html#l00221">UpdateBullets()</a>, and <a class="el" href="_placed_turret_lasers_8cs_source.html#l00122">UpdateTurret()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_placed_turret_lasers_8cs_source.html#l00197">UpdateBullets()</a>, and <a class="el" href="_placed_turret_lasers_8cs_source.html#l00123">UpdateTurret()</a>.</p>
 
 </div>
 </div>
@@ -1113,11 +1045,11 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Duration of the aiming warning before firing, in seconds. </p>
+<p>Duration of the warning before firing, in seconds. </p>
 
 <p class="definition">Definition at line <a class="el" href="_placed_turret_lasers_8cs_source.html#l00015">15</a> of file <a class="el" href="_placed_turret_lasers_8cs_source.html">PlacedTurretLasers.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_placed_turret_lasers_8cs_source.html#l00122">UpdateTurret()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_placed_turret_lasers_8cs_source.html#l00123">UpdateTurret()</a>.</p>
 
 </div>
 </div>

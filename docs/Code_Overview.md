@@ -22,7 +22,7 @@
 | LevelExitTerminal | Loads the next level or returns to the main menu when the player uses the exit. |
 | LevelStats | Displays elapsed level time and the PlayerRespawn death count. |
 | MovingPlatform | Travels between endpoints and carries a player standing on it. |
-| PlacedTurretLasers | Tracks the player with a warning beam and fires projectiles from placed turret cells. |
+| PlacedTurretLasers | Repeatedly warns and fires straight left from placed turret cells. |
 | PlayerAnimation | Updates player animation parameters and handles death animation state. |
 | SoundManager | Applies pause-menu volume and mute settings. |
 | SwapDistortion | Pulses a post-processing volume after a successful time swap. |
