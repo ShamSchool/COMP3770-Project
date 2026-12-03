@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
-/// <summary>Tracks the player before firing a laser from each placed turret tile.</summary>
+/// <summary>Tracks the player before firing a moving projectile from each placed turret tile.</summary>
 [DisallowMultipleComponent]
 [RequireComponent(typeof(Tilemap))]
 public class PlacedTurretLasers : MonoBehaviour
@@ -13,6 +13,7 @@ public class PlacedTurretLasers : MonoBehaviour
     [SerializeField, Min(0.1f)] private float fireTime = 0.4f;
     [SerializeField, Min(0.1f)] private float cooldownTime = 2f;
     [SerializeField] private LayerMask blockingLayers = 1 << 3;
+    [SerializeField, Min(0.1f)] private float bulletSpeed = 12f;
 
     private enum Phase { Waiting, Warning, Firing, Cooldown }
 
@@ -25,6 +26,15 @@ public class PlacedTurretLasers : MonoBehaviour
         public Vector2 Direction;
     }
 
+    private sealed class Bullet
+    {
+        public Vector2 Position;
+        public Vector2 Direction;
+        public float Remaining;
+        public LineRenderer Renderer;
+    }
+
+    private readonly List<Bullet> bullets = new List<Bullet>();
     private Turret[] turrets;
     private Material beamMaterial;
     private PlayerRespawn player;
@@ -75,6 +85,7 @@ public class PlacedTurretLasers : MonoBehaviour
         {
             UpdateTurret(turret);
         }
+        UpdateBullets();
     }
 
     private void UpdateTurret(Turret turret)
@@ -125,6 +136,7 @@ public class PlacedTurretLasers : MonoBehaviour
                 {
                     turret.Phase = Phase.Firing;
                     turret.TimeRemaining = Mathf.Max(0.1f, fireTime);
+                    FireBullet(turret);
                 }
             }
         }
@@ -140,17 +152,68 @@ public class PlacedTurretLasers : MonoBehaviour
             }
         }
 
+        if (turret.Phase == Phase.Firing)
+        {
+            turret.Beam.enabled = false;
+            return;
+        }
+
         float distance = Physics2D.Raycast(turret.Origin, turret.Direction, wallFilter, wallHits, range) > 0
             ? wallHits[0].distance : range;
-        bool firing = turret.Phase == Phase.Firing;
         var beam = turret.Beam;
         beam.enabled = true;
         beam.SetPosition(0, turret.Origin);
         beam.SetPosition(1, turret.Origin + turret.Direction * distance);
-        beam.startWidth = beam.endWidth = firing ? 0.12f : 0.04f;
-        beam.startColor = beam.endColor = firing ? Color.red : new Color(1f, 0.75f, 0.1f, 0.8f);
+        beam.startWidth = beam.endWidth = 0.04f;
+        beam.startColor = beam.endColor = new Color(1f, 0.75f, 0.1f, 0.8f);
+    }
 
-        if (firing && DetectPlayer(turret.Origin, turret.Direction, distance)) player.RequestRespawn();
+    private void FireBullet(Turret turret)
+    {
+        GameObject shot = new GameObject("Turret projectile");
+        shot.transform.SetParent(transform, false);
+        LineRenderer visual = shot.AddComponent<LineRenderer>();
+        visual.useWorldSpace = true;
+        visual.positionCount = 2;
+        visual.sortingOrder = 11;
+        visual.startWidth = visual.endWidth = 0.18f;
+        visual.startColor = visual.endColor = Color.red;
+        if (beamMaterial != null) visual.sharedMaterial = beamMaterial;
+        visual.SetPosition(0, turret.Origin);
+        visual.SetPosition(1, turret.Origin - turret.Direction * 0.3f);
+        bullets.Add(new Bullet { Position = turret.Origin, Direction = turret.Direction, Remaining = range, Renderer = visual });
+    }
+
+    private void UpdateBullets()
+    {
+        for (int i = bullets.Count - 1; i >= 0; i--)
+        {
+            Bullet bullet = bullets[i];
+            float step = Mathf.Min(Mathf.Max(0.1f, bulletSpeed) * Time.fixedDeltaTime, bullet.Remaining);
+            float wallDistance = Physics2D.Raycast(bullet.Position, bullet.Direction, wallFilter, wallHits, step) > 0
+                ? wallHits[0].distance : float.PositiveInfinity;
+            float playerDistance = float.PositiveInfinity;
+            if (player != null && player.isActiveAndEnabled)
+            {
+                int count = Physics2D.Raycast(bullet.Position, bullet.Direction, playerFilter, playerHits, step);
+                for (int hit = 0; hit < count; hit++)
+                {
+                    if (playerHits[hit].collider.GetComponentInParent<PlayerRespawn>() == player)
+                        playerDistance = Mathf.Min(playerDistance, playerHits[hit].distance);
+                }
+            }
+            if (playerDistance <= wallDistance && playerDistance <= step) player.RequestRespawn();
+            if (wallDistance <= step || playerDistance <= step || bullet.Remaining <= step)
+            {
+                Destroy(bullet.Renderer.gameObject);
+                bullets.RemoveAt(i);
+                continue;
+            }
+            bullet.Position += bullet.Direction * step;
+            bullet.Remaining -= step;
+            bullet.Renderer.SetPosition(0, bullet.Position);
+            bullet.Renderer.SetPosition(1, bullet.Position - bullet.Direction * 0.3f);
+        }
     }
 
     private static void CancelWarning(Turret turret)
@@ -159,19 +222,11 @@ public class PlacedTurretLasers : MonoBehaviour
         turret.Beam.enabled = false;
     }
 
-    private bool DetectPlayer(Vector2 origin, Vector2 direction, float distance)
-    {
-        if (player == null || !player.isActiveAndEnabled || distance <= 0f) return false;
-        int hitCount = Physics2D.Raycast(origin, direction, playerFilter, playerHits, distance);
-        for (int i = 0; i < hitCount; i++)
-        {
-            if (playerHits[i].collider.GetComponentInParent<PlayerRespawn>() == player) return true;
-        }
-        return false;
-    }
-
     private void OnDisable()
     {
+        foreach (var bullet in bullets)
+            if (bullet.Renderer != null) Destroy(bullet.Renderer.gameObject);
+        bullets.Clear();
         if (turrets == null) return;
         foreach (var turret in turrets)
         {
