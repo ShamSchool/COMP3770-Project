@@ -2,11 +2,18 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-/// <summary>Creates the level's coins and displays the number collected this run.</summary>
+/// <summary>Creates the level's coins, displays the number collected this run and plays the pickup sound.</summary>
 public class CoinCounter : MonoBehaviour
 {
     /// <summary>World positions at which coins are created.</summary>
     [SerializeField] private Vector2[] coinPositions;
+    /// <summary>Sound played each time a coin is collected.</summary>
+    [Header("Sound")]
+    [SerializeField] private AudioClip coinSound;
+    /// <summary>Volume of the pickup sound, from 0 to 1.</summary>
+    [SerializeField, Range(0f, 1f)] private float coinVolume = 0.7f;
+    /// <summary>Audio source that plays the pickup sound. It lives on the counter, not the coin, because a collected coin is hidden at once, which would cut the sound off.</summary>
+    private AudioSource audioSource;
     /// <summary>Text displaying collected and total coins.</summary>
     private TMP_Text counterText;
     /// <summary>Number of coins collected this run.</summary>
@@ -16,9 +23,11 @@ public class CoinCounter : MonoBehaviour
     /// <summary>Generated texture used by the coin sprite.</summary>
     private Texture2D coinTexture;
 
-    /// <summary>Creates the counter, coin sprite and pickups, then initializes the display.</summary>
+    /// <summary>Creates the audio source, counter, coin sprite and pickups, then initializes the display.</summary>
     private void Start()
     {
+        audioSource = gameObject.AddComponent<AudioSource>();
+        audioSource.playOnAwake = false;
         CreateCounter();
         CreateCoinSprite();
         foreach (Vector2 position in coinPositions)
@@ -37,10 +46,11 @@ public class CoinCounter : MonoBehaviour
         UpdateCounter();
     }
 
-    /// <summary>Increments the collected count and refreshes the display.</summary>
+    /// <summary>Increments the collected count, plays the pickup sound and refreshes the display.</summary>
     public void CollectCoin()
     {
         collected++;
+        if (coinSound != null) audioSource.PlayOneShot(coinSound, coinVolume);
         UpdateCounter();
     }
 
