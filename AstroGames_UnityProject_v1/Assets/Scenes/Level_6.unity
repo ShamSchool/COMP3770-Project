@@ -99490,6 +99490,8 @@ MonoBehaviour:
   - {x: 279.49, y: -8.17}
   - {x: 280.49, y: -7.99}
   - {x: 281.49, y: -8.17}
+  coinSound: {fileID: 8300000, guid: ea0f93a04b57c754f8db5d5c48ea7ced, type: 3}
+  coinVolume: 0.7
 --- !u!114 &2100000300
 MonoBehaviour:
   m_ObjectHideFlags: 0
