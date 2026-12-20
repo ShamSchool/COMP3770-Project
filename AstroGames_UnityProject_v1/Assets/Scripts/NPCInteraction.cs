@@ -33,6 +33,17 @@ public class DialoguePage
 /// <seealso cref="DialoguePage"/>
 public class NPCInteraction : MonoBehaviour
 {
+
+    /// <summary>Minimum height of the dialogue panel.</summary>
+    [Header("Dialogue Panel Sizing")]
+    public float minimumPanelHeight = 200f;
+    /// <summary>Space above dialogue text used when sizing the panel.</summary>
+    public float dialogueTextTopOffset = 15f;
+    /// <summary>Space below dialogue text used when sizing the panel.</summary>
+    public float panelBottomPadding = 55f;
+    /// <summary>Padding on each side when calculating available text width.</summary>
+    public float horizontalPadding = 25f;
+
     /// <summary>
     /// NPC name displayed in the conversation UI.
     /// </summary>
@@ -91,6 +102,12 @@ public class NPCInteraction : MonoBehaviour
     /// </summary>
     [Header("Typewriter Settings")]
     public float typingSpeed = 0.03f;
+
+    /// <summary>Whether completing the final page unlocks the warp ability.</summary>
+    [Header("Tutorial Unlock")]
+    [SerializeField] private bool unlockWarpOnCompletion = false;
+    /// <summary>Manager to unlock when the tutorial completes.</summary>
+    [SerializeField] private TimeWarpManager timeWarpManager;
 
     /// <summary>
     /// Whether a Player-tagged collider has entered the interaction trigger.
@@ -244,7 +261,7 @@ public class NPCInteraction : MonoBehaviour
 
         if (currentPage >= dialoguePages.Length)
         {
-            EndDialogue();
+            EndDialogue(true);
             return;
         }
 
@@ -259,6 +276,9 @@ public class NPCInteraction : MonoBehaviour
         DialoguePage page = dialoguePages[currentPage];
 
         dialogueText.text = page.dialogueText;
+
+        ResizeDialoguePanel();
+
         dialogueText.maxVisibleCharacters = 0;
 
         pageIndicator.text = "Page " +
@@ -327,8 +347,26 @@ public class NPCInteraction : MonoBehaviour
     /// <summary>
     /// Closes the conversation, stops character reveal and audio, and restores the interaction prompt if still in range.
     /// </summary>
-    void EndDialogue()
+    /// <param name="completedNormally">Whether the conversation reached the end of its final page.</param>
+    void EndDialogue(bool completedNormally = false)
     {
+        dialoguePanel.SetActive(false);
+
+        // Unlock warp only after the tutorial is completed.
+        if (completedNormally && unlockWarpOnCompletion)
+        {
+            if (timeWarpManager != null)
+            {
+                timeWarpManager.UnlockWarp();
+                Debug.Log("Warp tutorial completed. Warp ability unlocked!");
+            }
+            else
+            {
+                Debug.LogWarning("TimeWarpManager reference is missing!");
+            }
+        }
+
+
         dialogueOpen = false;
         isTyping = false;
 
@@ -349,5 +387,45 @@ public class NPCInteraction : MonoBehaviour
         {
             audioSource.Stop();
         }
+    }
+
+    /// <summary>Sizes the dialogue text and panel to fit the current page, subject to the minimum height.</summary>
+    private void ResizeDialoguePanel()
+    {
+        RectTransform panelRect = dialoguePanel.GetComponent<RectTransform>();
+        RectTransform textRect = dialogueText.GetComponent<RectTransform>();
+
+        // Make sure Unity has updated the UI dimensions.
+        Canvas.ForceUpdateCanvases();
+
+        // Calculate the available text width.
+        float availableWidth = panelRect.rect.width - (horizontalPadding * 2);
+
+        // Calculate how tall the dialogue text needs to be.
+        Vector2 preferredSize = dialogueText.GetPreferredValues(
+            dialogueText.text,
+            availableWidth,
+            0f
+        );
+
+        // Resize the dialogue text area.
+        textRect.SetSizeWithCurrentAnchors(
+            RectTransform.Axis.Vertical,
+            preferredSize.y
+        );
+
+        // Calculate the required panel height.
+        float requiredHeight = dialogueTextTopOffset
+                            + preferredSize.y
+                            + panelBottomPadding;
+
+        // Keep the panel at least its minimum height.
+        float newHeight = Mathf.Max(minimumPanelHeight, requiredHeight);
+
+        // Resize the dialogue panel.
+        panelRect.SetSizeWithCurrentAnchors(
+            RectTransform.Axis.Vertical,
+            newHeight
+        );
     }
 }

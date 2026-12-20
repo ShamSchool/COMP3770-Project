@@ -1,13 +1,8 @@
 using UnityEngine;
-using UnityEngine.UI;
-using UnityEngine.SceneManagement;
-
-//Summary:
-//Main menu with a level select screen
-//Creates a button for each level with a preview image and number
+using UnityEngine.InputSystem;
 
 /// <summary>
-/// Displays the main and level-selection panels and creates buttons for numbered level scenes.
+/// Displays the main, level-selection and settings panels and creates buttons for numbered level scenes.
 /// </summary>
 /// <remarks>
 /// Creates LevelButton instances from a prefab and enables buttons for available scenes.
@@ -15,13 +10,14 @@ using UnityEngine.SceneManagement;
 /// <seealso cref="LevelButton"/>
 /// <seealso cref="MovingBackground"/>
 /// <seealso cref="MovingProps"/>
+/// <seealso cref="LevelProgress"/>
 public class MainMenu: MonoBehaviour
 {
 
     /// <summary>
     /// Number of level-selection buttons to create, including unavailable levels.
     /// </summary>
-    private int levelCount = 10;
+    private int levelCount = 6;
     /// <summary>
     /// Prefix combined with each level number to form a scene name.
     /// </summary>
@@ -36,6 +32,16 @@ public class MainMenu: MonoBehaviour
     /// Root panel containing the level selector.
     /// </summary>
     [SerializeField] private GameObject selectLevelPanel;
+
+    /// <summary>
+    /// Panel containing game settings.
+    /// </summary>
+    [SerializeField] private GameObject settingsPanel;
+
+    /// <summary>
+    /// Confirmation box shown before progress is reset.
+    /// </summary>
+    [SerializeField] private GameObject confirmResetPanel;
 
     /// <summary>
     /// Parent Transform into which level-button instances are created.
@@ -69,7 +75,22 @@ public class MainMenu: MonoBehaviour
     }
 
     /// <summary>
-    /// Creates numbered level buttons, assigns previews, and disables buttons for scenes that cannot be loaded.
+    /// Checks for input shortcut to unlock every level (Ctrl + Shift + U).
+    /// </summary>
+    private void Update()
+    {
+        
+        if (Keyboard.current.ctrlKey.isPressed && Keyboard.current.shiftKey.isPressed && Keyboard.current.uKey.wasPressedThisFrame)
+        {
+
+            UnlockAllLevels();
+
+        }
+
+    }
+
+    /// <summary>
+    /// Creates numbered level buttons, assigns previews, and disables buttons for scenes that cannot be loaded or if the previous level isn't completed.
     /// </summary>
     /// <seealso cref="LevelButton.LoadLevel"/>
     private void CreateLevelButtons()
@@ -89,10 +110,8 @@ public class MainMenu: MonoBehaviour
             Sprite previewSprite = i - 1 < levelPreviews.Length ? levelPreviews[i - 1] : null;
             levelButton.preview.sprite = previewSprite != null ? previewSprite : placeholderPreview;
 
-
-            //Disable buttons for missing levels
-            //LATER: Add system to lock levels until player completes previous one.
-            bool levelAvailable = Application.CanStreamedLevelBeLoaded(sceneName);
+            //Unavailable if the scene is missing or the previous level isn't completed yet
+            bool levelAvailable = Application.CanStreamedLevelBeLoaded(sceneName) && LevelProgress.IsUnlocked(i);
             levelButton.button.interactable = levelAvailable;
 
             //Darken image for unavailable levels
@@ -106,7 +125,34 @@ public class MainMenu: MonoBehaviour
 
     }
 
-    //Play Button
+    /// <summary>
+    /// Remove the old level buttons and create them again
+    /// </summary>
+    private void RefreshButtons()
+    {
+
+        foreach (Transform b in levelButtonGrid)
+        {
+
+            Destroy(b.gameObject);
+
+        }
+
+        CreateLevelButtons();
+
+    }
+
+    /// <summary>
+    /// Unlock every level and update buttons after shortcut is entered
+    /// </summary>
+    private void UnlockAllLevels()
+    {
+
+        LevelProgress.UnlockAllLevels(levelCount);
+        RefreshButtons();
+
+    }
+
     /// <summary>
     /// Hides the main panel and shows the level-selection panel.
     /// </summary>
@@ -118,20 +164,73 @@ public class MainMenu: MonoBehaviour
 
     }
 
-
-    //Back Button
     /// <summary>
-    /// Hides the level-selection panel and shows the main panel.
+    /// Hides the level-selection and settings panel and shows the main panel.
     /// </summary>
     public void BackButton()
     {
 
         mainPanel.SetActive(true);
         selectLevelPanel.SetActive(false);
+        settingsPanel.SetActive(false);
+        confirmResetPanel.SetActive(false);
 
     }
 
-    //Quit Button
+    /// <summary>
+    /// Open the settings panel on top of the main menu.
+    /// </summary>
+    public void SettingsButton()
+    {
+
+        settingsPanel.SetActive(true);
+        confirmResetPanel.SetActive(false);
+
+    }
+
+    /// <summary>
+    /// Closes the settings panel.
+    /// </summary>
+    public void CloseSettingsButton()
+    {
+
+        settingsPanel.SetActive(false);
+        confirmResetPanel.SetActive(false);
+
+    }
+
+    /// <summary>
+    /// Shows the confirmation box before resetting progress.
+    /// </summary>
+    public void ResetProgressButton()
+    {
+
+        confirmResetPanel.SetActive(true);
+
+    }
+
+    /// <summary>
+    /// Resets saved progress, then closes the confirmation box.
+    /// </summary>
+    public void ConfirmResetButton()
+    {
+
+        LevelProgress.ResetProgress();
+        RefreshButtons();
+        confirmResetPanel.SetActive(false);
+
+    }
+
+    /// <summary>
+    /// Closes the confirmation box without resetting progress.
+    /// </summary>
+    public void CancelResetButton()
+    {
+
+        confirmResetPanel.SetActive(false);
+
+    }
+
     /// <summary>
     /// Requests application exit through Unity Application.Quit.
     /// </summary>

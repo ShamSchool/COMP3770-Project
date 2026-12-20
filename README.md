@@ -1,4 +1,4 @@
-# Comp3770-Project
+# COMP3770-Project
 This is my first meaningful commit to this project :) - Marko
 
 This is also my first meaningful commit of many to the project! :D - Chloe

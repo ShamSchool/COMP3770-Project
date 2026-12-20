@@ -1,5 +1,4 @@
 var searchData=
 [
-  ['warptopastsfx_0',['warpToPastSfx',['../class_warp_audio.html#a974efaf7dae8f1053259734e1400c062',1,'WarpAudio']]],
-  ['warptopresentsfx_1',['warpToPresentSfx',['../class_warp_audio.html#ac1684528992d939775ebd125fe516d61',1,'WarpAudio']]]
+  ['unlockwarponcompletion_0',['unlockWarpOnCompletion',['../class_n_p_c_interaction.html#a2710365019f4f7c243f2b81b37d15f95',1,'NPCInteraction']]]
 ];

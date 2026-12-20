@@ -8,14 +8,21 @@ public class FallingPlatform: MonoBehaviour
 {
 
 
+    /// <summary>Seconds between player contact and the platform becoming dynamic.</summary>
     [SerializeField] private float fallWait = 0.5f;
+    /// <summary>Seconds after the fall begins before the platform resets.</summary>
     [SerializeField] private float resetWait = 5f;
 
+    /// <summary>Whether a player has triggered the fall sequence.</summary>
     private bool isFalling;
+    /// <summary>Physics body switched between kinematic and dynamic.</summary>
     private Rigidbody2D rigidBody;
+    /// <summary>Initial body position restored on reset.</summary>
     private Vector2 startPosition;
+    /// <summary>Elapsed physics time since the fall was triggered.</summary>
     private float timer;
 
+    /// <summary>Caches the physics body and its initial position.</summary>
     private void Start()
     {
 
@@ -25,6 +32,7 @@ public class FallingPlatform: MonoBehaviour
     }
 
     //Drop platform
+    /// <summary>Advances the fall timer and drops or resets the platform at the configured delays.</summary>
     private void FixedUpdate()
     {
 
@@ -54,6 +62,8 @@ public class FallingPlatform: MonoBehaviour
     }
 
     //Check collision
+    /// <summary>Starts the fall sequence on player contact if not already triggered.</summary>
+    /// <param name="collision">Collision whose object is checked for the Player tag.</param>
     private void OnCollisionEnter2D(Collision2D collision)
     {
         
@@ -67,6 +77,7 @@ public class FallingPlatform: MonoBehaviour
     }
 
     //Reset platforms position
+    /// <summary>Restores the kinematic body, position, velocity and fall timer.</summary>
     private void ResetPlatform()
     {
 

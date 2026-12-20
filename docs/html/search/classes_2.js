@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['enemymovement_0',['EnemyMovement',['../class_enemy_movement.html',1,'']]]
+  ['dialoguepage_0',['DialoguePage',['../class_dialogue_page.html',1,'']]]
 ];

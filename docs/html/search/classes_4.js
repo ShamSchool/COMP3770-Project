@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['levelbutton_0',['LevelButton',['../class_level_button.html',1,'']]]
+  ['fallingplatform_0',['FallingPlatform',['../class_falling_platform.html',1,'']]]
 ];

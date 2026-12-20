@@ -62,12 +62,17 @@ public class PlayerRespawn : MonoBehaviour
     /// <seealso cref="WarpAudio.PlayDeath"/>
     public static event System.Action PlayerDiedEvent;
 
+    /// <summary>Number of respawns since this player was initialized.</summary>
+    public static int deaths;
+
     /// <summary>
     /// Caches Rigidbody2D and records the starting pose as the first respawn location.
     /// </summary>
     private void Awake()
     {
         body = GetComponent<Rigidbody2D>();
+
+        deaths = 0;
 
         initialPosition = spawnPoint != null
             ? spawnPoint.position
@@ -140,6 +145,7 @@ public class PlayerRespawn : MonoBehaviour
 
         respawnRequested = false;
 
+        deaths++;
         // Notify listeners that the player died
         PlayerDiedEvent?.Invoke();
 

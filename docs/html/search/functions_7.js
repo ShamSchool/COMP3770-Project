@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['jump_0',['Jump',['../class_player_movement.html#a298ccca17ea9cbd7f40234261827820b',1,'PlayerMovement']]]
+  ['initialize_0',['Initialize',['../class_coin_pickup.html#a3a5adb843091e8521f107b0c12c6b615',1,'CoinPickup']]],
+  ['isgrounded_1',['IsGrounded',['../class_player_animation.html#a62c6e887635035943170eb788feb26bc',1,'PlayerAnimation']]]
 ];

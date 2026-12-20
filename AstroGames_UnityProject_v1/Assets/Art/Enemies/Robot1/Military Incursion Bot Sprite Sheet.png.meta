@@ -309,10 +309,10 @@ TextureImporter:
       name: Military Incursion Bot Sprite Sheet_2
       rect:
         serializedVersion: 2
-        x: 0
+        x: 43
         y: 576
-        width: 160
-        height: 96
+        width: 71
+        height: 65
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -331,10 +331,10 @@ TextureImporter:
       name: Military Incursion Bot Sprite Sheet_3
       rect:
         serializedVersion: 2
-        x: 160
+        x: 203
         y: 576
-        width: 160
-        height: 96
+        width: 71
+        height: 64
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -353,10 +353,10 @@ TextureImporter:
       name: Military Incursion Bot Sprite Sheet_4
       rect:
         serializedVersion: 2
-        x: 320
+        x: 363
         y: 576
-        width: 160
-        height: 96
+        width: 71
+        height: 63
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -375,10 +375,10 @@ TextureImporter:
       name: Military Incursion Bot Sprite Sheet_5
       rect:
         serializedVersion: 2
-        x: 480
+        x: 523
         y: 576
-        width: 160
-        height: 96
+        width: 71
+        height: 64
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
