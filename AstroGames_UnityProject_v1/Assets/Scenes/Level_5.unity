@@ -18433,8 +18433,20 @@ PrefabInstance:
       value: MovingPlatform (1)
       objectReference: {fileID: 0}
     - target: {fileID: 6075806637751590367, guid: 27f76a3f216e8584fa3476983c04097f, type: 3}
+      propertyPath: m_TileSpriteArray.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6075806637751590367, guid: 27f76a3f216e8584fa3476983c04097f, type: 3}
+      propertyPath: m_TileSpriteArray.Array.data[0].m_Data
+      value: 
+      objectReference: {fileID: 443456957, guid: ba86c41572110744b959a39fdf817f48, type: 3}
+    - target: {fileID: 6075806637751590367, guid: 27f76a3f216e8584fa3476983c04097f, type: 3}
       propertyPath: m_TileSpriteArray.Array.data[3].m_Data
       value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6075806637751590367, guid: 27f76a3f216e8584fa3476983c04097f, type: 3}
+      propertyPath: m_TileSpriteArray.Array.data[0].m_RefCount
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 6075806637751590367, guid: 27f76a3f216e8584fa3476983c04097f, type: 3}
       propertyPath: m_TileSpriteArray.Array.data[1].m_RefCount
@@ -18446,11 +18458,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6075806637751590367, guid: 27f76a3f216e8584fa3476983c04097f, type: 3}
       propertyPath: m_Tiles.Array.data[0].second.m_TileSpriteIndex
-      value: 1
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6075806637751590367, guid: 27f76a3f216e8584fa3476983c04097f, type: 3}
+      propertyPath: m_Tiles.Array.data[1].second.m_TileSpriteIndex
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6075806637751590367, guid: 27f76a3f216e8584fa3476983c04097f, type: 3}
       propertyPath: m_Tiles.Array.data[2].second.m_TileSpriteIndex
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -31325,9 +31341,13 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 766388518918651114, guid: 8e52269a8da6a6044aa3b2ed44ac431e, type: 3}
-      propertyPath: m_TileSpriteArray.Array.data[3].m_Data
+      propertyPath: m_TileSpriteArray.Array.data[0].m_Data
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 766388518918651114, guid: 8e52269a8da6a6044aa3b2ed44ac431e, type: 3}
+      propertyPath: m_TileSpriteArray.Array.data[3].m_Data
+      value: 
+      objectReference: {fileID: -165713346, guid: ba86c41572110744b959a39fdf817f48, type: 3}
     - target: {fileID: 766388518918651114, guid: 8e52269a8da6a6044aa3b2ed44ac431e, type: 3}
       propertyPath: m_Tiles.Array.data[3].second.m_TileIndex
       value: 3
@@ -31409,8 +31429,12 @@ PrefabInstance:
       value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 766388518918651114, guid: 8e52269a8da6a6044aa3b2ed44ac431e, type: 3}
-      propertyPath: m_TileSpriteArray.Array.data[3].m_RefCount
+      propertyPath: m_TileSpriteArray.Array.data[0].m_RefCount
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 766388518918651114, guid: 8e52269a8da6a6044aa3b2ed44ac431e, type: 3}
+      propertyPath: m_TileSpriteArray.Array.data[3].m_RefCount
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 766388518918651114, guid: 8e52269a8da6a6044aa3b2ed44ac431e, type: 3}
       propertyPath: m_Tiles.Array.data[3].second.m_AllTileFlags
@@ -31479,6 +31503,10 @@ PrefabInstance:
     - target: {fileID: 766388518918651114, guid: 8e52269a8da6a6044aa3b2ed44ac431e, type: 3}
       propertyPath: m_Tiles.Array.data[19].second.m_AllTileFlags
       value: 1073741825
+      objectReference: {fileID: 0}
+    - target: {fileID: 766388518918651114, guid: 8e52269a8da6a6044aa3b2ed44ac431e, type: 3}
+      propertyPath: m_Tiles.Array.data[0].second.m_TileSpriteIndex
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 766388518918651114, guid: 8e52269a8da6a6044aa3b2ed44ac431e, type: 3}
       propertyPath: m_Tiles.Array.data[3].second.m_TileSpriteIndex
@@ -42513,7 +42541,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   presentMusic: {fileID: 8300000, guid: 57422cf3a7b31f14980a450310edea23, type: 3}
   pastMusic: {fileID: 8300000, guid: cd8c0f88bf555b447b42b8c463bf35be, type: 3}
-  musicVolume: 0.6
+  musicVolume: 0.5
   crossfadeTime: 0.6
   warpToPastSfx: {fileID: 8300000, guid: 911dbdf573944624ab3c5c5920aac744, type: 3}
   warpToPresentSfx: {fileID: 8300000, guid: a8670ccedc7ea5e4d8612dec84baa5bc, type: 3}
@@ -43090,6 +43118,99 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8e52269a8da6a6044aa3b2ed44ac431e, type: 3}
+--- !u!1 &2100000200
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2100000201}
+  - component: {fileID: 2100000202}
+  m_Layer: 0
+  m_Name: Coin Collection
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2100000201
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2100000200}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2100000202
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2100000200}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e1c1263f6ca4bdcac00b1571ea48cd7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CoinCounter
+  coinPositions:
+  - {x: 31.49, y: -4.17}
+  - {x: 32.49, y: -3.99}
+  - {x: 33.49, y: -4.17}
+  - {x: 139.49, y: -4.17}
+  - {x: 140.49, y: -3.99}
+  - {x: 141.49, y: -4.17}
+  - {x: 168.49, y: -3.17}
+  - {x: 169.49, y: -2.99}
+  - {x: 170.49, y: -3.17}
+  - {x: 193.49, y: -4.17}
+  - {x: 194.49, y: -3.99}
+  - {x: 195.49, y: -4.17}
+  - {x: 289.49, y: -4.17}
+  - {x: 290.49, y: -3.99}
+  - {x: 291.49, y: -4.17}
+  - {x: 304.49, y: 0.83}
+  - {x: 305.49, y: 1.01}
+  - {x: 306.49, y: 0.83}
+  - {x: 328.49, y: 0.83}
+  - {x: 329.49, y: 1.01}
+  - {x: 330.49, y: 0.83}
+  - {x: 355.49, y: 0.83}
+  - {x: 356.49, y: 1.01}
+  - {x: 357.49, y: 0.83}
+  coinSound: {fileID: 8300000, guid: ea0f93a04b57c754f8db5d5c48ea7ced, type: 3}
+  coinVolume: 0.5
+--- !u!114 &2100000300
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 166681601}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41c33e94f6194dcba38c54151f6d4982, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlacedTurretLasers
+  turretCells:
+  - {x: 373, y: -4, z: 0}
+  range: 7
+  warningTime: 1.5
+  fireTime: 0.4
+  cooldownTime: 2
+  blockingLayers:
+    serializedVersion: 2
+    m_Bits: 8
+  bulletSpeed: 12
 --- !u!1 &2131726112
 GameObject:
   m_ObjectHideFlags: 0
@@ -43473,96 +43594,6 @@ Transform:
   - {fileID: 1115058504}
   m_Father: {fileID: 1562535309}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &2100000200
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2100000201}
-  - component: {fileID: 2100000202}
-  m_Layer: 0
-  m_Name: Coin Collection
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &2100000201
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2100000200}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2100000202
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2100000200}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0e1c1263f6ca4bdcac00b1571ea48cd7, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::CoinCounter
-  coinPositions:
-  - {x: 31.49, y: -4.17}
-  - {x: 32.49, y: -3.99}
-  - {x: 33.49, y: -4.17}
-  - {x: 139.49, y: -4.17}
-  - {x: 140.49, y: -3.99}
-  - {x: 141.49, y: -4.17}
-  - {x: 168.49, y: -3.17}
-  - {x: 169.49, y: -2.99}
-  - {x: 170.49, y: -3.17}
-  - {x: 193.49, y: -4.17}
-  - {x: 194.49, y: -3.99}
-  - {x: 195.49, y: -4.17}
-  - {x: 289.49, y: -4.17}
-  - {x: 290.49, y: -3.99}
-  - {x: 291.49, y: -4.17}
-  - {x: 304.49, y: 0.83}
-  - {x: 305.49, y: 1.01}
-  - {x: 306.49, y: 0.83}
-  - {x: 328.49, y: 0.83}
-  - {x: 329.49, y: 1.01}
-  - {x: 330.49, y: 0.83}
-  - {x: 355.49, y: 0.83}
-  - {x: 356.49, y: 1.01}
-  - {x: 357.49, y: 0.83}
---- !u!114 &2100000300
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 166681601}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 41c33e94f6194dcba38c54151f6d4982, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::PlacedTurretLasers
-  turretCells:
-  - {x: 373, y: -4, z: 0}
-  range: 7
-  warningTime: 1.5
-  fireTime: 0.4
-  cooldownTime: 2
-  blockingLayers:
-    serializedVersion: 2
-    m_Bits: 8
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
