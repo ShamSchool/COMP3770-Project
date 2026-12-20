@@ -34,10 +34,14 @@ public class DialoguePage
 public class NPCInteraction : MonoBehaviour
 {
 
+    /// <summary>Minimum height of the dialogue panel.</summary>
     [Header("Dialogue Panel Sizing")]
     public float minimumPanelHeight = 200f;
+    /// <summary>Space above dialogue text used when sizing the panel.</summary>
     public float dialogueTextTopOffset = 15f;
+    /// <summary>Space below dialogue text used when sizing the panel.</summary>
     public float panelBottomPadding = 55f;
+    /// <summary>Padding on each side when calculating available text width.</summary>
     public float horizontalPadding = 25f;
 
     /// <summary>
@@ -99,8 +103,10 @@ public class NPCInteraction : MonoBehaviour
     [Header("Typewriter Settings")]
     public float typingSpeed = 0.03f;
 
+    /// <summary>Whether completing the final page unlocks the warp ability.</summary>
     [Header("Tutorial Unlock")]
     [SerializeField] private bool unlockWarpOnCompletion = false;
+    /// <summary>Manager to unlock when the tutorial completes.</summary>
     [SerializeField] private TimeWarpManager timeWarpManager;
 
     /// <summary>
@@ -341,6 +347,7 @@ public class NPCInteraction : MonoBehaviour
     /// <summary>
     /// Closes the conversation, stops character reveal and audio, and restores the interaction prompt if still in range.
     /// </summary>
+    /// <param name="completedNormally">Whether the conversation reached the end of its final page.</param>
     void EndDialogue(bool completedNormally = false)
     {
         dialoguePanel.SetActive(false);
@@ -382,6 +389,7 @@ public class NPCInteraction : MonoBehaviour
         }
     }
 
+    /// <summary>Sizes the dialogue text and panel to fit the current page, subject to the minimum height.</summary>
     private void ResizeDialoguePanel()
     {
         RectTransform panelRect = dialoguePanel.GetComponent<RectTransform>();

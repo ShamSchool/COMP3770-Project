@@ -39,6 +39,7 @@ public class TimeWarpManager : MonoBehaviour
     [Header("Settings")]
     [SerializeField] private Collider2D playerCollider;
 
+    /// <summary>Whether warp input and direct swap checks are allowed.</summary>
     [Header("Warp Ability")]
     [SerializeField] private bool warpUnlocked = true;
 
@@ -215,6 +216,7 @@ public class TimeWarpManager : MonoBehaviour
         return false;
     }
 
+    /// <summary>Enables the warp ability.</summary>
     public void UnlockWarp()
     {
         warpUnlocked = true;

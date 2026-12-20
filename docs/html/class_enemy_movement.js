@@ -1,6 +1,7 @@
 var class_enemy_movement =
 [
     [ "FixedUpdate", "class_enemy_movement.html#a0b86b4146914c88876392b3e86fd43f2", null ],
+    [ "OnCollisionEnter2D", "class_enemy_movement.html#acff9951f30e457a8e5fb80e2048da6c4", null ],
     [ "SetDirection", "class_enemy_movement.html#a2d45926c8866be578fd9630db95611e2", null ],
     [ "Start", "class_enemy_movement.html#a2ab541315ed5a42294ed7adb32ce3376", null ],
     [ "currentDirection", "class_enemy_movement.html#aff7942ce70e90c446fef65a395515c06", null ],

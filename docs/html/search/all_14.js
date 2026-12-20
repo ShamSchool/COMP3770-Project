@@ -1,7 +1,6 @@
 var searchData=
 [
-  ['warp_0',['Warp',['../class_warp_audio.html#a5f0e219ac624de784b27da51f2713192',1,'WarpAudio']]],
-  ['warpaudio_1',['WarpAudio',['../class_warp_audio.html',1,'']]],
-  ['warptopastsfx_2',['warpToPastSfx',['../class_warp_audio.html#a974efaf7dae8f1053259734e1400c062',1,'WarpAudio']]],
-  ['warptopresentsfx_3',['warpToPresentSfx',['../class_warp_audio.html#ac1684528992d939775ebd125fe516d61',1,'WarpAudio']]]
+  ['velocityyhash_0',['VelocityYHash',['../class_player_animation.html#aeb54979d8f3b285dadb53449e100e102',1,'PlayerAnimation']]],
+  ['volume_1',['volume',['../class_sound_manager.html#a79e82c5396dae2630dcf32a4fe4d0861',1,'SoundManager.volume'],['../class_swap_distortion.html#ae4c20373f264d4ad70961a750d9808d4',1,'SwapDistortion.volume']]],
+  ['volumeslider_2',['volumeSlider',['../class_sound_manager.html#ac32071c970cff30e16ffab9bacd5fd57',1,'SoundManager']]]
 ];
