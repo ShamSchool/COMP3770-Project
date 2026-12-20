@@ -114443,6 +114443,8 @@ MonoBehaviour:
   - {x: 393, y: -4.1}
   - {x: 396, y: -4.1}
   - {x: 399, y: -4.1}
+  coinSound: {fileID: 8300000, guid: ea0f93a04b57c754f8db5d5c48ea7ced, type: 3}
+  coinVolume: 0.7
 --- !u!1 &2120896735
 GameObject:
   m_ObjectHideFlags: 0
