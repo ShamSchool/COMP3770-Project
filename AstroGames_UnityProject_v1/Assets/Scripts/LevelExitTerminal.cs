@@ -134,6 +134,7 @@ public class LevelExitTerminal : MonoBehaviour
             sceneToLoad = mainMenuScene;
         }
 
+        LevelProgress.CompleteCurrentLevel();
         SceneManager.LoadScene(sceneToLoad);
     }
 
