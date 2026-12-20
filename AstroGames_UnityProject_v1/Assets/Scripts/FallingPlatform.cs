@@ -12,6 +12,10 @@ public class FallingPlatform: MonoBehaviour
     [SerializeField] private float fallWait = 0.5f;
     /// <summary>Seconds after the fall begins before the platform resets.</summary>
     [SerializeField] private float resetWait = 5f;
+    /// <summary>How far the platform moves side to side while shaking.</summary>
+    [SerializeField] private float shakeAmount = 0.05f;
+    /// <summary>How fast the platform shakes back and forth</summary>
+    [SerializeField] private float shakeSpeed = 60f;
 
     /// <summary>Whether a player has triggered the fall sequence.</summary>
     private bool isFalling;
@@ -44,6 +48,15 @@ public class FallingPlatform: MonoBehaviour
         }
 
         timer += Time.fixedDeltaTime;
+
+        //Shake side to side while waiting to drop
+        if (timer < fallWait)
+        {
+
+            float offset = Mathf.Sin(timer * shakeSpeed) * shakeAmount;
+            rigidBody.MovePosition(startPosition + new Vector2(offset, 0f));
+
+        }
 
         if (timer >= fallWait && rigidBody.bodyType == RigidbodyType2D.Kinematic)
         {
