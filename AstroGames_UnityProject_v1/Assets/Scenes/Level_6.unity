@@ -37838,6 +37838,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1085932381744181078, guid: 403cf798583237742904d8d2d51314c4, type: 3}
+      propertyPath: jumpSfx
+      value: 
+      objectReference: {fileID: 8300000, guid: a2d76354abc591a44924cb04fa002212, type: 3}
+    - target: {fileID: 1085932381744181078, guid: 403cf798583237742904d8d2d51314c4, type: 3}
+      propertyPath: doubleJumpSfx
+      value: 
+      objectReference: {fileID: 8300000, guid: 8bbf16256d2c3c64fa15a75b94c302fa, type: 3}
     - target: {fileID: 2688765118411173758, guid: 403cf798583237742904d8d2d51314c4, type: 3}
       propertyPath: m_LocalPosition.x
       value: 25

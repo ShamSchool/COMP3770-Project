@@ -55,6 +55,25 @@ public class PlayerMovement : MonoBehaviour
     public LayerMask groundLayer;
 
     /// <summary>
+    /// Sound played for a jump from the ground.
+    /// </summary>
+    [Header("Sound")]
+    public AudioClip jumpSfx;
+    /// <summary>
+    /// Sound played for a jump in mid-air (double jump).
+    /// </summary>
+    public AudioClip doubleJumpSfx;
+    /// <summary>
+    /// Volume of the jump sounds, from 0 to 1.
+    /// </summary>
+    [Range(0f, 1f)]
+    public float jumpVolume = 0.6f;
+    /// <summary>
+    /// Audio source that plays the jump sounds.
+    /// </summary>
+    AudioSource sfxSource;
+
+    /// <summary>
     /// Gravity scale used while the player is not falling.
     /// </summary>
     [Header("Gravity")]
@@ -67,6 +86,15 @@ public class PlayerMovement : MonoBehaviour
     /// Multiplier applied to baseGravity when vertical velocity is negative.
     /// </summary>
     public float fallSpeedMultiplier = 2f;
+
+    /// <summary>
+    /// Creates the audio source for the jump sounds.
+    /// </summary>
+    void Awake()
+    {
+        sfxSource = gameObject.AddComponent<AudioSource>();
+        sfxSource.playOnAwake = false;
+    }
 
     /// <summary>
     /// Applies horizontal velocity and refreshes ground detection and falling gravity each frame.
@@ -112,12 +140,15 @@ public class PlayerMovement : MonoBehaviour
     /// <seealso cref="PauseMenu"/>
     public void Jump(InputAction.CallbackContext context)
     {
-        if (PauseMenu.paused) 
+        if (PauseMenu.paused)
             return;
         if (jumpsRemaining > 0)
         {
             if (context.performed)
             {
+                // ground jump or double jump sound, decided before the jump moves the player
+                PlayJumpSound(IsTouchingGround() ? jumpSfx : doubleJumpSfx);
+
                 // hold down jump button = full jump height
                 rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpPower);
                 jumpsRemaining--;
@@ -129,6 +160,25 @@ public class PlayerMovement : MonoBehaviour
                 jumpsRemaining--;
             }
         }
+    }
+
+    /// <summary>
+    /// Whether the ground-check box currently overlaps a collider on groundLayer.
+    /// </summary>
+    /// <returns>True when the player is standing on ground.</returns>
+    bool IsTouchingGround()
+    {
+        return Physics2D.OverlapBox(groundCheckPos.position, groundCheckSize, 0, groundLayer) != null;
+    }
+
+    /// <summary>
+    /// Plays a jump sound once, if one is assigned.
+    /// </summary>
+    /// <param name="clip">The sound to play.</param>
+    void PlayJumpSound(AudioClip clip)
+    {
+        if (clip != null && sfxSource != null)
+            sfxSource.PlayOneShot(clip, jumpVolume);
     }
 
     /// <summary>
