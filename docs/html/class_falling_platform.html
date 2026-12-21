@@ -140,6 +140,10 @@ Private Attributes</h2></td></tr>
 <tr class="memdesc:a0f4efb04323af66b65bb6828b9b25244"><td class="mdescLeft">&#160;</td><td class="mdescRight">Seconds between player contact and the platform becoming dynamic.  <br /></td></tr>
 <tr class="memitem:a41cc66fdecb2c4af3806ae8b85c62117" id="r_a41cc66fdecb2c4af3806ae8b85c62117"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#a41cc66fdecb2c4af3806ae8b85c62117">resetWait</a> = 5f</td></tr>
 <tr class="memdesc:a41cc66fdecb2c4af3806ae8b85c62117"><td class="mdescLeft">&#160;</td><td class="mdescRight">Seconds after the fall begins before the platform resets.  <br /></td></tr>
+<tr class="memitem:a1c91da65a1fcf28ced0b6abe91b0496f" id="r_a1c91da65a1fcf28ced0b6abe91b0496f"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#a1c91da65a1fcf28ced0b6abe91b0496f">shakeAmount</a> = 0.05f</td></tr>
+<tr class="memdesc:a1c91da65a1fcf28ced0b6abe91b0496f"><td class="mdescLeft">&#160;</td><td class="mdescRight">How far the platform moves side to side while shaking.  <br /></td></tr>
+<tr class="memitem:a7d909da7aa0dd31687c4a7fcd3eebfb6" id="r_a7d909da7aa0dd31687c4a7fcd3eebfb6"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#a7d909da7aa0dd31687c4a7fcd3eebfb6">shakeSpeed</a> = 60f</td></tr>
+<tr class="memdesc:a7d909da7aa0dd31687c4a7fcd3eebfb6"><td class="mdescLeft">&#160;</td><td class="mdescRight">How fast the platform shakes back and forth.  <br /></td></tr>
 <tr class="memitem:aa37fe558e3af9db0933391ca20cb519b" id="r_aa37fe558e3af9db0933391ca20cb519b"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#aa37fe558e3af9db0933391ca20cb519b">isFalling</a></td></tr>
 <tr class="memdesc:aa37fe558e3af9db0933391ca20cb519b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether a player has triggered the fall sequence.  <br /></td></tr>
 <tr class="memitem:add757e905833e11a1d9a2e7d7334ad75" id="r_add757e905833e11a1d9a2e7d7334ad75"><td class="memItemLeft">Rigidbody2D&#160;</td><td class="memItemRight"><a class="el" href="#add757e905833e11a1d9a2e7d7334ad75">rigidBody</a></td></tr>
@@ -179,41 +183,53 @@ Private Attributes</h2></td></tr>
 
 <p>Advances the fall timer and drops or resets the platform at the configured delays. </p>
 
-<p class="definition">Definition at line <a class="el" href="_falling_platform_8cs_source.html#l00036">36</a> of file <a class="el" href="_falling_platform_8cs_source.html">FallingPlatform.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   37</span>    {</div>
-<div class="line"><span class="lineno">   38</span> </div>
-<div class="line"><span class="lineno">   39</span>        <span class="keywordflow">if</span> (!<a class="code hl_variable" href="#aa37fe558e3af9db0933391ca20cb519b">isFalling</a>)</div>
-<div class="line"><span class="lineno">   40</span>        {</div>
-<div class="line"><span class="lineno">   41</span> </div>
-<div class="line"><span class="lineno">   42</span>            <span class="keywordflow">return</span>;</div>
-<div class="line"><span class="lineno">   43</span> </div>
-<div class="line"><span class="lineno">   44</span>        }</div>
+<p class="definition">Definition at line <a class="el" href="_falling_platform_8cs_source.html#l00040">40</a> of file <a class="el" href="_falling_platform_8cs_source.html">FallingPlatform.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   41</span>    {</div>
+<div class="line"><span class="lineno">   42</span> </div>
+<div class="line"><span class="lineno">   43</span>        <span class="keywordflow">if</span> (!<a class="code hl_variable" href="#aa37fe558e3af9db0933391ca20cb519b">isFalling</a>)</div>
+<div class="line"><span class="lineno">   44</span>        {</div>
 <div class="line"><span class="lineno">   45</span> </div>
-<div class="line"><span class="lineno">   46</span>        <a class="code hl_variable" href="#a17c7a2ecedfdbe7c3fdf509ae27f645c">timer</a> += Time.fixedDeltaTime;</div>
+<div class="line"><span class="lineno">   46</span>            <span class="keywordflow">return</span>;</div>
 <div class="line"><span class="lineno">   47</span> </div>
-<div class="line"><span class="lineno">   48</span>        <span class="keywordflow">if</span> (<a class="code hl_variable" href="#a17c7a2ecedfdbe7c3fdf509ae27f645c">timer</a> &gt;= <a class="code hl_variable" href="#a0f4efb04323af66b65bb6828b9b25244">fallWait</a> &amp;&amp; <a class="code hl_variable" href="#add757e905833e11a1d9a2e7d7334ad75">rigidBody</a>.bodyType == RigidbodyType2D.Kinematic)</div>
-<div class="line"><span class="lineno">   49</span>        {</div>
-<div class="line"><span class="lineno">   50</span> </div>
-<div class="line"><span class="lineno">   51</span>            rigidBody.bodyType = RigidbodyType2D.Dynamic;</div>
-<div class="line"><span class="lineno">   52</span> </div>
-<div class="line"><span class="lineno">   53</span>        }</div>
-<div class="line"><span class="lineno">   54</span> </div>
-<div class="line"><span class="lineno">   55</span>        <span class="keywordflow">if</span> (<a class="code hl_variable" href="#a17c7a2ecedfdbe7c3fdf509ae27f645c">timer</a> &gt;= <a class="code hl_variable" href="#a0f4efb04323af66b65bb6828b9b25244">fallWait</a> + <a class="code hl_variable" href="#a41cc66fdecb2c4af3806ae8b85c62117">resetWait</a>)</div>
-<div class="line"><span class="lineno">   56</span>        {</div>
-<div class="line"><span class="lineno">   57</span> </div>
-<div class="line"><span class="lineno">   58</span>            <a class="code hl_function" href="#a735a80d3fae759759d444dfab2f78178">ResetPlatform</a>();</div>
-<div class="line"><span class="lineno">   59</span> </div>
-<div class="line"><span class="lineno">   60</span>        }</div>
-<div class="line"><span class="lineno">   61</span> </div>
-<div class="line"><span class="lineno">   62</span>    }</div>
+<div class="line"><span class="lineno">   48</span>        }</div>
+<div class="line"><span class="lineno">   49</span> </div>
+<div class="line"><span class="lineno">   50</span>        <a class="code hl_variable" href="#a17c7a2ecedfdbe7c3fdf509ae27f645c">timer</a> += Time.fixedDeltaTime;</div>
+<div class="line"><span class="lineno">   51</span> </div>
+<div class="line"><span class="lineno">   52</span>        <span class="comment">//Shake side to side while waiting to drop</span></div>
+<div class="line"><span class="lineno">   53</span>        <span class="keywordflow">if</span> (<a class="code hl_variable" href="#a17c7a2ecedfdbe7c3fdf509ae27f645c">timer</a> &lt; <a class="code hl_variable" href="#a0f4efb04323af66b65bb6828b9b25244">fallWait</a>)</div>
+<div class="line"><span class="lineno">   54</span>        {</div>
+<div class="line"><span class="lineno">   55</span> </div>
+<div class="line"><span class="lineno">   56</span>            <span class="keywordtype">float</span> offset = Mathf.Sin(<a class="code hl_variable" href="#a17c7a2ecedfdbe7c3fdf509ae27f645c">timer</a> * <a class="code hl_variable" href="#a7d909da7aa0dd31687c4a7fcd3eebfb6">shakeSpeed</a>) * <a class="code hl_variable" href="#a1c91da65a1fcf28ced0b6abe91b0496f">shakeAmount</a>;</div>
+<div class="line"><span class="lineno">   57</span>            <a class="code hl_variable" href="#add757e905833e11a1d9a2e7d7334ad75">rigidBody</a>.MovePosition(<a class="code hl_variable" href="#a9af02dad91a55b5d73d5b8687ea9a4db">startPosition</a> + <span class="keyword">new</span> Vector2(offset, 0f));</div>
+<div class="line"><span class="lineno">   58</span> </div>
+<div class="line"><span class="lineno">   59</span>        }</div>
+<div class="line"><span class="lineno">   60</span> </div>
+<div class="line"><span class="lineno">   61</span>        <span class="keywordflow">if</span> (<a class="code hl_variable" href="#a17c7a2ecedfdbe7c3fdf509ae27f645c">timer</a> &gt;= <a class="code hl_variable" href="#a0f4efb04323af66b65bb6828b9b25244">fallWait</a> &amp;&amp; <a class="code hl_variable" href="#add757e905833e11a1d9a2e7d7334ad75">rigidBody</a>.bodyType == RigidbodyType2D.Kinematic)</div>
+<div class="line"><span class="lineno">   62</span>        {</div>
+<div class="line"><span class="lineno">   63</span> </div>
+<div class="line"><span class="lineno">   64</span>            rigidBody.bodyType = RigidbodyType2D.Dynamic;</div>
+<div class="line"><span class="lineno">   65</span> </div>
+<div class="line"><span class="lineno">   66</span>        }</div>
+<div class="line"><span class="lineno">   67</span> </div>
+<div class="line"><span class="lineno">   68</span>        <span class="keywordflow">if</span> (<a class="code hl_variable" href="#a17c7a2ecedfdbe7c3fdf509ae27f645c">timer</a> &gt;= <a class="code hl_variable" href="#a0f4efb04323af66b65bb6828b9b25244">fallWait</a> + <a class="code hl_variable" href="#a41cc66fdecb2c4af3806ae8b85c62117">resetWait</a>)</div>
+<div class="line"><span class="lineno">   69</span>        {</div>
+<div class="line"><span class="lineno">   70</span> </div>
+<div class="line"><span class="lineno">   71</span>            <a class="code hl_function" href="#a735a80d3fae759759d444dfab2f78178">ResetPlatform</a>();</div>
+<div class="line"><span class="lineno">   72</span> </div>
+<div class="line"><span class="lineno">   73</span>        }</div>
+<div class="line"><span class="lineno">   74</span> </div>
+<div class="line"><span class="lineno">   75</span>    }</div>
 <div class="ttc" id="aclass_falling_platform_html_a0f4efb04323af66b65bb6828b9b25244"><div class="ttname"><a href="#a0f4efb04323af66b65bb6828b9b25244">FallingPlatform.fallWait</a></div><div class="ttdeci">float fallWait</div><div class="ttdoc">Seconds between player contact and the platform becoming dynamic.</div><div class="ttdef"><b>Definition</b> <a href="_falling_platform_8cs_source.html#l00012">FallingPlatform.cs:12</a></div></div>
-<div class="ttc" id="aclass_falling_platform_html_a17c7a2ecedfdbe7c3fdf509ae27f645c"><div class="ttname"><a href="#a17c7a2ecedfdbe7c3fdf509ae27f645c">FallingPlatform.timer</a></div><div class="ttdeci">float timer</div><div class="ttdoc">Elapsed physics time since the fall was triggered.</div><div class="ttdef"><b>Definition</b> <a href="_falling_platform_8cs_source.html#l00023">FallingPlatform.cs:23</a></div></div>
+<div class="ttc" id="aclass_falling_platform_html_a17c7a2ecedfdbe7c3fdf509ae27f645c"><div class="ttname"><a href="#a17c7a2ecedfdbe7c3fdf509ae27f645c">FallingPlatform.timer</a></div><div class="ttdeci">float timer</div><div class="ttdoc">Elapsed physics time since the fall was triggered.</div><div class="ttdef"><b>Definition</b> <a href="_falling_platform_8cs_source.html#l00027">FallingPlatform.cs:27</a></div></div>
+<div class="ttc" id="aclass_falling_platform_html_a1c91da65a1fcf28ced0b6abe91b0496f"><div class="ttname"><a href="#a1c91da65a1fcf28ced0b6abe91b0496f">FallingPlatform.shakeAmount</a></div><div class="ttdeci">float shakeAmount</div><div class="ttdoc">How far the platform moves side to side while shaking.</div><div class="ttdef"><b>Definition</b> <a href="_falling_platform_8cs_source.html#l00016">FallingPlatform.cs:16</a></div></div>
 <div class="ttc" id="aclass_falling_platform_html_a41cc66fdecb2c4af3806ae8b85c62117"><div class="ttname"><a href="#a41cc66fdecb2c4af3806ae8b85c62117">FallingPlatform.resetWait</a></div><div class="ttdeci">float resetWait</div><div class="ttdoc">Seconds after the fall begins before the platform resets.</div><div class="ttdef"><b>Definition</b> <a href="_falling_platform_8cs_source.html#l00014">FallingPlatform.cs:14</a></div></div>
-<div class="ttc" id="aclass_falling_platform_html_a735a80d3fae759759d444dfab2f78178"><div class="ttname"><a href="#a735a80d3fae759759d444dfab2f78178">FallingPlatform.ResetPlatform</a></div><div class="ttdeci">void ResetPlatform()</div><div class="ttdoc">Restores the kinematic body, position, velocity and fall timer.</div><div class="ttdef"><b>Definition</b> <a href="_falling_platform_8cs_source.html#l00081">FallingPlatform.cs:81</a></div></div>
-<div class="ttc" id="aclass_falling_platform_html_aa37fe558e3af9db0933391ca20cb519b"><div class="ttname"><a href="#aa37fe558e3af9db0933391ca20cb519b">FallingPlatform.isFalling</a></div><div class="ttdeci">bool isFalling</div><div class="ttdoc">Whether a player has triggered the fall sequence.</div><div class="ttdef"><b>Definition</b> <a href="_falling_platform_8cs_source.html#l00017">FallingPlatform.cs:17</a></div></div>
-<div class="ttc" id="aclass_falling_platform_html_add757e905833e11a1d9a2e7d7334ad75"><div class="ttname"><a href="#add757e905833e11a1d9a2e7d7334ad75">FallingPlatform.rigidBody</a></div><div class="ttdeci">Rigidbody2D rigidBody</div><div class="ttdoc">Physics body switched between kinematic and dynamic.</div><div class="ttdef"><b>Definition</b> <a href="_falling_platform_8cs_source.html#l00019">FallingPlatform.cs:19</a></div></div>
+<div class="ttc" id="aclass_falling_platform_html_a735a80d3fae759759d444dfab2f78178"><div class="ttname"><a href="#a735a80d3fae759759d444dfab2f78178">FallingPlatform.ResetPlatform</a></div><div class="ttdeci">void ResetPlatform()</div><div class="ttdoc">Restores the kinematic body, position, velocity and fall timer.</div><div class="ttdef"><b>Definition</b> <a href="_falling_platform_8cs_source.html#l00094">FallingPlatform.cs:94</a></div></div>
+<div class="ttc" id="aclass_falling_platform_html_a7d909da7aa0dd31687c4a7fcd3eebfb6"><div class="ttname"><a href="#a7d909da7aa0dd31687c4a7fcd3eebfb6">FallingPlatform.shakeSpeed</a></div><div class="ttdeci">float shakeSpeed</div><div class="ttdoc">How fast the platform shakes back and forth.</div><div class="ttdef"><b>Definition</b> <a href="_falling_platform_8cs_source.html#l00018">FallingPlatform.cs:18</a></div></div>
+<div class="ttc" id="aclass_falling_platform_html_a9af02dad91a55b5d73d5b8687ea9a4db"><div class="ttname"><a href="#a9af02dad91a55b5d73d5b8687ea9a4db">FallingPlatform.startPosition</a></div><div class="ttdeci">Vector2 startPosition</div><div class="ttdoc">Initial body position restored on reset.</div><div class="ttdef"><b>Definition</b> <a href="_falling_platform_8cs_source.html#l00025">FallingPlatform.cs:25</a></div></div>
+<div class="ttc" id="aclass_falling_platform_html_aa37fe558e3af9db0933391ca20cb519b"><div class="ttname"><a href="#aa37fe558e3af9db0933391ca20cb519b">FallingPlatform.isFalling</a></div><div class="ttdeci">bool isFalling</div><div class="ttdoc">Whether a player has triggered the fall sequence.</div><div class="ttdef"><b>Definition</b> <a href="_falling_platform_8cs_source.html#l00021">FallingPlatform.cs:21</a></div></div>
+<div class="ttc" id="aclass_falling_platform_html_add757e905833e11a1d9a2e7d7334ad75"><div class="ttname"><a href="#add757e905833e11a1d9a2e7d7334ad75">FallingPlatform.rigidBody</a></div><div class="ttdeci">Rigidbody2D rigidBody</div><div class="ttdoc">Physics body switched between kinematic and dynamic.</div><div class="ttdef"><b>Definition</b> <a href="_falling_platform_8cs_source.html#l00023">FallingPlatform.cs:23</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="_falling_platform_8cs_source.html#l00012">fallWait</a>, <a class="el" href="_falling_platform_8cs_source.html#l00017">isFalling</a>, <a class="el" href="_falling_platform_8cs_source.html#l00081">ResetPlatform()</a>, <a class="el" href="_falling_platform_8cs_source.html#l00014">resetWait</a>, <a class="el" href="_falling_platform_8cs_source.html#l00019">rigidBody</a>, and <a class="el" href="_falling_platform_8cs_source.html#l00023">timer</a>.</p>
+<p class="reference">References <a class="el" href="_falling_platform_8cs_source.html#l00012">fallWait</a>, <a class="el" href="_falling_platform_8cs_source.html#l00021">isFalling</a>, <a class="el" href="_falling_platform_8cs_source.html#l00094">ResetPlatform()</a>, <a class="el" href="_falling_platform_8cs_source.html#l00014">resetWait</a>, <a class="el" href="_falling_platform_8cs_source.html#l00023">rigidBody</a>, <a class="el" href="_falling_platform_8cs_source.html#l00016">shakeAmount</a>, <a class="el" href="_falling_platform_8cs_source.html#l00018">shakeSpeed</a>, <a class="el" href="_falling_platform_8cs_source.html#l00025">startPosition</a>, and <a class="el" href="_falling_platform_8cs_source.html#l00027">timer</a>.</p>
 
 </div>
 </div>
@@ -248,19 +264,19 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="_falling_platform_8cs_source.html#l00067">67</a> of file <a class="el" href="_falling_platform_8cs_source.html">FallingPlatform.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   68</span>    {</div>
-<div class="line"><span class="lineno">   69</span>        </div>
-<div class="line"><span class="lineno">   70</span>        <span class="keywordflow">if</span>(!<a class="code hl_variable" href="#aa37fe558e3af9db0933391ca20cb519b">isFalling</a> &amp;&amp; collision.gameObject.CompareTag(<span class="stringliteral">&quot;Player&quot;</span>))</div>
-<div class="line"><span class="lineno">   71</span>        {</div>
-<div class="line"><span class="lineno">   72</span> </div>
-<div class="line"><span class="lineno">   73</span>            <a class="code hl_variable" href="#aa37fe558e3af9db0933391ca20cb519b">isFalling</a> = <span class="keyword">true</span>;</div>
-<div class="line"><span class="lineno">   74</span> </div>
-<div class="line"><span class="lineno">   75</span>        }</div>
-<div class="line"><span class="lineno">   76</span> </div>
-<div class="line"><span class="lineno">   77</span>    }</div>
+<p class="definition">Definition at line <a class="el" href="_falling_platform_8cs_source.html#l00080">80</a> of file <a class="el" href="_falling_platform_8cs_source.html">FallingPlatform.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   81</span>    {</div>
+<div class="line"><span class="lineno">   82</span>        </div>
+<div class="line"><span class="lineno">   83</span>        <span class="keywordflow">if</span>(!<a class="code hl_variable" href="#aa37fe558e3af9db0933391ca20cb519b">isFalling</a> &amp;&amp; collision.gameObject.CompareTag(<span class="stringliteral">&quot;Player&quot;</span>))</div>
+<div class="line"><span class="lineno">   84</span>        {</div>
+<div class="line"><span class="lineno">   85</span> </div>
+<div class="line"><span class="lineno">   86</span>            <a class="code hl_variable" href="#aa37fe558e3af9db0933391ca20cb519b">isFalling</a> = <span class="keyword">true</span>;</div>
+<div class="line"><span class="lineno">   87</span> </div>
+<div class="line"><span class="lineno">   88</span>        }</div>
+<div class="line"><span class="lineno">   89</span> </div>
+<div class="line"><span class="lineno">   90</span>    }</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="_falling_platform_8cs_source.html#l00017">isFalling</a>.</p>
+<p class="reference">References <a class="el" href="_falling_platform_8cs_source.html#l00021">isFalling</a>.</p>
 
 </div>
 </div>
@@ -289,21 +305,20 @@ Private Attributes</h2></td></tr>
 
 <p>Restores the kinematic body, position, velocity and fall timer. </p>
 
-<p class="definition">Definition at line <a class="el" href="_falling_platform_8cs_source.html#l00081">81</a> of file <a class="el" href="_falling_platform_8cs_source.html">FallingPlatform.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   82</span>    {</div>
-<div class="line"><span class="lineno">   83</span> </div>
-<div class="line"><span class="lineno">   84</span>        rigidBody.bodyType = RigidbodyType2D.Kinematic;</div>
-<div class="line"><span class="lineno">   85</span>        rigidBody.linearVelocity = Vector2.zero;</div>
-<div class="line"><span class="lineno">   86</span>        rigidBody.position = <a class="code hl_variable" href="#a9af02dad91a55b5d73d5b8687ea9a4db">startPosition</a>;</div>
-<div class="line"><span class="lineno">   87</span>        <a class="code hl_variable" href="#aa37fe558e3af9db0933391ca20cb519b">isFalling</a> = <span class="keyword">false</span>;</div>
-<div class="line"><span class="lineno">   88</span>        <a class="code hl_variable" href="#a17c7a2ecedfdbe7c3fdf509ae27f645c">timer</a> = 0f;</div>
-<div class="line"><span class="lineno">   89</span> </div>
-<div class="line"><span class="lineno">   90</span>    }</div>
-<div class="ttc" id="aclass_falling_platform_html_a9af02dad91a55b5d73d5b8687ea9a4db"><div class="ttname"><a href="#a9af02dad91a55b5d73d5b8687ea9a4db">FallingPlatform.startPosition</a></div><div class="ttdeci">Vector2 startPosition</div><div class="ttdoc">Initial body position restored on reset.</div><div class="ttdef"><b>Definition</b> <a href="_falling_platform_8cs_source.html#l00021">FallingPlatform.cs:21</a></div></div>
+<p class="definition">Definition at line <a class="el" href="_falling_platform_8cs_source.html#l00094">94</a> of file <a class="el" href="_falling_platform_8cs_source.html">FallingPlatform.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   95</span>    {</div>
+<div class="line"><span class="lineno">   96</span> </div>
+<div class="line"><span class="lineno">   97</span>        rigidBody.bodyType = RigidbodyType2D.Kinematic;</div>
+<div class="line"><span class="lineno">   98</span>        rigidBody.linearVelocity = Vector2.zero;</div>
+<div class="line"><span class="lineno">   99</span>        rigidBody.position = <a class="code hl_variable" href="#a9af02dad91a55b5d73d5b8687ea9a4db">startPosition</a>;</div>
+<div class="line"><span class="lineno">  100</span>        <a class="code hl_variable" href="#aa37fe558e3af9db0933391ca20cb519b">isFalling</a> = <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">  101</span>        <a class="code hl_variable" href="#a17c7a2ecedfdbe7c3fdf509ae27f645c">timer</a> = 0f;</div>
+<div class="line"><span class="lineno">  102</span> </div>
+<div class="line"><span class="lineno">  103</span>    }</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="_falling_platform_8cs_source.html#l00017">isFalling</a>, <a class="el" href="_falling_platform_8cs_source.html#l00021">startPosition</a>, and <a class="el" href="_falling_platform_8cs_source.html#l00023">timer</a>.</p>
+<p class="reference">References <a class="el" href="_falling_platform_8cs_source.html#l00021">isFalling</a>, <a class="el" href="_falling_platform_8cs_source.html#l00025">startPosition</a>, and <a class="el" href="_falling_platform_8cs_source.html#l00027">timer</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_falling_platform_8cs_source.html#l00036">FixedUpdate()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_falling_platform_8cs_source.html#l00040">FixedUpdate()</a>.</p>
 
 </div>
 </div>
@@ -332,15 +347,15 @@ Private Attributes</h2></td></tr>
 
 <p>Caches the physics body and its initial position. </p>
 
-<p class="definition">Definition at line <a class="el" href="_falling_platform_8cs_source.html#l00026">26</a> of file <a class="el" href="_falling_platform_8cs_source.html">FallingPlatform.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   27</span>    {</div>
-<div class="line"><span class="lineno">   28</span> </div>
-<div class="line"><span class="lineno">   29</span>        <a class="code hl_variable" href="#add757e905833e11a1d9a2e7d7334ad75">rigidBody</a> = GetComponent&lt;Rigidbody2D&gt;();</div>
-<div class="line"><span class="lineno">   30</span>        <a class="code hl_variable" href="#a9af02dad91a55b5d73d5b8687ea9a4db">startPosition</a> = <a class="code hl_variable" href="#add757e905833e11a1d9a2e7d7334ad75">rigidBody</a>.position;</div>
-<div class="line"><span class="lineno">   31</span> </div>
-<div class="line"><span class="lineno">   32</span>    }</div>
+<p class="definition">Definition at line <a class="el" href="_falling_platform_8cs_source.html#l00030">30</a> of file <a class="el" href="_falling_platform_8cs_source.html">FallingPlatform.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   31</span>    {</div>
+<div class="line"><span class="lineno">   32</span> </div>
+<div class="line"><span class="lineno">   33</span>        <a class="code hl_variable" href="#add757e905833e11a1d9a2e7d7334ad75">rigidBody</a> = GetComponent&lt;Rigidbody2D&gt;();</div>
+<div class="line"><span class="lineno">   34</span>        <a class="code hl_variable" href="#a9af02dad91a55b5d73d5b8687ea9a4db">startPosition</a> = <a class="code hl_variable" href="#add757e905833e11a1d9a2e7d7334ad75">rigidBody</a>.position;</div>
+<div class="line"><span class="lineno">   35</span> </div>
+<div class="line"><span class="lineno">   36</span>    }</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="_falling_platform_8cs_source.html#l00019">rigidBody</a>, and <a class="el" href="_falling_platform_8cs_source.html#l00021">startPosition</a>.</p>
+<p class="reference">References <a class="el" href="_falling_platform_8cs_source.html#l00023">rigidBody</a>, and <a class="el" href="_falling_platform_8cs_source.html#l00025">startPosition</a>.</p>
 
 </div>
 </div>
@@ -369,7 +384,7 @@ Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="_falling_platform_8cs_source.html#l00012">12</a> of file <a class="el" href="_falling_platform_8cs_source.html">FallingPlatform.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_falling_platform_8cs_source.html#l00036">FixedUpdate()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_falling_platform_8cs_source.html#l00040">FixedUpdate()</a>.</p>
 
 </div>
 </div>
@@ -395,9 +410,9 @@ Private Attributes</h2></td></tr>
 
 <p>Whether a player has triggered the fall sequence. </p>
 
-<p class="definition">Definition at line <a class="el" href="_falling_platform_8cs_source.html#l00017">17</a> of file <a class="el" href="_falling_platform_8cs_source.html">FallingPlatform.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_falling_platform_8cs_source.html#l00021">21</a> of file <a class="el" href="_falling_platform_8cs_source.html">FallingPlatform.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_falling_platform_8cs_source.html#l00036">FixedUpdate()</a>, <a class="el" href="_falling_platform_8cs_source.html#l00067">OnCollisionEnter2D()</a>, and <a class="el" href="_falling_platform_8cs_source.html#l00081">ResetPlatform()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_falling_platform_8cs_source.html#l00040">FixedUpdate()</a>, <a class="el" href="_falling_platform_8cs_source.html#l00080">OnCollisionEnter2D()</a>, and <a class="el" href="_falling_platform_8cs_source.html#l00094">ResetPlatform()</a>.</p>
 
 </div>
 </div>
@@ -425,7 +440,7 @@ Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="_falling_platform_8cs_source.html#l00014">14</a> of file <a class="el" href="_falling_platform_8cs_source.html">FallingPlatform.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_falling_platform_8cs_source.html#l00036">FixedUpdate()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_falling_platform_8cs_source.html#l00040">FixedUpdate()</a>.</p>
 
 </div>
 </div>
@@ -451,9 +466,65 @@ Private Attributes</h2></td></tr>
 
 <p>Physics body switched between kinematic and dynamic. </p>
 
-<p class="definition">Definition at line <a class="el" href="_falling_platform_8cs_source.html#l00019">19</a> of file <a class="el" href="_falling_platform_8cs_source.html">FallingPlatform.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_falling_platform_8cs_source.html#l00023">23</a> of file <a class="el" href="_falling_platform_8cs_source.html">FallingPlatform.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_falling_platform_8cs_source.html#l00036">FixedUpdate()</a>, and <a class="el" href="_falling_platform_8cs_source.html#l00026">Start()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_falling_platform_8cs_source.html#l00040">FixedUpdate()</a>, and <a class="el" href="_falling_platform_8cs_source.html#l00030">Start()</a>.</p>
+
+</div>
+</div>
+<a id="a1c91da65a1fcf28ced0b6abe91b0496f" name="a1c91da65a1fcf28ced0b6abe91b0496f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1c91da65a1fcf28ced0b6abe91b0496f">&#9670;&#160;</a></span>shakeAmount</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float FallingPlatform.shakeAmount = 0.05f</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>How far the platform moves side to side while shaking. </p>
+
+<p class="definition">Definition at line <a class="el" href="_falling_platform_8cs_source.html#l00016">16</a> of file <a class="el" href="_falling_platform_8cs_source.html">FallingPlatform.cs</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="_falling_platform_8cs_source.html#l00040">FixedUpdate()</a>.</p>
+
+</div>
+</div>
+<a id="a7d909da7aa0dd31687c4a7fcd3eebfb6" name="a7d909da7aa0dd31687c4a7fcd3eebfb6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7d909da7aa0dd31687c4a7fcd3eebfb6">&#9670;&#160;</a></span>shakeSpeed</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float FallingPlatform.shakeSpeed = 60f</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>How fast the platform shakes back and forth. </p>
+
+<p class="definition">Definition at line <a class="el" href="_falling_platform_8cs_source.html#l00018">18</a> of file <a class="el" href="_falling_platform_8cs_source.html">FallingPlatform.cs</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="_falling_platform_8cs_source.html#l00040">FixedUpdate()</a>.</p>
 
 </div>
 </div>
@@ -479,9 +550,9 @@ Private Attributes</h2></td></tr>
 
 <p>Initial body position restored on reset. </p>
 
-<p class="definition">Definition at line <a class="el" href="_falling_platform_8cs_source.html#l00021">21</a> of file <a class="el" href="_falling_platform_8cs_source.html">FallingPlatform.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_falling_platform_8cs_source.html#l00025">25</a> of file <a class="el" href="_falling_platform_8cs_source.html">FallingPlatform.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_falling_platform_8cs_source.html#l00081">ResetPlatform()</a>, and <a class="el" href="_falling_platform_8cs_source.html#l00026">Start()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_falling_platform_8cs_source.html#l00040">FixedUpdate()</a>, <a class="el" href="_falling_platform_8cs_source.html#l00094">ResetPlatform()</a>, and <a class="el" href="_falling_platform_8cs_source.html#l00030">Start()</a>.</p>
 
 </div>
 </div>
@@ -507,9 +578,9 @@ Private Attributes</h2></td></tr>
 
 <p>Elapsed physics time since the fall was triggered. </p>
 
-<p class="definition">Definition at line <a class="el" href="_falling_platform_8cs_source.html#l00023">23</a> of file <a class="el" href="_falling_platform_8cs_source.html">FallingPlatform.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_falling_platform_8cs_source.html#l00027">27</a> of file <a class="el" href="_falling_platform_8cs_source.html">FallingPlatform.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_falling_platform_8cs_source.html#l00036">FixedUpdate()</a>, and <a class="el" href="_falling_platform_8cs_source.html#l00081">ResetPlatform()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_falling_platform_8cs_source.html#l00040">FixedUpdate()</a>, and <a class="el" href="_falling_platform_8cs_source.html#l00094">ResetPlatform()</a>.</p>
 
 </div>
 </div>

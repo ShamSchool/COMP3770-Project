@@ -145,7 +145,7 @@ Private Attributes</h2></td></tr>
 <tr class="memitem:a3d000633c5b47dffa5c6c1113ab0aaf7" id="r_a3d000633c5b47dffa5c6c1113ab0aaf7"><td class="memItemLeft">string&#160;</td><td class="memItemRight"><a class="el" href="#a3d000633c5b47dffa5c6c1113ab0aaf7">mainMenuScene</a> = &quot;Main_Menu&quot;</td></tr>
 <tr class="memdesc:a3d000633c5b47dffa5c6c1113ab0aaf7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Scene loaded when there is no next level, such as after the last level.  <br /></td></tr>
 <tr class="memitem:ac149e05bbb5ca4f1bc32707725fcbe66" id="r_ac149e05bbb5ca4f1bc32707725fcbe66"><td class="memItemLeft">string&#160;</td><td class="memItemRight"><a class="el" href="#ac149e05bbb5ca4f1bc32707725fcbe66">levelPrefix</a> = &quot;Level_&quot;</td></tr>
-<tr class="memdesc:ac149e05bbb5ca4f1bc32707725fcbe66"><td class="mdescLeft">&#160;</td><td class="mdescRight">Prefix shared by all level scene names, matching <a class="el" href="class_main_menu.html" title="Displays the main and level-selection panels and creates buttons for numbered level scenes.">MainMenu</a>.  <br /></td></tr>
+<tr class="memdesc:ac149e05bbb5ca4f1bc32707725fcbe66"><td class="mdescLeft">&#160;</td><td class="mdescRight">Prefix shared by all level scene names, matching <a class="el" href="class_main_menu.html" title="Displays the main, level-selection and settings panels and creates buttons for numbered level scenes.">MainMenu</a>.  <br /></td></tr>
 <tr class="memitem:aa5bb0182cd7dc7def98177f2d8d30a05" id="r_aa5bb0182cd7dc7def98177f2d8d30a05"><td class="memItemLeft">GameObject&#160;</td><td class="memItemRight"><a class="el" href="#aa5bb0182cd7dc7def98177f2d8d30a05">interactionPrompt</a></td></tr>
 <tr class="memdesc:aa5bb0182cd7dc7def98177f2d8d30a05"><td class="mdescLeft">&#160;</td><td class="mdescRight">Optional UI object displaying the interaction prompt.  <br /></td></tr>
 <tr class="memitem:a5238bb9a0238401439ef9fefa45263e4" id="r_a5238bb9a0238401439ef9fefa45263e4"><td class="memItemLeft">TMP_Text&#160;</td><td class="memItemRight"><a class="el" href="#a5238bb9a0238401439ef9fefa45263e4">promptText</a></td></tr>
@@ -158,7 +158,7 @@ Private Attributes</h2></td></tr>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Lets a nearby player press F to finish the level and load the next one. </p>
 <p>Uses a 2D trigger and the Player tag, like <a class="el" href="class_checkpoint_terminal.html" title="Lets a nearby player press F once to save a checkpoint or restore the level-start respawn location.">CheckpointTerminal</a>. The next scene is found by adding 1 to the number at the end of the current scene name (Level_1 loads Level_2). If there is no next level in the Build Settings, the main menu is loaded instead. </p>
-<dl class="section see"><dt>See also</dt><dd><a class="el" href="class_checkpoint_terminal.html" title="Lets a nearby player press F once to save a checkpoint or restore the level-start respawn location.">CheckpointTerminal</a>, <a class="el" href="class_main_menu.html" title="Displays the main and level-selection panels and creates buttons for numbered level scenes.">MainMenu</a></dd></dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="class_checkpoint_terminal.html" title="Lets a nearby player press F once to save a checkpoint or restore the level-start respawn location.">CheckpointTerminal</a>, <a class="el" href="class_main_menu.html" title="Displays the main, level-selection and settings panels and creates buttons for numbered level scenes.">MainMenu</a></dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="_level_exit_terminal_8cs_source.html#l00015">15</a> of file <a class="el" href="_level_exit_terminal_8cs_source.html">LevelExitTerminal.cs</a>.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
@@ -188,22 +188,22 @@ Private Attributes</h2></td></tr>
 <p>Builds the next level's scene name from the current one, for example Level_1 to Level_2. </p>
 <dl class="section return"><dt>Returns</dt><dd>The next level's scene name, or an empty string if the current scene is not a numbered level.</dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="_level_exit_terminal_8cs_source.html#l00144">144</a> of file <a class="el" href="_level_exit_terminal_8cs_source.html">LevelExitTerminal.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  145</span>    {</div>
-<div class="line"><span class="lineno">  146</span>        <span class="keywordtype">string</span> current = SceneManager.GetActiveScene().name;</div>
-<div class="line"><span class="lineno">  147</span> </div>
-<div class="line"><span class="lineno">  148</span>        <span class="keywordflow">if</span> (!current.StartsWith(<a class="code hl_variable" href="#ac149e05bbb5ca4f1bc32707725fcbe66">levelPrefix</a>))</div>
-<div class="line"><span class="lineno">  149</span>        {</div>
-<div class="line"><span class="lineno">  150</span>            <span class="keywordflow">return</span> <span class="stringliteral">&quot;&quot;</span>;</div>
-<div class="line"><span class="lineno">  151</span>        }</div>
-<div class="line"><span class="lineno">  152</span> </div>
-<div class="line"><span class="lineno">  153</span>        <span class="keywordflow">if</span> (<span class="keywordtype">int</span>.TryParse(current.Substring(<a class="code hl_variable" href="#ac149e05bbb5ca4f1bc32707725fcbe66">levelPrefix</a>.Length), out <span class="keywordtype">int</span> number))</div>
-<div class="line"><span class="lineno">  154</span>        {</div>
-<div class="line"><span class="lineno">  155</span>            <span class="keywordflow">return</span> <a class="code hl_variable" href="#ac149e05bbb5ca4f1bc32707725fcbe66">levelPrefix</a> + (number + 1);</div>
-<div class="line"><span class="lineno">  156</span>        }</div>
-<div class="line"><span class="lineno">  157</span> </div>
-<div class="line"><span class="lineno">  158</span>        <span class="keywordflow">return</span> <span class="stringliteral">&quot;&quot;</span>;</div>
-<div class="line"><span class="lineno">  159</span>    }</div>
+<p class="definition">Definition at line <a class="el" href="_level_exit_terminal_8cs_source.html#l00145">145</a> of file <a class="el" href="_level_exit_terminal_8cs_source.html">LevelExitTerminal.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  146</span>    {</div>
+<div class="line"><span class="lineno">  147</span>        <span class="keywordtype">string</span> current = SceneManager.GetActiveScene().name;</div>
+<div class="line"><span class="lineno">  148</span> </div>
+<div class="line"><span class="lineno">  149</span>        <span class="keywordflow">if</span> (!current.StartsWith(<a class="code hl_variable" href="#ac149e05bbb5ca4f1bc32707725fcbe66">levelPrefix</a>))</div>
+<div class="line"><span class="lineno">  150</span>        {</div>
+<div class="line"><span class="lineno">  151</span>            <span class="keywordflow">return</span> <span class="stringliteral">&quot;&quot;</span>;</div>
+<div class="line"><span class="lineno">  152</span>        }</div>
+<div class="line"><span class="lineno">  153</span> </div>
+<div class="line"><span class="lineno">  154</span>        <span class="keywordflow">if</span> (<span class="keywordtype">int</span>.TryParse(current.Substring(<a class="code hl_variable" href="#ac149e05bbb5ca4f1bc32707725fcbe66">levelPrefix</a>.Length), out <span class="keywordtype">int</span> number))</div>
+<div class="line"><span class="lineno">  155</span>        {</div>
+<div class="line"><span class="lineno">  156</span>            <span class="keywordflow">return</span> <a class="code hl_variable" href="#ac149e05bbb5ca4f1bc32707725fcbe66">levelPrefix</a> + (number + 1);</div>
+<div class="line"><span class="lineno">  157</span>        }</div>
+<div class="line"><span class="lineno">  158</span> </div>
+<div class="line"><span class="lineno">  159</span>        <span class="keywordflow">return</span> <span class="stringliteral">&quot;&quot;</span>;</div>
+<div class="line"><span class="lineno">  160</span>    }</div>
 <div class="ttc" id="aclass_level_exit_terminal_html_ac149e05bbb5ca4f1bc32707725fcbe66"><div class="ttname"><a href="#ac149e05bbb5ca4f1bc32707725fcbe66">LevelExitTerminal.levelPrefix</a></div><div class="ttdeci">string levelPrefix</div><div class="ttdoc">Prefix shared by all level scene names, matching MainMenu.</div><div class="ttdef"><b>Definition</b> <a href="_level_exit_terminal_8cs_source.html#l00031">LevelExitTerminal.cs:31</a></div></div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="_level_exit_terminal_8cs_source.html#l00031">levelPrefix</a>.</p>
@@ -252,14 +252,15 @@ Private Attributes</h2></td></tr>
 <div class="line"><span class="lineno">  134</span>            sceneToLoad = <a class="code hl_variable" href="#a3d000633c5b47dffa5c6c1113ab0aaf7">mainMenuScene</a>;</div>
 <div class="line"><span class="lineno">  135</span>        }</div>
 <div class="line"><span class="lineno">  136</span> </div>
-<div class="line"><span class="lineno">  137</span>        SceneManager.LoadScene(sceneToLoad);</div>
-<div class="line"><span class="lineno">  138</span>    }</div>
+<div class="line"><span class="lineno">  137</span>        LevelProgress.CompleteCurrentLevel();</div>
+<div class="line"><span class="lineno">  138</span>        SceneManager.LoadScene(sceneToLoad);</div>
+<div class="line"><span class="lineno">  139</span>    }</div>
 <div class="ttc" id="aclass_level_exit_terminal_html_a3d000633c5b47dffa5c6c1113ab0aaf7"><div class="ttname"><a href="#a3d000633c5b47dffa5c6c1113ab0aaf7">LevelExitTerminal.mainMenuScene</a></div><div class="ttdeci">string mainMenuScene</div><div class="ttdoc">Scene loaded when there is no next level, such as after the last level.</div><div class="ttdef"><b>Definition</b> <a href="_level_exit_terminal_8cs_source.html#l00026">LevelExitTerminal.cs:26</a></div></div>
 <div class="ttc" id="aclass_level_exit_terminal_html_a77671218ac4c5628d89b8315494e4092"><div class="ttname"><a href="#a77671218ac4c5628d89b8315494e4092">LevelExitTerminal.loading</a></div><div class="ttdeci">bool loading</div><div class="ttdoc">Whether the next level is already loading, so F cannot trigger it twice.</div><div class="ttdef"><b>Definition</b> <a href="_level_exit_terminal_8cs_source.html#l00052">LevelExitTerminal.cs:52</a></div></div>
 <div class="ttc" id="aclass_level_exit_terminal_html_af553eb3fc7dfdd666e7f4358b8e4fddb"><div class="ttname"><a href="#af553eb3fc7dfdd666e7f4358b8e4fddb">LevelExitTerminal.nextSceneOverride</a></div><div class="ttdeci">string nextSceneOverride</div><div class="ttdoc">Optional scene to load instead of the next numbered level. Leave empty to use Level_(n+1).</div><div class="ttdef"><b>Definition</b> <a href="_level_exit_terminal_8cs_source.html#l00021">LevelExitTerminal.cs:21</a></div></div>
-<div class="ttc" id="aclass_level_exit_terminal_html_aff168ee09851721ced4797d90ee9cc74"><div class="ttname"><a href="#aff168ee09851721ced4797d90ee9cc74">LevelExitTerminal.GetNextLevelName</a></div><div class="ttdeci">string GetNextLevelName()</div><div class="ttdoc">Builds the next level&#39;s scene name from the current one, for example Level_1 to Level_2.</div><div class="ttdef"><b>Definition</b> <a href="_level_exit_terminal_8cs_source.html#l00144">LevelExitTerminal.cs:144</a></div></div>
+<div class="ttc" id="aclass_level_exit_terminal_html_aff168ee09851721ced4797d90ee9cc74"><div class="ttname"><a href="#aff168ee09851721ced4797d90ee9cc74">LevelExitTerminal.GetNextLevelName</a></div><div class="ttdeci">string GetNextLevelName()</div><div class="ttdoc">Builds the next level&#39;s scene name from the current one, for example Level_1 to Level_2.</div><div class="ttdef"><b>Definition</b> <a href="_level_exit_terminal_8cs_source.html#l00145">LevelExitTerminal.cs:145</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="_level_exit_terminal_8cs_source.html#l00144">GetNextLevelName()</a>, <a class="el" href="_level_exit_terminal_8cs_source.html#l00052">loading</a>, <a class="el" href="_level_exit_terminal_8cs_source.html#l00026">mainMenuScene</a>, and <a class="el" href="_level_exit_terminal_8cs_source.html#l00021">nextSceneOverride</a>.</p>
+<p class="reference">References <a class="el" href="_level_progress_8cs_source.html#l00031">LevelProgress.CompleteCurrentLevel()</a>, <a class="el" href="_level_exit_terminal_8cs_source.html#l00145">GetNextLevelName()</a>, <a class="el" href="_level_exit_terminal_8cs_source.html#l00052">loading</a>, <a class="el" href="_level_exit_terminal_8cs_source.html#l00026">mainMenuScene</a>, and <a class="el" href="_level_exit_terminal_8cs_source.html#l00021">nextSceneOverride</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="_level_exit_terminal_8cs_source.html#l00068">Update()</a>.</p>
 
@@ -497,11 +498,11 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Prefix shared by all level scene names, matching <a class="el" href="class_main_menu.html" title="Displays the main and level-selection panels and creates buttons for numbered level scenes.">MainMenu</a>. </p>
+<p>Prefix shared by all level scene names, matching <a class="el" href="class_main_menu.html" title="Displays the main, level-selection and settings panels and creates buttons for numbered level scenes.">MainMenu</a>. </p>
 
 <p class="definition">Definition at line <a class="el" href="_level_exit_terminal_8cs_source.html#l00031">31</a> of file <a class="el" href="_level_exit_terminal_8cs_source.html">LevelExitTerminal.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_level_exit_terminal_8cs_source.html#l00144">GetNextLevelName()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_level_exit_terminal_8cs_source.html#l00145">GetNextLevelName()</a>.</p>
 
 </div>
 </div>

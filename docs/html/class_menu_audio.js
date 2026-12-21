@@ -1,0 +1,26 @@
+var class_menu_audio =
+[
+    [ "Awake", "class_menu_audio.html#ac385795868b9135e6111f751b458de70", null ],
+    [ "FadeMusic", "class_menu_audio.html#abca186ef7ea7fbf384249e9bb7d5e7cd", null ],
+    [ "IsMenuScene", "class_menu_audio.html#ac4d5042c03b4806644bf87523c8495be", null ],
+    [ "MusicIn", "class_menu_audio.html#ae49d4b386d4105ccc5b55e6bfb5d65fa", null ],
+    [ "MusicOut", "class_menu_audio.html#a5b31bd66e77f8017508a054078108701", null ],
+    [ "OnDestroy", "class_menu_audio.html#a0475d05e4360a2fead602253564b3b41", null ],
+    [ "OnSceneLoaded", "class_menu_audio.html#ad1a9651cf6e9eb21f24aee0730c56be6", null ],
+    [ "PlayClick", "class_menu_audio.html#a3e08c3eda2b0230e51ad0548a0873cd3", null ],
+    [ "PlayHover", "class_menu_audio.html#a718923d7e26ef461af1ddf30c258bf47", null ],
+    [ "Start", "class_menu_audio.html#a943698c3d3dad53d23a3b6dc9c8acd36", null ],
+    [ "StartFade", "class_menu_audio.html#ac2c8d3b465ebcc65f08fb06d0cb0db1a", null ],
+    [ "clickSfx", "class_menu_audio.html#a715672bb27dc7953071b78542f31f1b1", null ],
+    [ "fade", "class_menu_audio.html#a07a067aa37e56ec4ca0d4dfba4d67d98", null ],
+    [ "fadeInTime", "class_menu_audio.html#a78ed2b4089e744626be8f98c476915fc", null ],
+    [ "fadeOutTime", "class_menu_audio.html#ae4fe521dffcda21d465da74618bd1c9a", null ],
+    [ "hoverSfx", "class_menu_audio.html#a32d78e8327687c349f3a6abd0ee41938", null ],
+    [ "menuMusic", "class_menu_audio.html#a01e981f7ee1e73ecbb0eb434f7e3a060", null ],
+    [ "menuScenes", "class_menu_audio.html#a51fed01911a52e03f3abf8223a7014df", null ],
+    [ "musicSource", "class_menu_audio.html#a731251d11f3b5f4ac04f2e1d4012de56", null ],
+    [ "musicVolume", "class_menu_audio.html#a9a6c6107cd967e2a9fc274eee26cb859", null ],
+    [ "sfxSource", "class_menu_audio.html#a33a889b68478ac2f1279e06eaeb9bd37", null ],
+    [ "sfxVolume", "class_menu_audio.html#af4a25ec9c988d946dbc65b2d7a3092c7", null ],
+    [ "Instance", "class_menu_audio.html#a30ba918507ae28e7f23f8b1346504385", null ]
+];

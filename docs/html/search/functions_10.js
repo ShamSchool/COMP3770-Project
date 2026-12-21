@@ -1,13 +1,15 @@
 var searchData=
 [
-  ['setcheckpoint_0',['SetCheckpoint',['../class_player_respawn.html#a54d1a5a9ac07d6dbd2e442a7e92444ae',1,'PlayerRespawn']]],
-  ['setdialoguevolume_1',['SetDialogueVolume',['../class_n_p_c_interaction.html#ad633c3675ed79d9e08c1107cca8b84fd',1,'NPCInteraction']]],
-  ['setdirection_2',['SetDirection',['../class_enemy_movement.html#a2d45926c8866be578fd9630db95611e2',1,'EnemyMovement']]],
-  ['setvolume_3',['SetVolume',['../class_sound_manager.html#ac05c7bc8c84345c2329fc5663a736721',1,'SoundManager']]],
-  ['start_4',['Start',['../class_checkpoint_terminal.html#af877a2cf122665c1b83b2f8071b73c47',1,'CheckpointTerminal.Start()'],['../class_coin_counter.html#a9444deef61ae54fc435b250942fb42bd',1,'CoinCounter.Start()'],['../class_enemy_movement.html#a2ab541315ed5a42294ed7adb32ce3376',1,'EnemyMovement.Start()'],['../class_falling_platform.html#a7226dc4e799de0061d0abc346ac2074f',1,'FallingPlatform.Start()'],['../class_level_exit_terminal.html#a49f278059da832b214ee2e63d9692e6c',1,'LevelExitTerminal.Start()'],['../class_main_menu.html#ad629921d8cbec1c1bf97e6bc6ad65902',1,'MainMenu.Start()'],['../class_moving_platform.html#a645657413d199e29f2cf0e68659bb666',1,'MovingPlatform.Start()'],['../class_n_p_c_interaction.html#a565fa4ff3e3897dc67788d862d9e7f3b',1,'NPCInteraction.Start()'],['../class_pause_menu.html#a5325fe2fbc7a7d39408b6dab0a129c88',1,'PauseMenu.Start()'],['../class_placed_turret_lasers.html#a0bddac063c0200124809d28bc27d2778',1,'PlacedTurretLasers.Start()'],['../class_sound_manager.html#adfe146914a2614dd76f8278c29f6a74f',1,'SoundManager.Start()'],['../class_time_warp_manager.html#a434330a7273856337caa5561b4d8f745',1,'TimeWarpManager.Start()'],['../class_warp_audio.html#a34442bbe3c7be85d2561072ecabd1646',1,'WarpAudio.Start()']]],
-  ['startdialogue_5',['StartDialogue',['../class_n_p_c_interaction.html#a1b939e49dabac1db2b20859669c2c9dc',1,'NPCInteraction']]],
-  ['swapcheck_6',['SwapCheck',['../class_time_warp_manager.html#a9bd559be3945921aee60a6baab9bf452',1,'TimeWarpManager']]],
-  ['swapfailed_7',['SwapFailed',['../class_swap_fail_animation.html#a669116bc80e7f18f4b32c7a9f238fae6',1,'SwapFailAnimation']]],
-  ['swapinput_8',['SwapInput',['../class_time_warp_manager.html#af1abbb931001de69746d3a87cd94fa34',1,'TimeWarpManager']]],
-  ['swapobjects_9',['SwapObjects',['../class_time_warp_manager.html#aecfb1d058bdef94241fd1043240c5b42',1,'TimeWarpManager']]]
+  ['refreshbuttons_0',['RefreshButtons',['../class_main_menu.html#a3e0ded51f7d5808863af9d79a2a2fbcc',1,'MainMenu']]],
+  ['requestrespawn_1',['RequestRespawn',['../class_player_respawn.html#ad4aea580355cdd344b37f974df580eed',1,'PlayerRespawn']]],
+  ['resetanimation_2',['ResetAnimation',['../class_player_animation.html#a9f1423db2232868ff1705fa27f373a57',1,'PlayerAnimation']]],
+  ['resetplatform_3',['ResetPlatform',['../class_falling_platform.html#a735a80d3fae759759d444dfab2f78178',1,'FallingPlatform']]],
+  ['resetprogress_4',['ResetProgress',['../class_level_progress.html#aa33ab192596a01b7d2d0878fd4e59d82',1,'LevelProgress']]],
+  ['resetprogressbutton_5',['ResetProgressButton',['../class_main_menu.html#a7c29ecbc9e0ec40f8f9be6e805b2b385',1,'MainMenu']]],
+  ['resettostart_6',['ResetToStart',['../class_player_respawn.html#a1dbd3b9857b65dd12cf1a4a20ec4237b',1,'PlayerRespawn']]],
+  ['resizedialoguepanel_7',['ResizeDialoguePanel',['../class_n_p_c_interaction.html#ad8475c77ec94cd1cbe02601438443532',1,'NPCInteraction']]],
+  ['respawnplayer_8',['RespawnPlayer',['../class_hazard_contact.html#af6e50d0b1f999b8d6ab343d75091336c',1,'HazardContact']]],
+  ['restartlevel_9',['RestartLevel',['../class_pause_menu.html#a0bdcb9381f657a4dbe7c51d20ef888ec',1,'PauseMenu']]],
+  ['resumelevel_10',['ResumeLevel',['../class_pause_menu.html#a2eda5ebc31341315ffac9717a4c68f56',1,'PauseMenu']]],
+  ['returntomainmenu_11',['ReturnToMainMenu',['../class_pause_menu.html#a8d8c2fa6003e48ab81c0d3de258f5c97',1,'PauseMenu']]]
 ];

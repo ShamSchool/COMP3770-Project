@@ -14,5 +14,6 @@ var searchData=
   ['diehash_11',['DieHash',['../class_player_animation.html#a6e93a829f3fd11b6bd70e0fb4ae0a977',1,'PlayerAnimation']]],
   ['direction_12',['Direction',['../class_placed_turret_lasers_1_1_turret.html#a3909f6e1c6fd564984ead35813844215',1,'PlacedTurretLasers.Turret.Direction'],['../class_placed_turret_lasers_1_1_bullet.html#a1431c72595ba1d1ff4a73cbfc44a3ce9',1,'PlacedTurretLasers.Bullet.Direction']]],
   ['direction_13',['direction',['../class_moving_platform.html#a3ab97cfada3cdd82e2cb818785ec25ba',1,'MovingPlatform.direction'],['../class_moving_props.html#a9c186b3bbb538b6036a4fca9e857de0c',1,'MovingProps.direction']]],
-  ['distancetraveled_14',['distanceTraveled',['../class_moving_platform.html#a9f4659101fcdce438af5a86e5c85d387',1,'MovingPlatform']]]
+  ['distancetraveled_14',['distanceTraveled',['../class_moving_platform.html#a9f4659101fcdce438af5a86e5c85d387',1,'MovingPlatform']]],
+  ['doublejumpsfx_15',['doubleJumpSfx',['../class_player_movement.html#a153590bc422bd82bef4d050bd58dfd64',1,'PlayerMovement']]]
 ];

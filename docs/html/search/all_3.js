@@ -17,5 +17,6 @@ var searchData=
   ['direction_14',['direction',['../class_moving_platform.html#a3ab97cfada3cdd82e2cb818785ec25ba',1,'MovingPlatform.direction'],['../class_moving_props.html#a9c186b3bbb538b6036a4fca9e857de0c',1,'MovingProps.direction']]],
   ['displaycurrentpage_15',['DisplayCurrentPage',['../class_n_p_c_interaction.html#a980c1875161f2d86b232b4c3da5b2937',1,'NPCInteraction']]],
   ['distancetraveled_16',['distanceTraveled',['../class_moving_platform.html#a9f4659101fcdce438af5a86e5c85d387',1,'MovingPlatform']]],
-  ['documentation_17',['Timefall code documentation',['../index.html',1,'']]]
+  ['documentation_17',['Timefall code documentation',['../index.html',1,'']]],
+  ['doublejumpsfx_18',['doubleJumpSfx',['../class_player_movement.html#a153590bc422bd82bef4d050bd58dfd64',1,'PlayerMovement']]]
 ];

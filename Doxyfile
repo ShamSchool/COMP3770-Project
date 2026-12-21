@@ -14,6 +14,7 @@ USE_MDFILE_AS_MAINPAGE  = docs/Code_Overview.md
 # Keep warnings active so missing comments are visible.
 EXTRACT_ALL            = NO
 EXTRACT_PRIVATE        = YES
+EXTRACT_STATIC         = YES
 WARNINGS               = YES
 WARN_IF_UNDOCUMENTED   = YES
 WARN_IF_DOC_ERROR      = YES

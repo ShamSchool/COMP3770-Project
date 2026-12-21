@@ -27,3 +27,7 @@
 | SoundManager | Applies pause-menu volume and mute settings. |
 | SwapDistortion | Pulses a post-processing volume after a successful time swap. |
 | SwapFailAnimation | Flashes the player and triggers a camera impulse after a failed time swap. |
+| LevelProgress | Stores unlocked level progress using PlayerPrefs. |
+| MenuAudio | Plays and fades menu music and plays UI sound effects. |
+| RobotSound | Plays a movement-dependent robot motor loop with distance and stereo effects. |
+| UIButtonSound | Plays menu sounds for pointer and keyboard interactions with UI controls. |

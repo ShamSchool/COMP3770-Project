@@ -4,12 +4,13 @@ using UnityEngine.SceneManagement;
 /// <summary>
 /// Saves the highest level the player has unlocked, so completed levels are remembered between sessions.
 /// </summary>
-/// <remarks> Stored with PlayerPrefs. MainMenu reads it to lock level buttons, and NextLevelTerminal calls CompleteCurrentLevel</remarks>
+/// <remarks> Stored with PlayerPrefs. MainMenu reads it to lock level buttons, and LevelExitTerminal calls CompleteCurrentLevel</remarks>
 /// <seealso cref="MainMenu"/>
 public static class LevelProgress
 {
 
     //Save highest unlocked level under this name
+    /// <summary>PlayerPrefs key storing the highest unlocked level.</summary>
     private const string highestLevel = "HighestUnlockedLevel";
 
     /// <summary>

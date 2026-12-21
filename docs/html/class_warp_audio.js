@@ -20,6 +20,7 @@ var class_warp_audio =
     [ "muffledCutoff", "class_warp_audio.html#ad9789cdce96e920e1478fd58fafb1f45", null ],
     [ "muffleDuringWarp", "class_warp_audio.html#a890f6bc6c381becb68f6d4e5f16227e0", null ],
     [ "musicVolume", "class_warp_audio.html#a4fcc96df3b920f354034ae3299edd808", null ],
+    [ "OpenCutoff", "class_warp_audio.html#a27d14adda5a3828f611173033312f8bc", null ],
     [ "pastFilter", "class_warp_audio.html#a8f0d4c43b9b9039eb133f22d2034f3ad", null ],
     [ "pastMusic", "class_warp_audio.html#a84e00f6f7093fb2908bfbfd4601f48ef", null ],
     [ "pastSource", "class_warp_audio.html#aa6c39689ec1c96163979c84a8b3493ee", null ],
@@ -32,5 +33,6 @@ var class_warp_audio =
     [ "startInPast", "class_warp_audio.html#a3d2af419324b946e6cd97ef413c581cc", null ],
     [ "warpToPastSfx", "class_warp_audio.html#a974efaf7dae8f1053259734e1400c062", null ],
     [ "warpToPresentSfx", "class_warp_audio.html#ac1684528992d939775ebd125fe516d61", null ],
-    [ "InPast", "class_warp_audio.html#a50c093e3e2c40c86c29375561914318f", null ]
+    [ "InPast", "class_warp_audio.html#a50c093e3e2c40c86c29375561914318f", null ],
+    [ "Instance", "class_warp_audio.html#ac0abf0109178caa0e70fd024b4e05a80", null ]
 ];

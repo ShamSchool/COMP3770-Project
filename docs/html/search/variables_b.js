@@ -1,7 +1,21 @@
 var searchData=
 [
-  ['nextsceneoverride_0',['nextSceneOverride',['../class_level_exit_terminal.html#af553eb3fc7dfdd666e7f4358b8e4fddb',1,'LevelExitTerminal']]],
-  ['npcname_1',['npcName',['../class_n_p_c_interaction.html#aea81788e8d55bc40c10ab69e4266b632',1,'NPCInteraction']]],
-  ['npcnametext_2',['npcNameText',['../class_n_p_c_interaction.html#a5dcc1071b9e48a410c2f6e061ae078bc',1,'NPCInteraction']]],
-  ['number_3',['number',['../class_level_button.html#a41fb47d625f9c21618aff33817573333',1,'LevelButton']]]
+  ['mainmenuscene_0',['mainMenuScene',['../class_level_exit_terminal.html#a3d000633c5b47dffa5c6c1113ab0aaf7',1,'LevelExitTerminal']]],
+  ['mainpanel_1',['mainPanel',['../class_main_menu.html#a5b42be56448f16687a385a185b0df274',1,'MainMenu']]],
+  ['maxdistance_2',['maxDistance',['../class_moving_platform.html#a2533f274a9e875af32bd60ca82f97f71',1,'MovingPlatform']]],
+  ['maxfallspeed_3',['maxFallSpeed',['../class_player_movement.html#aeecdd193603932e017fa4dfb7421c955',1,'PlayerMovement']]],
+  ['maxjumps_4',['maxJumps',['../class_player_movement.html#aff6e075f60d29b29b0a4c968cbd8c709',1,'PlayerMovement']]],
+  ['maxvolume_5',['maxVolume',['../class_robot_sound.html#ac5b7aac044bca09c861f871c5a27f7c3',1,'RobotSound']]],
+  ['menumusic_6',['menuMusic',['../class_menu_audio.html#a01e981f7ee1e73ecbb0eb434f7e3a060',1,'MenuAudio']]],
+  ['menuscenes_7',['menuScenes',['../class_menu_audio.html#a51fed01911a52e03f3abf8223a7014df',1,'MenuAudio']]],
+  ['minimumpanelheight_8',['minimumPanelHeight',['../class_n_p_c_interaction.html#a1c635bc6aa95979301a79ff8e4f4b948',1,'NPCInteraction']]],
+  ['motorloop_9',['motorLoop',['../class_robot_sound.html#af7340645a3f65ce0d702c469a59dadad',1,'RobotSound']]],
+  ['movement_10',['movement',['../class_enemy_movement.html#a5081d1e81a2820855048527f5703d324',1,'EnemyMovement']]],
+  ['movespeed_11',['moveSpeed',['../class_player_movement.html#a93207dc2742fe0f0b651a54d610b14aa',1,'PlayerMovement']]],
+  ['movingaway_12',['movingAway',['../class_moving_platform.html#a949a672b1e2fad3f72403505646f3f81',1,'MovingPlatform']]],
+  ['muffledcutoff_13',['muffledCutoff',['../class_warp_audio.html#ad9789cdce96e920e1478fd58fafb1f45',1,'WarpAudio']]],
+  ['muffleduringwarp_14',['muffleDuringWarp',['../class_warp_audio.html#a890f6bc6c381becb68f6d4e5f16227e0',1,'WarpAudio']]],
+  ['musicsource_15',['musicSource',['../class_menu_audio.html#a731251d11f3b5f4ac04f2e1d4012de56',1,'MenuAudio']]],
+  ['musicvolume_16',['musicVolume',['../class_menu_audio.html#a9a6c6107cd967e2a9fc274eee26cb859',1,'MenuAudio.musicVolume'],['../class_warp_audio.html#a4fcc96df3b920f354034ae3299edd808',1,'WarpAudio.musicVolume']]],
+  ['muted_17',['muted',['../class_sound_manager.html#ac88f06ab210b8b69d6130d345ffbfb37',1,'SoundManager']]]
 ];

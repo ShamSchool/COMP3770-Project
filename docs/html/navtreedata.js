@@ -33,7 +33,7 @@ var NAVTREE =
       [ "Class Members", "functions.html", [
         [ "All", "functions.html", "functions_dup" ],
         [ "Functions", "functions_func.html", null ],
-        [ "Variables", "functions_vars.html", null ],
+        [ "Variables", "functions_vars.html", "functions_vars" ],
         [ "Enumerations", "functions_enum.html", null ],
         [ "Properties", "functions_prop.html", null ],
         [ "Events", "functions_evnt.html", null ]
@@ -48,7 +48,8 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "_checkpoint_terminal_8cs_source.html",
-"class_player_movement.html#a008e3977c03d9e678ed99628509fd8d4"
+"class_placed_turret_lasers.html",
+"functions_vars_i.html"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';

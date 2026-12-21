@@ -1,5 +1,6 @@
 var searchData=
 [
-  ['timewarpmanager_0',['TimeWarpManager',['../class_time_warp_manager.html',1,'']]],
-  ['turret_1',['Turret',['../class_placed_turret_lasers_1_1_turret.html',1,'PlacedTurretLasers']]]
+  ['soundmanager_0',['SoundManager',['../class_sound_manager.html',1,'']]],
+  ['swapdistortion_1',['SwapDistortion',['../class_swap_distortion.html',1,'']]],
+  ['swapfailanimation_2',['SwapFailAnimation',['../class_swap_fail_animation.html',1,'']]]
 ];

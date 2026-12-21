@@ -1,9 +1,6 @@
 var searchData=
 [
-  ['wallfilter_0',['wallFilter',['../class_placed_turret_lasers.html#aeef14c9012be66f8316bc208045fa708',1,'PlacedTurretLasers']]],
-  ['wallhits_1',['wallHits',['../class_placed_turret_lasers.html#ab75be8fb283393ae72b5b0759f1884e7',1,'PlacedTurretLasers']]],
-  ['warningtime_2',['warningTime',['../class_placed_turret_lasers.html#afb5f50db1d7b6106d5efb06d12bfc639',1,'PlacedTurretLasers']]],
-  ['warptopastsfx_3',['warpToPastSfx',['../class_warp_audio.html#a974efaf7dae8f1053259734e1400c062',1,'WarpAudio']]],
-  ['warptopresentsfx_4',['warpToPresentSfx',['../class_warp_audio.html#ac1684528992d939775ebd125fe516d61',1,'WarpAudio']]],
-  ['warpunlocked_5',['warpUnlocked',['../class_time_warp_manager.html#a28a5b30cbc5b5e23ba7443742834af56',1,'TimeWarpManager']]]
+  ['velocityyhash_0',['VelocityYHash',['../class_player_animation.html#aeb54979d8f3b285dadb53449e100e102',1,'PlayerAnimation']]],
+  ['volume_1',['volume',['../class_sound_manager.html#a79e82c5396dae2630dcf32a4fe4d0861',1,'SoundManager.volume'],['../class_swap_distortion.html#ae4c20373f264d4ad70961a750d9808d4',1,'SwapDistortion.volume']]],
+  ['volumeslider_2',['volumeSlider',['../class_sound_manager.html#ac32071c970cff30e16ffab9bacd5fd57',1,'SoundManager']]]
 ];

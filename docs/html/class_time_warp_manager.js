@@ -16,5 +16,7 @@ var class_time_warp_manager =
     [ "presentSolidTilemaps", "class_time_warp_manager.html#a6a69336dded30423b2e1c0bba645a0a9", null ],
     [ "startInPast", "class_time_warp_manager.html#ae045fb88908ff0fce6e1969464efc1ad", null ],
     [ "warpUnlocked", "class_time_warp_manager.html#a28a5b30cbc5b5e23ba7443742834af56", null ],
-    [ "InPast", "class_time_warp_manager.html#aa507a678d86fca264d56c6f539e9d61c", null ]
+    [ "InPast", "class_time_warp_manager.html#aa507a678d86fca264d56c6f539e9d61c", null ],
+    [ "SwapFailedEvent", "class_time_warp_manager.html#a736104d161cd333419f7dd3b0701356f", null ],
+    [ "TimeSwappedEvent", "class_time_warp_manager.html#aba7effcbc2501280492a77e66c813333", null ]
 ];

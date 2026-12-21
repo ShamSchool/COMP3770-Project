@@ -148,6 +148,12 @@ Public Attributes</h2></td></tr>
 <tr class="memdesc:af5c9538d6cfe26b8c839bb5a59eaee55"><td class="mdescLeft">&#160;</td><td class="mdescRight">Width and height of the ground-detection box in world units.  <br /></td></tr>
 <tr class="memitem:a5cd0bdfb2edd218c8cd76f0eee992cb1" id="r_a5cd0bdfb2edd218c8cd76f0eee992cb1"><td class="memItemLeft">LayerMask&#160;</td><td class="memItemRight"><a class="el" href="#a5cd0bdfb2edd218c8cd76f0eee992cb1">groundLayer</a></td></tr>
 <tr class="memdesc:a5cd0bdfb2edd218c8cd76f0eee992cb1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Layers accepted as ground by the overlap-box check.  <br /></td></tr>
+<tr class="memitem:aeaeff59cdfa263382c15d7ce2da30321" id="r_aeaeff59cdfa263382c15d7ce2da30321"><td class="memItemLeft">AudioClip&#160;</td><td class="memItemRight"><a class="el" href="#aeaeff59cdfa263382c15d7ce2da30321">jumpSfx</a></td></tr>
+<tr class="memdesc:aeaeff59cdfa263382c15d7ce2da30321"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sound played for a jump from the ground.  <br /></td></tr>
+<tr class="memitem:a153590bc422bd82bef4d050bd58dfd64" id="r_a153590bc422bd82bef4d050bd58dfd64"><td class="memItemLeft">AudioClip&#160;</td><td class="memItemRight"><a class="el" href="#a153590bc422bd82bef4d050bd58dfd64">doubleJumpSfx</a></td></tr>
+<tr class="memdesc:a153590bc422bd82bef4d050bd58dfd64"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sound played for a jump in mid-air (double jump).  <br /></td></tr>
+<tr class="memitem:ab433a1706581ad82e9c3187c3c1807e3" id="r_ab433a1706581ad82e9c3187c3c1807e3"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#ab433a1706581ad82e9c3187c3c1807e3">jumpVolume</a> = 0.6f</td></tr>
+<tr class="memdesc:ab433a1706581ad82e9c3187c3c1807e3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Volume of the jump sounds, from 0 to 1.  <br /></td></tr>
 <tr class="memitem:ad375e8ada56e41c3da368e2050b5dd8e" id="r_ad375e8ada56e41c3da368e2050b5dd8e"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#ad375e8ada56e41c3da368e2050b5dd8e">baseGravity</a> = 2</td></tr>
 <tr class="memdesc:ad375e8ada56e41c3da368e2050b5dd8e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gravity scale used while the player is not falling.  <br /></td></tr>
 <tr class="memitem:aeecdd193603932e017fa4dfb7421c955" id="r_aeecdd193603932e017fa4dfb7421c955"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#aeecdd193603932e017fa4dfb7421c955">maxFallSpeed</a> = 18f</td></tr>
@@ -157,8 +163,14 @@ Public Attributes</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Private Member Functions</h2></td></tr>
+<tr class="memitem:a589e2f9da48918ca04fea0c418f46d32" id="r_a589e2f9da48918ca04fea0c418f46d32"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a589e2f9da48918ca04fea0c418f46d32">Awake</a> ()</td></tr>
+<tr class="memdesc:a589e2f9da48918ca04fea0c418f46d32"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates the audio source for the jump sounds.  <br /></td></tr>
 <tr class="memitem:aaf9b77d7177d538be9c1447d08191322" id="r_aaf9b77d7177d538be9c1447d08191322"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aaf9b77d7177d538be9c1447d08191322">Update</a> ()</td></tr>
 <tr class="memdesc:aaf9b77d7177d538be9c1447d08191322"><td class="mdescLeft">&#160;</td><td class="mdescRight">Applies horizontal velocity and refreshes ground detection and falling gravity each frame.  <br /></td></tr>
+<tr class="memitem:ac26a5139e79818a1d8e1833eb93b2724" id="r_ac26a5139e79818a1d8e1833eb93b2724"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ac26a5139e79818a1d8e1833eb93b2724">IsTouchingGround</a> ()</td></tr>
+<tr class="memdesc:ac26a5139e79818a1d8e1833eb93b2724"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether the ground-check box currently overlaps a collider on groundLayer.  <br /></td></tr>
+<tr class="memitem:ae0e1bea813ee3add92dd7f016afd4286" id="r_ae0e1bea813ee3add92dd7f016afd4286"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ae0e1bea813ee3add92dd7f016afd4286">PlayJumpSound</a> (AudioClip clip)</td></tr>
+<tr class="memdesc:ae0e1bea813ee3add92dd7f016afd4286"><td class="mdescLeft">&#160;</td><td class="mdescRight">Plays a jump sound once, if one is assigned.  <br /></td></tr>
 <tr class="memitem:ac01f8491debd024af46111677f44263c" id="r_ac01f8491debd024af46111677f44263c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ac01f8491debd024af46111677f44263c">GroundCheck</a> ()</td></tr>
 <tr class="memdesc:ac01f8491debd024af46111677f44263c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restores the jump allowance when the ground-check box overlaps a collider on groundLayer.  <br /></td></tr>
 <tr class="memitem:a7962a25cc4f8cdb68bd1adb1e151764c" id="r_a7962a25cc4f8cdb68bd1adb1e151764c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a7962a25cc4f8cdb68bd1adb1e151764c">OnDrawGizmosSelected</a> ()</td></tr>
@@ -170,6 +182,8 @@ Private Attributes</h2></td></tr>
 <tr class="memdesc:a4db1fdce0ce4319710eeb8e5182dc547"><td class="mdescLeft">&#160;</td><td class="mdescRight">Latest horizontal input value read by Move.  <br /></td></tr>
 <tr class="memitem:a42c74f66e227d974d7c4538f2d8138ec" id="r_a42c74f66e227d974d7c4538f2d8138ec"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a42c74f66e227d974d7c4538f2d8138ec">jumpsRemaining</a></td></tr>
 <tr class="memdesc:a42c74f66e227d974d7c4538f2d8138ec"><td class="mdescLeft">&#160;</td><td class="mdescRight">Remaining jump allowance; the current implementation decrements it on handled jump presses and releases.  <br /></td></tr>
+<tr class="memitem:ae086a0b77869e1adf92a9f98fc99690c" id="r_ae086a0b77869e1adf92a9f98fc99690c"><td class="memItemLeft">AudioSource&#160;</td><td class="memItemRight"><a class="el" href="#ae086a0b77869e1adf92a9f98fc99690c">sfxSource</a></td></tr>
+<tr class="memdesc:ae086a0b77869e1adf92a9f98fc99690c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Audio source that plays the jump sounds.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Controls horizontal movement, jumping, ground detection, and falling gravity for the player. </p>
@@ -178,6 +192,42 @@ Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="_player_movement_8cs_source.html#l00013">13</a> of file <a class="el" href="_player_movement_8cs_source.html">PlayerMovement.cs</a>.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a589e2f9da48918ca04fea0c418f46d32" name="a589e2f9da48918ca04fea0c418f46d32"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a589e2f9da48918ca04fea0c418f46d32">&#9670;&#160;</a></span>Awake()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void PlayerMovement.Awake </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Creates the audio source for the jump sounds. </p>
+
+<p class="definition">Definition at line <a class="el" href="_player_movement_8cs_source.html#l00093">93</a> of file <a class="el" href="_player_movement_8cs_source.html">PlayerMovement.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   94</span>    {</div>
+<div class="line"><span class="lineno">   95</span>        <a class="code hl_variable" href="#ae086a0b77869e1adf92a9f98fc99690c">sfxSource</a> = gameObject.AddComponent&lt;AudioSource&gt;();</div>
+<div class="line"><span class="lineno">   96</span>        sfxSource.playOnAwake = <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">   97</span>    }</div>
+<div class="ttc" id="aclass_player_movement_html_ae086a0b77869e1adf92a9f98fc99690c"><div class="ttname"><a href="#ae086a0b77869e1adf92a9f98fc99690c">PlayerMovement.sfxSource</a></div><div class="ttdeci">AudioSource sfxSource</div><div class="ttdoc">Audio source that plays the jump sounds.</div><div class="ttdef"><b>Definition</b> <a href="_player_movement_8cs_source.html#l00074">PlayerMovement.cs:74</a></div></div>
+</div><!-- fragment -->
+<p class="reference">References <a class="el" href="_player_movement_8cs_source.html#l00074">sfxSource</a>.</p>
+
+</div>
+</div>
 <a id="a3669df244e7f13bed4a643e859a657a7" name="a3669df244e7f13bed4a643e859a657a7"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a3669df244e7f13bed4a643e859a657a7">&#9670;&#160;</a></span>Gravity()</h2>
 
@@ -203,27 +253,27 @@ Private Attributes</h2></td></tr>
 
 <p>Applies stronger gravity while falling and limits downward velocity; otherwise restores baseGravity. </p>
 
-<p class="definition">Definition at line <a class="el" href="_player_movement_8cs_source.html#l00084">84</a> of file <a class="el" href="_player_movement_8cs_source.html">PlayerMovement.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   85</span>    {</div>
-<div class="line"><span class="lineno">   86</span>        <span class="keywordflow">if</span> (<a class="code hl_variable" href="#acf8b937f61c1e92dfdbd075678f911d1">rb</a>.linearVelocity.y &lt; 0)</div>
-<div class="line"><span class="lineno">   87</span>        {</div>
-<div class="line"><span class="lineno">   88</span>            <span class="comment">// fall increasingly faster </span></div>
-<div class="line"><span class="lineno">   89</span>            rb.gravityScale = <a class="code hl_variable" href="#ad375e8ada56e41c3da368e2050b5dd8e">baseGravity</a> * <a class="code hl_variable" href="#a008e3977c03d9e678ed99628509fd8d4">fallSpeedMultiplier</a>;</div>
-<div class="line"><span class="lineno">   90</span>            rb.linearVelocity = <span class="keyword">new</span> Vector2(<a class="code hl_variable" href="#acf8b937f61c1e92dfdbd075678f911d1">rb</a>.linearVelocity.x, Mathf.Max(<a class="code hl_variable" href="#acf8b937f61c1e92dfdbd075678f911d1">rb</a>.linearVelocity.y, -<a class="code hl_variable" href="#aeecdd193603932e017fa4dfb7421c955">maxFallSpeed</a>));</div>
-<div class="line"><span class="lineno">   91</span>        }</div>
-<div class="line"><span class="lineno">   92</span>        <span class="keywordflow">else</span></div>
-<div class="line"><span class="lineno">   93</span>        {</div>
-<div class="line"><span class="lineno">   94</span>            rb.gravityScale = <a class="code hl_variable" href="#ad375e8ada56e41c3da368e2050b5dd8e">baseGravity</a>;</div>
-<div class="line"><span class="lineno">   95</span>        }</div>
-<div class="line"><span class="lineno">   96</span>    }</div>
-<div class="ttc" id="aclass_player_movement_html_a008e3977c03d9e678ed99628509fd8d4"><div class="ttname"><a href="#a008e3977c03d9e678ed99628509fd8d4">PlayerMovement.fallSpeedMultiplier</a></div><div class="ttdeci">float fallSpeedMultiplier</div><div class="ttdoc">Multiplier applied to baseGravity when vertical velocity is negative.</div><div class="ttdef"><b>Definition</b> <a href="_player_movement_8cs_source.html#l00069">PlayerMovement.cs:69</a></div></div>
+<p class="definition">Definition at line <a class="el" href="_player_movement_8cs_source.html#l00112">112</a> of file <a class="el" href="_player_movement_8cs_source.html">PlayerMovement.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  113</span>    {</div>
+<div class="line"><span class="lineno">  114</span>        <span class="keywordflow">if</span> (<a class="code hl_variable" href="#acf8b937f61c1e92dfdbd075678f911d1">rb</a>.linearVelocity.y &lt; 0)</div>
+<div class="line"><span class="lineno">  115</span>        {</div>
+<div class="line"><span class="lineno">  116</span>            <span class="comment">// fall increasingly faster </span></div>
+<div class="line"><span class="lineno">  117</span>            rb.gravityScale = <a class="code hl_variable" href="#ad375e8ada56e41c3da368e2050b5dd8e">baseGravity</a> * <a class="code hl_variable" href="#a008e3977c03d9e678ed99628509fd8d4">fallSpeedMultiplier</a>;</div>
+<div class="line"><span class="lineno">  118</span>            rb.linearVelocity = <span class="keyword">new</span> Vector2(<a class="code hl_variable" href="#acf8b937f61c1e92dfdbd075678f911d1">rb</a>.linearVelocity.x, Mathf.Max(<a class="code hl_variable" href="#acf8b937f61c1e92dfdbd075678f911d1">rb</a>.linearVelocity.y, -<a class="code hl_variable" href="#aeecdd193603932e017fa4dfb7421c955">maxFallSpeed</a>));</div>
+<div class="line"><span class="lineno">  119</span>        }</div>
+<div class="line"><span class="lineno">  120</span>        <span class="keywordflow">else</span></div>
+<div class="line"><span class="lineno">  121</span>        {</div>
+<div class="line"><span class="lineno">  122</span>            rb.gravityScale = <a class="code hl_variable" href="#ad375e8ada56e41c3da368e2050b5dd8e">baseGravity</a>;</div>
+<div class="line"><span class="lineno">  123</span>        }</div>
+<div class="line"><span class="lineno">  124</span>    }</div>
+<div class="ttc" id="aclass_player_movement_html_a008e3977c03d9e678ed99628509fd8d4"><div class="ttname"><a href="#a008e3977c03d9e678ed99628509fd8d4">PlayerMovement.fallSpeedMultiplier</a></div><div class="ttdeci">float fallSpeedMultiplier</div><div class="ttdoc">Multiplier applied to baseGravity when vertical velocity is negative.</div><div class="ttdef"><b>Definition</b> <a href="_player_movement_8cs_source.html#l00088">PlayerMovement.cs:88</a></div></div>
 <div class="ttc" id="aclass_player_movement_html_acf8b937f61c1e92dfdbd075678f911d1"><div class="ttname"><a href="#acf8b937f61c1e92dfdbd075678f911d1">PlayerMovement.rb</a></div><div class="ttdeci">Rigidbody2D rb</div><div class="ttdoc">Physics body whose velocity and gravity scale are controlled by this component.</div><div class="ttdef"><b>Definition</b> <a href="_player_movement_8cs_source.html#l00018">PlayerMovement.cs:18</a></div></div>
-<div class="ttc" id="aclass_player_movement_html_ad375e8ada56e41c3da368e2050b5dd8e"><div class="ttname"><a href="#ad375e8ada56e41c3da368e2050b5dd8e">PlayerMovement.baseGravity</a></div><div class="ttdeci">float baseGravity</div><div class="ttdoc">Gravity scale used while the player is not falling.</div><div class="ttdef"><b>Definition</b> <a href="_player_movement_8cs_source.html#l00061">PlayerMovement.cs:61</a></div></div>
-<div class="ttc" id="aclass_player_movement_html_aeecdd193603932e017fa4dfb7421c955"><div class="ttname"><a href="#aeecdd193603932e017fa4dfb7421c955">PlayerMovement.maxFallSpeed</a></div><div class="ttdeci">float maxFallSpeed</div><div class="ttdoc">Maximum downward speed enforced while falling.</div><div class="ttdef"><b>Definition</b> <a href="_player_movement_8cs_source.html#l00065">PlayerMovement.cs:65</a></div></div>
+<div class="ttc" id="aclass_player_movement_html_ad375e8ada56e41c3da368e2050b5dd8e"><div class="ttname"><a href="#ad375e8ada56e41c3da368e2050b5dd8e">PlayerMovement.baseGravity</a></div><div class="ttdeci">float baseGravity</div><div class="ttdoc">Gravity scale used while the player is not falling.</div><div class="ttdef"><b>Definition</b> <a href="_player_movement_8cs_source.html#l00080">PlayerMovement.cs:80</a></div></div>
+<div class="ttc" id="aclass_player_movement_html_aeecdd193603932e017fa4dfb7421c955"><div class="ttname"><a href="#aeecdd193603932e017fa4dfb7421c955">PlayerMovement.maxFallSpeed</a></div><div class="ttdeci">float maxFallSpeed</div><div class="ttdoc">Maximum downward speed enforced while falling.</div><div class="ttdef"><b>Definition</b> <a href="_player_movement_8cs_source.html#l00084">PlayerMovement.cs:84</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="_player_movement_8cs_source.html#l00061">baseGravity</a>, <a class="el" href="_player_movement_8cs_source.html#l00069">fallSpeedMultiplier</a>, <a class="el" href="_player_movement_8cs_source.html#l00065">maxFallSpeed</a>, and <a class="el" href="_player_movement_8cs_source.html#l00018">rb</a>.</p>
+<p class="reference">References <a class="el" href="_player_movement_8cs_source.html#l00080">baseGravity</a>, <a class="el" href="_player_movement_8cs_source.html#l00088">fallSpeedMultiplier</a>, <a class="el" href="_player_movement_8cs_source.html#l00084">maxFallSpeed</a>, and <a class="el" href="_player_movement_8cs_source.html#l00018">rb</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_player_movement_8cs_source.html#l00074">Update()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_player_movement_8cs_source.html#l00102">Update()</a>.</p>
 
 </div>
 </div>
@@ -252,13 +302,13 @@ Private Attributes</h2></td></tr>
 
 <p>Restores the jump allowance when the ground-check box overlaps a collider on groundLayer. </p>
 
-<p class="definition">Definition at line <a class="el" href="_player_movement_8cs_source.html#l00137">137</a> of file <a class="el" href="_player_movement_8cs_source.html">PlayerMovement.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  138</span>    {</div>
-<div class="line"><span class="lineno">  139</span>        <span class="keywordflow">if</span> (Physics2D.OverlapBox(<a class="code hl_variable" href="#a66fc29c65d58cbd24f6fb7416fb18c1a">groundCheckPos</a>.position, <a class="code hl_variable" href="#af5c9538d6cfe26b8c839bb5a59eaee55">groundCheckSize</a>, 0, <a class="code hl_variable" href="#a5cd0bdfb2edd218c8cd76f0eee992cb1">groundLayer</a>))</div>
-<div class="line"><span class="lineno">  140</span>        {</div>
-<div class="line"><span class="lineno">  141</span>            <a class="code hl_variable" href="#a42c74f66e227d974d7c4538f2d8138ec">jumpsRemaining</a> = <a class="code hl_variable" href="#aff6e075f60d29b29b0a4c968cbd8c709">maxJumps</a>;</div>
-<div class="line"><span class="lineno">  142</span>        }</div>
-<div class="line"><span class="lineno">  143</span>    }</div>
+<p class="definition">Definition at line <a class="el" href="_player_movement_8cs_source.html#l00187">187</a> of file <a class="el" href="_player_movement_8cs_source.html">PlayerMovement.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  188</span>    {</div>
+<div class="line"><span class="lineno">  189</span>        <span class="keywordflow">if</span> (Physics2D.OverlapBox(<a class="code hl_variable" href="#a66fc29c65d58cbd24f6fb7416fb18c1a">groundCheckPos</a>.position, <a class="code hl_variable" href="#af5c9538d6cfe26b8c839bb5a59eaee55">groundCheckSize</a>, 0, <a class="code hl_variable" href="#a5cd0bdfb2edd218c8cd76f0eee992cb1">groundLayer</a>))</div>
+<div class="line"><span class="lineno">  190</span>        {</div>
+<div class="line"><span class="lineno">  191</span>            <a class="code hl_variable" href="#a42c74f66e227d974d7c4538f2d8138ec">jumpsRemaining</a> = <a class="code hl_variable" href="#aff6e075f60d29b29b0a4c968cbd8c709">maxJumps</a>;</div>
+<div class="line"><span class="lineno">  192</span>        }</div>
+<div class="line"><span class="lineno">  193</span>    }</div>
 <div class="ttc" id="aclass_player_movement_html_a42c74f66e227d974d7c4538f2d8138ec"><div class="ttname"><a href="#a42c74f66e227d974d7c4538f2d8138ec">PlayerMovement.jumpsRemaining</a></div><div class="ttdeci">int jumpsRemaining</div><div class="ttdoc">Remaining jump allowance; the current implementation decrements it on handled jump presses and releas...</div><div class="ttdef"><b>Definition</b> <a href="_player_movement_8cs_source.html#l00041">PlayerMovement.cs:41</a></div></div>
 <div class="ttc" id="aclass_player_movement_html_a5cd0bdfb2edd218c8cd76f0eee992cb1"><div class="ttname"><a href="#a5cd0bdfb2edd218c8cd76f0eee992cb1">PlayerMovement.groundLayer</a></div><div class="ttdeci">LayerMask groundLayer</div><div class="ttdoc">Layers accepted as ground by the overlap-box check.</div><div class="ttdef"><b>Definition</b> <a href="_player_movement_8cs_source.html#l00055">PlayerMovement.cs:55</a></div></div>
 <div class="ttc" id="aclass_player_movement_html_a66fc29c65d58cbd24f6fb7416fb18c1a"><div class="ttname"><a href="#a66fc29c65d58cbd24f6fb7416fb18c1a">PlayerMovement.groundCheckPos</a></div><div class="ttdeci">Transform groundCheckPos</div><div class="ttdoc">Transform marking the centre of the ground-detection overlap box.</div><div class="ttdef"><b>Definition</b> <a href="_player_movement_8cs_source.html#l00047">PlayerMovement.cs:47</a></div></div>
@@ -267,7 +317,44 @@ Private Attributes</h2></td></tr>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="_player_movement_8cs_source.html#l00047">groundCheckPos</a>, <a class="el" href="_player_movement_8cs_source.html#l00051">groundCheckSize</a>, <a class="el" href="_player_movement_8cs_source.html#l00055">groundLayer</a>, <a class="el" href="_player_movement_8cs_source.html#l00041">jumpsRemaining</a>, and <a class="el" href="_player_movement_8cs_source.html#l00037">maxJumps</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_player_movement_8cs_source.html#l00074">Update()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_player_movement_8cs_source.html#l00102">Update()</a>.</p>
+
+</div>
+</div>
+<a id="ac26a5139e79818a1d8e1833eb93b2724" name="ac26a5139e79818a1d8e1833eb93b2724"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac26a5139e79818a1d8e1833eb93b2724">&#9670;&#160;</a></span>IsTouchingGround()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool PlayerMovement.IsTouchingGround </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Whether the ground-check box currently overlaps a collider on groundLayer. </p>
+<dl class="section return"><dt>Returns</dt><dd>True when the player is standing on ground.</dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="_player_movement_8cs_source.html#l00169">169</a> of file <a class="el" href="_player_movement_8cs_source.html">PlayerMovement.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  170</span>    {</div>
+<div class="line"><span class="lineno">  171</span>        <span class="keywordflow">return</span> Physics2D.OverlapBox(<a class="code hl_variable" href="#a66fc29c65d58cbd24f6fb7416fb18c1a">groundCheckPos</a>.position, <a class="code hl_variable" href="#af5c9538d6cfe26b8c839bb5a59eaee55">groundCheckSize</a>, 0, <a class="code hl_variable" href="#a5cd0bdfb2edd218c8cd76f0eee992cb1">groundLayer</a>) != <span class="keyword">null</span>;</div>
+<div class="line"><span class="lineno">  172</span>    }</div>
+</div><!-- fragment -->
+<p class="reference">References <a class="el" href="_player_movement_8cs_source.html#l00047">groundCheckPos</a>, <a class="el" href="_player_movement_8cs_source.html#l00051">groundCheckSize</a>, and <a class="el" href="_player_movement_8cs_source.html#l00055">groundLayer</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="_player_movement_8cs_source.html#l00141">Jump()</a>.</p>
 
 </div>
 </div>
@@ -303,29 +390,36 @@ Private Attributes</h2></td></tr>
 </dl>
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="class_pause_menu.html" title="Controls pausing, resuming, restarting, and returning to the main menu.">PauseMenu</a></dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="_player_movement_8cs_source.html#l00113">113</a> of file <a class="el" href="_player_movement_8cs_source.html">PlayerMovement.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  114</span>    {</div>
-<div class="line"><span class="lineno">  115</span>        <span class="keywordflow">if</span> (PauseMenu.paused) </div>
-<div class="line"><span class="lineno">  116</span>            <span class="keywordflow">return</span>;</div>
-<div class="line"><span class="lineno">  117</span>        <span class="keywordflow">if</span> (<a class="code hl_variable" href="#a42c74f66e227d974d7c4538f2d8138ec">jumpsRemaining</a> &gt; 0)</div>
-<div class="line"><span class="lineno">  118</span>        {</div>
-<div class="line"><span class="lineno">  119</span>            <span class="keywordflow">if</span> (context.performed)</div>
-<div class="line"><span class="lineno">  120</span>            {</div>
-<div class="line"><span class="lineno">  121</span>                <span class="comment">// hold down jump button = full jump height</span></div>
-<div class="line"><span class="lineno">  122</span>                rb.linearVelocity = <span class="keyword">new</span> Vector2(<a class="code hl_variable" href="#acf8b937f61c1e92dfdbd075678f911d1">rb</a>.linearVelocity.x, <a class="code hl_variable" href="#a7311cb033c65d133e59546388a1ad59d">jumpPower</a>);</div>
-<div class="line"><span class="lineno">  123</span>                <a class="code hl_variable" href="#a42c74f66e227d974d7c4538f2d8138ec">jumpsRemaining</a>--;</div>
-<div class="line"><span class="lineno">  124</span>            }</div>
-<div class="line"><span class="lineno">  125</span>            <span class="keywordflow">else</span> <span class="keywordflow">if</span> (context.canceled)</div>
-<div class="line"><span class="lineno">  126</span>            {</div>
-<div class="line"><span class="lineno">  127</span>                <span class="comment">// light tap of jump button = half of the height</span></div>
-<div class="line"><span class="lineno">  128</span>                rb.linearVelocity = <span class="keyword">new</span> Vector2(<a class="code hl_variable" href="#acf8b937f61c1e92dfdbd075678f911d1">rb</a>.linearVelocity.x, <a class="code hl_variable" href="#acf8b937f61c1e92dfdbd075678f911d1">rb</a>.linearVelocity.y * 0.5f);</div>
-<div class="line"><span class="lineno">  129</span>                <a class="code hl_variable" href="#a42c74f66e227d974d7c4538f2d8138ec">jumpsRemaining</a>--;</div>
-<div class="line"><span class="lineno">  130</span>            }</div>
-<div class="line"><span class="lineno">  131</span>        }</div>
-<div class="line"><span class="lineno">  132</span>    }</div>
+<p class="definition">Definition at line <a class="el" href="_player_movement_8cs_source.html#l00141">141</a> of file <a class="el" href="_player_movement_8cs_source.html">PlayerMovement.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  142</span>    {</div>
+<div class="line"><span class="lineno">  143</span>        <span class="keywordflow">if</span> (PauseMenu.paused)</div>
+<div class="line"><span class="lineno">  144</span>            <span class="keywordflow">return</span>;</div>
+<div class="line"><span class="lineno">  145</span>        <span class="keywordflow">if</span> (<a class="code hl_variable" href="#a42c74f66e227d974d7c4538f2d8138ec">jumpsRemaining</a> &gt; 0)</div>
+<div class="line"><span class="lineno">  146</span>        {</div>
+<div class="line"><span class="lineno">  147</span>            <span class="keywordflow">if</span> (context.performed)</div>
+<div class="line"><span class="lineno">  148</span>            {</div>
+<div class="line"><span class="lineno">  149</span>                <span class="comment">// ground jump or double jump sound, decided before the jump moves the player</span></div>
+<div class="line"><span class="lineno">  150</span>                <a class="code hl_function" href="#ae0e1bea813ee3add92dd7f016afd4286">PlayJumpSound</a>(<a class="code hl_function" href="#ac26a5139e79818a1d8e1833eb93b2724">IsTouchingGround</a>() ? <a class="code hl_variable" href="#aeaeff59cdfa263382c15d7ce2da30321">jumpSfx</a> : <a class="code hl_variable" href="#a153590bc422bd82bef4d050bd58dfd64">doubleJumpSfx</a>);</div>
+<div class="line"><span class="lineno">  151</span> </div>
+<div class="line"><span class="lineno">  152</span>                <span class="comment">// hold down jump button = full jump height</span></div>
+<div class="line"><span class="lineno">  153</span>                rb.linearVelocity = <span class="keyword">new</span> Vector2(<a class="code hl_variable" href="#acf8b937f61c1e92dfdbd075678f911d1">rb</a>.linearVelocity.x, <a class="code hl_variable" href="#a7311cb033c65d133e59546388a1ad59d">jumpPower</a>);</div>
+<div class="line"><span class="lineno">  154</span>                <a class="code hl_variable" href="#a42c74f66e227d974d7c4538f2d8138ec">jumpsRemaining</a>--;</div>
+<div class="line"><span class="lineno">  155</span>            }</div>
+<div class="line"><span class="lineno">  156</span>            <span class="keywordflow">else</span> <span class="keywordflow">if</span> (context.canceled)</div>
+<div class="line"><span class="lineno">  157</span>            {</div>
+<div class="line"><span class="lineno">  158</span>                <span class="comment">// light tap of jump button = half of the height</span></div>
+<div class="line"><span class="lineno">  159</span>                rb.linearVelocity = <span class="keyword">new</span> Vector2(<a class="code hl_variable" href="#acf8b937f61c1e92dfdbd075678f911d1">rb</a>.linearVelocity.x, <a class="code hl_variable" href="#acf8b937f61c1e92dfdbd075678f911d1">rb</a>.linearVelocity.y * 0.5f);</div>
+<div class="line"><span class="lineno">  160</span>                <a class="code hl_variable" href="#a42c74f66e227d974d7c4538f2d8138ec">jumpsRemaining</a>--;</div>
+<div class="line"><span class="lineno">  161</span>            }</div>
+<div class="line"><span class="lineno">  162</span>        }</div>
+<div class="line"><span class="lineno">  163</span>    }</div>
+<div class="ttc" id="aclass_player_movement_html_a153590bc422bd82bef4d050bd58dfd64"><div class="ttname"><a href="#a153590bc422bd82bef4d050bd58dfd64">PlayerMovement.doubleJumpSfx</a></div><div class="ttdeci">AudioClip doubleJumpSfx</div><div class="ttdoc">Sound played for a jump in mid-air (double jump).</div><div class="ttdef"><b>Definition</b> <a href="_player_movement_8cs_source.html#l00065">PlayerMovement.cs:65</a></div></div>
 <div class="ttc" id="aclass_player_movement_html_a7311cb033c65d133e59546388a1ad59d"><div class="ttname"><a href="#a7311cb033c65d133e59546388a1ad59d">PlayerMovement.jumpPower</a></div><div class="ttdeci">float jumpPower</div><div class="ttdoc">Upward velocity assigned when a jump action is performed.</div><div class="ttdef"><b>Definition</b> <a href="_player_movement_8cs_source.html#l00033">PlayerMovement.cs:33</a></div></div>
+<div class="ttc" id="aclass_player_movement_html_ac26a5139e79818a1d8e1833eb93b2724"><div class="ttname"><a href="#ac26a5139e79818a1d8e1833eb93b2724">PlayerMovement.IsTouchingGround</a></div><div class="ttdeci">bool IsTouchingGround()</div><div class="ttdoc">Whether the ground-check box currently overlaps a collider on groundLayer.</div><div class="ttdef"><b>Definition</b> <a href="_player_movement_8cs_source.html#l00169">PlayerMovement.cs:169</a></div></div>
+<div class="ttc" id="aclass_player_movement_html_ae0e1bea813ee3add92dd7f016afd4286"><div class="ttname"><a href="#ae0e1bea813ee3add92dd7f016afd4286">PlayerMovement.PlayJumpSound</a></div><div class="ttdeci">void PlayJumpSound(AudioClip clip)</div><div class="ttdoc">Plays a jump sound once, if one is assigned.</div><div class="ttdef"><b>Definition</b> <a href="_player_movement_8cs_source.html#l00178">PlayerMovement.cs:178</a></div></div>
+<div class="ttc" id="aclass_player_movement_html_aeaeff59cdfa263382c15d7ce2da30321"><div class="ttname"><a href="#aeaeff59cdfa263382c15d7ce2da30321">PlayerMovement.jumpSfx</a></div><div class="ttdeci">AudioClip jumpSfx</div><div class="ttdoc">Sound played for a jump from the ground.</div><div class="ttdef"><b>Definition</b> <a href="_player_movement_8cs_source.html#l00061">PlayerMovement.cs:61</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="_player_movement_8cs_source.html#l00033">jumpPower</a>, <a class="el" href="_player_movement_8cs_source.html#l00041">jumpsRemaining</a>, <a class="el" href="_pause_menu_8cs_source.html#l00026">PauseMenu.paused</a>, and <a class="el" href="_player_movement_8cs_source.html#l00018">rb</a>.</p>
+<p class="reference">References <a class="el" href="_player_movement_8cs_source.html#l00065">doubleJumpSfx</a>, <a class="el" href="_player_movement_8cs_source.html#l00169">IsTouchingGround()</a>, <a class="el" href="_player_movement_8cs_source.html#l00033">jumpPower</a>, <a class="el" href="_player_movement_8cs_source.html#l00061">jumpSfx</a>, <a class="el" href="_player_movement_8cs_source.html#l00041">jumpsRemaining</a>, <a class="el" href="_pause_menu_8cs_source.html#l00026">PauseMenu.paused</a>, <a class="el" href="_player_movement_8cs_source.html#l00178">PlayJumpSound()</a>, and <a class="el" href="_player_movement_8cs_source.html#l00018">rb</a>.</p>
 
 </div>
 </div>
@@ -360,11 +454,11 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="_player_movement_8cs_source.html#l00102">102</a> of file <a class="el" href="_player_movement_8cs_source.html">PlayerMovement.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  103</span>    {</div>
-<div class="line"><span class="lineno">  104</span>        <span class="comment">// movement on the x axis aka horizontal </span></div>
-<div class="line"><span class="lineno">  105</span>        <a class="code hl_variable" href="#a4db1fdce0ce4319710eeb8e5182dc547">horizontalMovement</a> = context.ReadValue&lt;Vector2&gt;().x;</div>
-<div class="line"><span class="lineno">  106</span>    }</div>
+<p class="definition">Definition at line <a class="el" href="_player_movement_8cs_source.html#l00130">130</a> of file <a class="el" href="_player_movement_8cs_source.html">PlayerMovement.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  131</span>    {</div>
+<div class="line"><span class="lineno">  132</span>        <span class="comment">// movement on the x axis aka horizontal </span></div>
+<div class="line"><span class="lineno">  133</span>        <a class="code hl_variable" href="#a4db1fdce0ce4319710eeb8e5182dc547">horizontalMovement</a> = context.ReadValue&lt;Vector2&gt;().x;</div>
+<div class="line"><span class="lineno">  134</span>    }</div>
 <div class="ttc" id="aclass_player_movement_html_a4db1fdce0ce4319710eeb8e5182dc547"><div class="ttname"><a href="#a4db1fdce0ce4319710eeb8e5182dc547">PlayerMovement.horizontalMovement</a></div><div class="ttdeci">float horizontalMovement</div><div class="ttdoc">Latest horizontal input value read by Move.</div><div class="ttdef"><b>Definition</b> <a href="_player_movement_8cs_source.html#l00027">PlayerMovement.cs:27</a></div></div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="_player_movement_8cs_source.html#l00027">horizontalMovement</a>.</p>
@@ -396,13 +490,57 @@ Private Attributes</h2></td></tr>
 
 <p>Draws the ground-check box in the Scene view when this object is selected. </p>
 
-<p class="definition">Definition at line <a class="el" href="_player_movement_8cs_source.html#l00148">148</a> of file <a class="el" href="_player_movement_8cs_source.html">PlayerMovement.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  149</span>    {</div>
-<div class="line"><span class="lineno">  150</span>        Gizmos.color = Color.white;</div>
-<div class="line"><span class="lineno">  151</span>        Gizmos.DrawWireCube(<a class="code hl_variable" href="#a66fc29c65d58cbd24f6fb7416fb18c1a">groundCheckPos</a>.position, <a class="code hl_variable" href="#af5c9538d6cfe26b8c839bb5a59eaee55">groundCheckSize</a>);</div>
-<div class="line"><span class="lineno">  152</span>    }</div>
+<p class="definition">Definition at line <a class="el" href="_player_movement_8cs_source.html#l00198">198</a> of file <a class="el" href="_player_movement_8cs_source.html">PlayerMovement.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  199</span>    {</div>
+<div class="line"><span class="lineno">  200</span>        Gizmos.color = Color.white;</div>
+<div class="line"><span class="lineno">  201</span>        Gizmos.DrawWireCube(<a class="code hl_variable" href="#a66fc29c65d58cbd24f6fb7416fb18c1a">groundCheckPos</a>.position, <a class="code hl_variable" href="#af5c9538d6cfe26b8c839bb5a59eaee55">groundCheckSize</a>);</div>
+<div class="line"><span class="lineno">  202</span>    }</div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="_player_movement_8cs_source.html#l00047">groundCheckPos</a>, and <a class="el" href="_player_movement_8cs_source.html#l00051">groundCheckSize</a>.</p>
+
+</div>
+</div>
+<a id="ae0e1bea813ee3add92dd7f016afd4286" name="ae0e1bea813ee3add92dd7f016afd4286"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae0e1bea813ee3add92dd7f016afd4286">&#9670;&#160;</a></span>PlayJumpSound()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void PlayerMovement.PlayJumpSound </td>
+          <td>(</td>
+          <td class="paramtype">AudioClip</td>          <td class="paramname"><span class="paramname"><em>clip</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Plays a jump sound once, if one is assigned. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">clip</td><td>The sound to play.</td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="_player_movement_8cs_source.html#l00178">178</a> of file <a class="el" href="_player_movement_8cs_source.html">PlayerMovement.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  179</span>    {</div>
+<div class="line"><span class="lineno">  180</span>        <span class="keywordflow">if</span> (clip != <span class="keyword">null</span> &amp;&amp; <a class="code hl_variable" href="#ae086a0b77869e1adf92a9f98fc99690c">sfxSource</a> != <span class="keyword">null</span>)</div>
+<div class="line"><span class="lineno">  181</span>            <a class="code hl_variable" href="#ae086a0b77869e1adf92a9f98fc99690c">sfxSource</a>.PlayOneShot(clip, <a class="code hl_variable" href="#ab433a1706581ad82e9c3187c3c1807e3">jumpVolume</a>);</div>
+<div class="line"><span class="lineno">  182</span>    }</div>
+<div class="ttc" id="aclass_player_movement_html_ab433a1706581ad82e9c3187c3c1807e3"><div class="ttname"><a href="#ab433a1706581ad82e9c3187c3c1807e3">PlayerMovement.jumpVolume</a></div><div class="ttdeci">float jumpVolume</div><div class="ttdoc">Volume of the jump sounds, from 0 to 1.</div><div class="ttdef"><b>Definition</b> <a href="_player_movement_8cs_source.html#l00070">PlayerMovement.cs:70</a></div></div>
+</div><!-- fragment -->
+<p class="reference">References <a class="el" href="_player_movement_8cs_source.html#l00070">jumpVolume</a>, and <a class="el" href="_player_movement_8cs_source.html#l00074">sfxSource</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="_player_movement_8cs_source.html#l00141">Jump()</a>.</p>
 
 </div>
 </div>
@@ -431,17 +569,17 @@ Private Attributes</h2></td></tr>
 
 <p>Applies horizontal velocity and refreshes ground detection and falling gravity each frame. </p>
 
-<p class="definition">Definition at line <a class="el" href="_player_movement_8cs_source.html#l00074">74</a> of file <a class="el" href="_player_movement_8cs_source.html">PlayerMovement.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   75</span>    {</div>
-<div class="line"><span class="lineno">   76</span>        rb.linearVelocity = <span class="keyword">new</span> Vector2(<a class="code hl_variable" href="#a4db1fdce0ce4319710eeb8e5182dc547">horizontalMovement</a> * <a class="code hl_variable" href="#a93207dc2742fe0f0b651a54d610b14aa">moveSpeed</a>, <a class="code hl_variable" href="#acf8b937f61c1e92dfdbd075678f911d1">rb</a>.linearVelocity.y);</div>
-<div class="line"><span class="lineno">   77</span>        <a class="code hl_function" href="#ac01f8491debd024af46111677f44263c">GroundCheck</a>();</div>
-<div class="line"><span class="lineno">   78</span>        <a class="code hl_function" href="#a3669df244e7f13bed4a643e859a657a7">Gravity</a>();</div>
-<div class="line"><span class="lineno">   79</span>    }</div>
-<div class="ttc" id="aclass_player_movement_html_a3669df244e7f13bed4a643e859a657a7"><div class="ttname"><a href="#a3669df244e7f13bed4a643e859a657a7">PlayerMovement.Gravity</a></div><div class="ttdeci">void Gravity()</div><div class="ttdoc">Applies stronger gravity while falling and limits downward velocity; otherwise restores baseGravity.</div><div class="ttdef"><b>Definition</b> <a href="_player_movement_8cs_source.html#l00084">PlayerMovement.cs:84</a></div></div>
+<p class="definition">Definition at line <a class="el" href="_player_movement_8cs_source.html#l00102">102</a> of file <a class="el" href="_player_movement_8cs_source.html">PlayerMovement.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  103</span>    {</div>
+<div class="line"><span class="lineno">  104</span>        rb.linearVelocity = <span class="keyword">new</span> Vector2(<a class="code hl_variable" href="#a4db1fdce0ce4319710eeb8e5182dc547">horizontalMovement</a> * <a class="code hl_variable" href="#a93207dc2742fe0f0b651a54d610b14aa">moveSpeed</a>, <a class="code hl_variable" href="#acf8b937f61c1e92dfdbd075678f911d1">rb</a>.linearVelocity.y);</div>
+<div class="line"><span class="lineno">  105</span>        <a class="code hl_function" href="#ac01f8491debd024af46111677f44263c">GroundCheck</a>();</div>
+<div class="line"><span class="lineno">  106</span>        <a class="code hl_function" href="#a3669df244e7f13bed4a643e859a657a7">Gravity</a>();</div>
+<div class="line"><span class="lineno">  107</span>    }</div>
+<div class="ttc" id="aclass_player_movement_html_a3669df244e7f13bed4a643e859a657a7"><div class="ttname"><a href="#a3669df244e7f13bed4a643e859a657a7">PlayerMovement.Gravity</a></div><div class="ttdeci">void Gravity()</div><div class="ttdoc">Applies stronger gravity while falling and limits downward velocity; otherwise restores baseGravity.</div><div class="ttdef"><b>Definition</b> <a href="_player_movement_8cs_source.html#l00112">PlayerMovement.cs:112</a></div></div>
 <div class="ttc" id="aclass_player_movement_html_a93207dc2742fe0f0b651a54d610b14aa"><div class="ttname"><a href="#a93207dc2742fe0f0b651a54d610b14aa">PlayerMovement.moveSpeed</a></div><div class="ttdeci">float moveSpeed</div><div class="ttdoc">Horizontal speed applied to the physics body in world units per second.</div><div class="ttdef"><b>Definition</b> <a href="_player_movement_8cs_source.html#l00023">PlayerMovement.cs:23</a></div></div>
-<div class="ttc" id="aclass_player_movement_html_ac01f8491debd024af46111677f44263c"><div class="ttname"><a href="#ac01f8491debd024af46111677f44263c">PlayerMovement.GroundCheck</a></div><div class="ttdeci">void GroundCheck()</div><div class="ttdoc">Restores the jump allowance when the ground-check box overlaps a collider on groundLayer.</div><div class="ttdef"><b>Definition</b> <a href="_player_movement_8cs_source.html#l00137">PlayerMovement.cs:137</a></div></div>
+<div class="ttc" id="aclass_player_movement_html_ac01f8491debd024af46111677f44263c"><div class="ttname"><a href="#ac01f8491debd024af46111677f44263c">PlayerMovement.GroundCheck</a></div><div class="ttdeci">void GroundCheck()</div><div class="ttdoc">Restores the jump allowance when the ground-check box overlaps a collider on groundLayer.</div><div class="ttdef"><b>Definition</b> <a href="_player_movement_8cs_source.html#l00187">PlayerMovement.cs:187</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="_player_movement_8cs_source.html#l00084">Gravity()</a>, <a class="el" href="_player_movement_8cs_source.html#l00137">GroundCheck()</a>, <a class="el" href="_player_movement_8cs_source.html#l00027">horizontalMovement</a>, <a class="el" href="_player_movement_8cs_source.html#l00023">moveSpeed</a>, and <a class="el" href="_player_movement_8cs_source.html#l00018">rb</a>.</p>
+<p class="reference">References <a class="el" href="_player_movement_8cs_source.html#l00112">Gravity()</a>, <a class="el" href="_player_movement_8cs_source.html#l00187">GroundCheck()</a>, <a class="el" href="_player_movement_8cs_source.html#l00027">horizontalMovement</a>, <a class="el" href="_player_movement_8cs_source.html#l00023">moveSpeed</a>, and <a class="el" href="_player_movement_8cs_source.html#l00018">rb</a>.</p>
 
 </div>
 </div>
@@ -460,9 +598,29 @@ Private Attributes</h2></td></tr>
 
 <p>Gravity scale used while the player is not falling. </p>
 
-<p class="definition">Definition at line <a class="el" href="_player_movement_8cs_source.html#l00061">61</a> of file <a class="el" href="_player_movement_8cs_source.html">PlayerMovement.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_player_movement_8cs_source.html#l00080">80</a> of file <a class="el" href="_player_movement_8cs_source.html">PlayerMovement.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_player_movement_8cs_source.html#l00084">Gravity()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_player_movement_8cs_source.html#l00112">Gravity()</a>.</p>
+
+</div>
+</div>
+<a id="a153590bc422bd82bef4d050bd58dfd64" name="a153590bc422bd82bef4d050bd58dfd64"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a153590bc422bd82bef4d050bd58dfd64">&#9670;&#160;</a></span>doubleJumpSfx</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">AudioClip PlayerMovement.doubleJumpSfx</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sound played for a jump in mid-air (double jump). </p>
+
+<p class="definition">Definition at line <a class="el" href="_player_movement_8cs_source.html#l00065">65</a> of file <a class="el" href="_player_movement_8cs_source.html">PlayerMovement.cs</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="_player_movement_8cs_source.html#l00141">Jump()</a>.</p>
 
 </div>
 </div>
@@ -480,9 +638,9 @@ Private Attributes</h2></td></tr>
 
 <p>Multiplier applied to baseGravity when vertical velocity is negative. </p>
 
-<p class="definition">Definition at line <a class="el" href="_player_movement_8cs_source.html#l00069">69</a> of file <a class="el" href="_player_movement_8cs_source.html">PlayerMovement.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_player_movement_8cs_source.html#l00088">88</a> of file <a class="el" href="_player_movement_8cs_source.html">PlayerMovement.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_player_movement_8cs_source.html#l00084">Gravity()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_player_movement_8cs_source.html#l00112">Gravity()</a>.</p>
 
 </div>
 </div>
@@ -502,7 +660,7 @@ Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="_player_movement_8cs_source.html#l00047">47</a> of file <a class="el" href="_player_movement_8cs_source.html">PlayerMovement.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_player_movement_8cs_source.html#l00137">GroundCheck()</a>, and <a class="el" href="_player_movement_8cs_source.html#l00148">OnDrawGizmosSelected()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_player_movement_8cs_source.html#l00187">GroundCheck()</a>, <a class="el" href="_player_movement_8cs_source.html#l00169">IsTouchingGround()</a>, and <a class="el" href="_player_movement_8cs_source.html#l00198">OnDrawGizmosSelected()</a>.</p>
 
 </div>
 </div>
@@ -522,7 +680,7 @@ Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="_player_movement_8cs_source.html#l00051">51</a> of file <a class="el" href="_player_movement_8cs_source.html">PlayerMovement.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_player_movement_8cs_source.html#l00137">GroundCheck()</a>, and <a class="el" href="_player_movement_8cs_source.html#l00148">OnDrawGizmosSelected()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_player_movement_8cs_source.html#l00187">GroundCheck()</a>, <a class="el" href="_player_movement_8cs_source.html#l00169">IsTouchingGround()</a>, and <a class="el" href="_player_movement_8cs_source.html#l00198">OnDrawGizmosSelected()</a>.</p>
 
 </div>
 </div>
@@ -542,7 +700,7 @@ Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="_player_movement_8cs_source.html#l00055">55</a> of file <a class="el" href="_player_movement_8cs_source.html">PlayerMovement.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_player_movement_8cs_source.html#l00137">GroundCheck()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_player_movement_8cs_source.html#l00187">GroundCheck()</a>, and <a class="el" href="_player_movement_8cs_source.html#l00169">IsTouchingGround()</a>.</p>
 
 </div>
 </div>
@@ -570,7 +728,7 @@ Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="_player_movement_8cs_source.html#l00027">27</a> of file <a class="el" href="_player_movement_8cs_source.html">PlayerMovement.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_player_movement_8cs_source.html#l00102">Move()</a>, and <a class="el" href="_player_movement_8cs_source.html#l00074">Update()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_player_movement_8cs_source.html#l00130">Move()</a>, and <a class="el" href="_player_movement_8cs_source.html#l00102">Update()</a>.</p>
 
 </div>
 </div>
@@ -590,7 +748,27 @@ Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="_player_movement_8cs_source.html#l00033">33</a> of file <a class="el" href="_player_movement_8cs_source.html">PlayerMovement.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_player_movement_8cs_source.html#l00113">Jump()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_player_movement_8cs_source.html#l00141">Jump()</a>.</p>
+
+</div>
+</div>
+<a id="aeaeff59cdfa263382c15d7ce2da30321" name="aeaeff59cdfa263382c15d7ce2da30321"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeaeff59cdfa263382c15d7ce2da30321">&#9670;&#160;</a></span>jumpSfx</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">AudioClip PlayerMovement.jumpSfx</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sound played for a jump from the ground. </p>
+
+<p class="definition">Definition at line <a class="el" href="_player_movement_8cs_source.html#l00061">61</a> of file <a class="el" href="_player_movement_8cs_source.html">PlayerMovement.cs</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="_player_movement_8cs_source.html#l00141">Jump()</a>.</p>
 
 </div>
 </div>
@@ -618,7 +796,27 @@ Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="_player_movement_8cs_source.html#l00041">41</a> of file <a class="el" href="_player_movement_8cs_source.html">PlayerMovement.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_player_movement_8cs_source.html#l00137">GroundCheck()</a>, and <a class="el" href="_player_movement_8cs_source.html#l00113">Jump()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_player_movement_8cs_source.html#l00187">GroundCheck()</a>, and <a class="el" href="_player_movement_8cs_source.html#l00141">Jump()</a>.</p>
+
+</div>
+</div>
+<a id="ab433a1706581ad82e9c3187c3c1807e3" name="ab433a1706581ad82e9c3187c3c1807e3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab433a1706581ad82e9c3187c3c1807e3">&#9670;&#160;</a></span>jumpVolume</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float PlayerMovement.jumpVolume = 0.6f</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Volume of the jump sounds, from 0 to 1. </p>
+
+<p class="definition">Definition at line <a class="el" href="_player_movement_8cs_source.html#l00070">70</a> of file <a class="el" href="_player_movement_8cs_source.html">PlayerMovement.cs</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="_player_movement_8cs_source.html#l00178">PlayJumpSound()</a>.</p>
 
 </div>
 </div>
@@ -636,9 +834,9 @@ Private Attributes</h2></td></tr>
 
 <p>Maximum downward speed enforced while falling. </p>
 
-<p class="definition">Definition at line <a class="el" href="_player_movement_8cs_source.html#l00065">65</a> of file <a class="el" href="_player_movement_8cs_source.html">PlayerMovement.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_player_movement_8cs_source.html#l00084">84</a> of file <a class="el" href="_player_movement_8cs_source.html">PlayerMovement.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_player_movement_8cs_source.html#l00084">Gravity()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_player_movement_8cs_source.html#l00112">Gravity()</a>.</p>
 
 </div>
 </div>
@@ -658,7 +856,7 @@ Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="_player_movement_8cs_source.html#l00037">37</a> of file <a class="el" href="_player_movement_8cs_source.html">PlayerMovement.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_player_movement_8cs_source.html#l00137">GroundCheck()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_player_movement_8cs_source.html#l00187">GroundCheck()</a>.</p>
 
 </div>
 </div>
@@ -678,7 +876,7 @@ Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="_player_movement_8cs_source.html#l00023">23</a> of file <a class="el" href="_player_movement_8cs_source.html">PlayerMovement.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_player_movement_8cs_source.html#l00074">Update()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_player_movement_8cs_source.html#l00102">Update()</a>.</p>
 
 </div>
 </div>
@@ -698,7 +896,35 @@ Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="_player_movement_8cs_source.html#l00018">18</a> of file <a class="el" href="_player_movement_8cs_source.html">PlayerMovement.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_player_movement_8cs_source.html#l00084">Gravity()</a>, <a class="el" href="_player_movement_8cs_source.html#l00113">Jump()</a>, and <a class="el" href="_player_movement_8cs_source.html#l00074">Update()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_player_movement_8cs_source.html#l00112">Gravity()</a>, <a class="el" href="_player_movement_8cs_source.html#l00141">Jump()</a>, and <a class="el" href="_player_movement_8cs_source.html#l00102">Update()</a>.</p>
+
+</div>
+</div>
+<a id="ae086a0b77869e1adf92a9f98fc99690c" name="ae086a0b77869e1adf92a9f98fc99690c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae086a0b77869e1adf92a9f98fc99690c">&#9670;&#160;</a></span>sfxSource</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">AudioSource PlayerMovement.sfxSource</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Audio source that plays the jump sounds. </p>
+
+<p class="definition">Definition at line <a class="el" href="_player_movement_8cs_source.html#l00074">74</a> of file <a class="el" href="_player_movement_8cs_source.html">PlayerMovement.cs</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="_player_movement_8cs_source.html#l00093">Awake()</a>, and <a class="el" href="_player_movement_8cs_source.html#l00178">PlayJumpSound()</a>.</p>
 
 </div>
 </div>

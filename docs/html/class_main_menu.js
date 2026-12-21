@@ -1,10 +1,19 @@
 var class_main_menu =
 [
     [ "BackButton", "class_main_menu.html#a032191acd3124a04c2cd2b2fbbb144ca", null ],
+    [ "CancelResetButton", "class_main_menu.html#a85a994ff44fdd287d3c2e08032403014", null ],
+    [ "CloseSettingsButton", "class_main_menu.html#a132ecd50e00a6f11b94f7c1878c9dc35", null ],
+    [ "ConfirmResetButton", "class_main_menu.html#a7c668e60ddaeb1ccd7671bac5a782c77", null ],
     [ "CreateLevelButtons", "class_main_menu.html#afe3875aee5b355b5f830af2b00e47017", null ],
     [ "PlayButton", "class_main_menu.html#aeae338c2463ed0db5c8f6a871b63fd71", null ],
     [ "QuitButton", "class_main_menu.html#a2bad4d7a68685ba9580dfb5d37ddd94f", null ],
+    [ "RefreshButtons", "class_main_menu.html#a3e0ded51f7d5808863af9d79a2a2fbcc", null ],
+    [ "ResetProgressButton", "class_main_menu.html#a7c29ecbc9e0ec40f8f9be6e805b2b385", null ],
+    [ "SettingsButton", "class_main_menu.html#aa027f4400206de86be2656a9494c028f", null ],
     [ "Start", "class_main_menu.html#ad629921d8cbec1c1bf97e6bc6ad65902", null ],
+    [ "UnlockAllLevels", "class_main_menu.html#a963b781f17ba0a4db6c700cce9162a98", null ],
+    [ "Update", "class_main_menu.html#a0964c84fdf857a11558ca62a43aeed12", null ],
+    [ "confirmResetPanel", "class_main_menu.html#a28f3ef981a36b981993385f787c6746f", null ],
     [ "levelButtonGrid", "class_main_menu.html#ad68c245c5128175637b7ffbce0fe0b06", null ],
     [ "levelButtonPrefab", "class_main_menu.html#ab9f045f2080df826a05ccf202d0f16ca", null ],
     [ "levelCount", "class_main_menu.html#a3b549f8386f8e92e46e66037e1a2ebdc", null ],
@@ -12,5 +21,6 @@ var class_main_menu =
     [ "mainPanel", "class_main_menu.html#a5b42be56448f16687a385a185b0df274", null ],
     [ "placeholderPreview", "class_main_menu.html#ab880d7511f5318814738a6fee6461a0c", null ],
     [ "prefix", "class_main_menu.html#a5ba1277d4cd29fa4da5d6580e7c67fd4", null ],
-    [ "selectLevelPanel", "class_main_menu.html#ac5f0491ec5049abb569e5e7a2490496b", null ]
+    [ "selectLevelPanel", "class_main_menu.html#ac5f0491ec5049abb569e5e7a2490496b", null ],
+    [ "settingsPanel", "class_main_menu.html#ae6b31c919d53f715bdbf09e1c21b638e", null ]
 ];

@@ -1,5 +1,4 @@
 var searchData=
 [
-  ['loadlevel_0',['LoadLevel',['../class_level_button.html#a37ba2f70b1f7fdc4b3dad237e34fe38c',1,'LevelButton']]],
-  ['loadnextlevel_1',['LoadNextLevel',['../class_level_exit_terminal.html#aa839da0543fb25f406284f6f527e9e4d',1,'LevelExitTerminal']]]
+  ['jump_0',['Jump',['../class_player_movement.html#a298ccca17ea9cbd7f40234261827820b',1,'PlayerMovement']]]
 ];
