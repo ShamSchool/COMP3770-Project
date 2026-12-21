@@ -4313,16 +4313,12 @@ MonoBehaviour:
   levelButtonGrid: {fileID: 953463376}
   levelButtonPrefab: {fileID: 7703603718168910362, guid: e04163457c7385744aa13eac7115ace6, type: 3}
   levelPreviews:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 21300000, guid: dc3cd2fdd76c33940a7f8b3046637c25, type: 3}
+  - {fileID: 21300000, guid: 9c0a27c1b463f824caafee1302aa5e0f, type: 3}
+  - {fileID: 21300000, guid: 2bdfe3a853e8a08488c7d631404628ae, type: 3}
+  - {fileID: 21300000, guid: cece4c5a4ace3a54da7f7f4692b22d90, type: 3}
+  - {fileID: 21300000, guid: 3911276665b143d4ab4ddca7fe35c424, type: 3}
+  - {fileID: 21300000, guid: 9bab49ea3a15d924abd179dc38155383, type: 3}
   placeholderPreview: {fileID: 9099735304800966177, guid: 9918e45f3c44c7943a6e47cfbe511cc0, type: 3}
 --- !u!1 &2056874308
 GameObject:
