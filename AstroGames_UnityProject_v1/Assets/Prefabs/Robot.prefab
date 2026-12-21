@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 5953998549214862456}
   - component: {fileID: 6514438100433754730}
   - component: {fileID: 3853858098388964364}
+  - component: {fileID: 3281862036213515990}
   m_Layer: 0
   m_Name: Robot
   m_TagString: Untagged
@@ -206,3 +207,23 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &3281862036213515990
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3573053876165857473}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 200f4ba3e25dbd0479717017654f95ba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RobotSound
+  motorLoop: {fileID: 8300000, guid: 9738bf5c922b2b64aaebad13e85613ef, type: 3}
+  maxVolume: 0.5
+  pitchVariation: 0.08
+  fullVolumeDistance: 3
+  silentDistance: 12
+  stereoAmount: 0.6
+  stoppedSpeed: 0.1
+  fadeSpeed: 6
