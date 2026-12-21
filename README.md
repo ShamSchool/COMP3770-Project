@@ -17,13 +17,13 @@ Generated with Doxygen 1.18.0. Open [docs/html/index.html](docs/html/index.html)
 
 Save the C# comments then run this from the repository root:
 
-### How to install the game
+
+```powershell
+& "C:\Program Files\doxygen\bin\doxygen.exe" Doxyfile
+```
+## How to install the game
 1. Download the zip file.
 2. Extract it. Right-click the zip and choose Extract All.
 3. Open TimeFall.exe in the extracted folder.
 
 If Windows shows a "Windows protected your PC" message, choose More info, then Run anyway. It appears because student games are not signed by a publisher.
-
-```powershell
-& "C:\Program Files\doxygen\bin\doxygen.exe" Doxyfile
-```
